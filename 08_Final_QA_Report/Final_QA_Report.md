@@ -92,13 +92,13 @@ The order of authority for expected results was fixed in the test strategy. The 
 
 ## 2.2 Risk-Based Strategy
 
-Testing effort was allocated by risk, following the risk-based principle taught in the course (Abdullateef, 2026g). In the analysis stage, before any test was run, the group listed 14 risks, such as wrong urgency labels, deletion of another user's task through the API, injection, duplicate usernames and slow responses. Each risk received a likelihood (L) and an impact (I) on a scale of 1 to 3, and its score was L × I. Scores of 6 to 9 were rated High, 3 to 5 Medium and 1 to 2 Low. Eight risks were High and six were Medium at this stage.
+Testing effort was allocated by risk, following the risk-based principle taught in the course (Abdullateef, 2026f). In the analysis stage, before any test was run, the group listed 14 risks, such as wrong urgency labels, deletion of another user's task through the API, injection, duplicate usernames and slow responses. Each risk received a likelihood (L) and an impact (I) on a scale of 1 to 3, and its score was L × I. Scores of 6 to 9 were rated High, 3 to 5 Medium and 1 to 2 Low. Eight risks were High and six were Medium at this stage.
 
 The risk score decided which feature was tested first, how many test cases it received and which technique was applied. The same register was re-scored after testing, so that the effect of the evidence on each risk could be shown (Chapter 5). A traceability matrix links every requirement to its test cases, results, defects and risks, and the master workbook is the single place where these relationships are recorded.
 
 ## 2.3 Techniques per Week
 
-Table 2.2 lists the techniques and tools used in each brief week. Techniques were chosen to suit the kind of fault each week was designed to expose. Input-based techniques such as equivalence partitioning, boundary value analysis, decision tables and state transition testing were applied to the rules of registration, task data and task status. Basis path testing was applied to the four decision-bearing functions of the helper module, with statement and branch coverage as exit measures (Abdullateef, 2026b). Security tests were derived from a STRIDE threat model of 30 rows (Abdullateef, 2026e), and performance tests were designed as a ladder of virtual users with an additional stress scenario.
+Table 2.2 lists the techniques and tools used in each brief week. Techniques were chosen to suit the kind of fault each week was designed to expose. Input-based techniques such as equivalence partitioning, boundary value analysis, decision tables and state transition testing were applied to the rules of registration, task data and task status. Basis path testing was applied to the four decision-bearing functions of the helper module, with statement and branch coverage as exit measures (Abdullateef, 2026g). Security tests were derived from a STRIDE threat model of 30 rows (Abdullateef, 2026d), and performance tests were designed as a ladder of virtual users with an additional stress scenario.
 
 **Table 2.2**
 
@@ -125,7 +125,7 @@ All testing was carried out on one Apple Mac with an M1 processor (8 cores, 8 Gi
 
 ## 2.6 Test Management and Defect Handling
 
-Each test case has a status of Pass, Fail, Blocked or Not Run, and a Fail is always linked to a defect. Defects carry a severity that describes the effect on the user, and a priority that describes how soon the defect should be fixed. The severity scale has four levels. Critical covers a security breach, data loss or a crash that blocks core use. Major covers a core function that is wrong with no reasonable workaround. Moderate covers a wrong result or misleading information with a workaround. Minor covers a cosmetic or low-impact fault. A defect becomes Open only after it has been reproduced at least twice and reported with evidence (Abdullateef, 2026f).
+Each test case has a status of Pass, Fail, Blocked or Not Run, and a Fail is always linked to a defect. Defects carry a severity that describes the effect on the user, and a priority that describes how soon the defect should be fixed. The severity scale has four levels. Critical covers a security breach, data loss or a crash that blocks core use. Major covers a core function that is wrong with no reasonable workaround. Moderate covers a wrong result or misleading information with a workaround. Minor covers a cosmetic or low-impact fault. A defect becomes Open only after it has been reproduced at least twice and reported with evidence (Abdullateef, 2026e).
 
 Severity is recorded when a defect is found and is never overwritten. A Final Severity column records the higher of the recorded value and any later rating, and this is the value used for reporting. Only one defect was re-rated: DEF-022, an injection fault in the API search, was first recorded as Moderate and became Critical after the security tests showed that it could read other users' tasks. As an independent team, the group did not fix the application, so the defect lifecycle stops at Open.
 
@@ -180,7 +180,7 @@ All 25 requirements have at least one executed test case. Twenty-three of the 25
 
 ## 3.4 Week 3: GUI, Compatibility, Usability and Accessibility
 
-*What was tested and how.* The 26 test cases comprise 11 GUI checks, six compatibility and configuration checks, and nine accessibility checks against WCAG 2.2 level AA (W3C, 2023). The main flow was repeated in Chrome, Safari, Firefox and Edge, and the layout was emulated at widths of 375 and 768 pixels. Accessibility was reviewed with WAVE, axe DevTools, keyboard-only navigation, zoom to 200% and 400%, and VoiceOver. A walkthrough and a hallway test with one participant measured usability, and 19 usability observations and eight improvement suggestions were recorded (Abdullateef, 2026c).
+*What was tested and how.* The 26 test cases comprise 11 GUI checks, six compatibility and configuration checks, and nine accessibility checks against WCAG 2.2 level AA (W3C, 2023). The main flow was repeated in Chrome, Safari, Firefox and Edge, and the layout was emulated at widths of 375 and 768 pixels. Accessibility was reviewed with WAVE, axe DevTools, keyboard-only navigation, zoom to 200% and 400%, and VoiceOver. A walkthrough and a hallway test with one participant measured usability, and 19 usability observations and eight improvement suggestions were recorded (Abdullateef, 2026b).
 
 **Table 3.2**
 
@@ -199,7 +199,7 @@ All 25 requirements have at least one executed test case. Twenty-three of the 25
 
 ## 3.5 Week 4: Web and API Testing
 
-*What was tested and how.* Seventy-five test cases covered 22 route and method combinations, including the nine API endpoints. They checked the response contract (status codes, content type, fields), compared validation in the browser with validation on the server, probed errors by guessing, and followed end-to-end flows that mix web and API requests. The tests were written with pytest and requests and ran against a disposable copy of the application (Abdullateef, 2026d).
+*What was tested and how.* Seventy-five test cases covered 22 route and method combinations, including the nine API endpoints. They checked the response contract (status codes, content type, fields), compared validation in the browser with validation on the server, probed errors by guessing, and followed end-to-end flows that mix web and API requests. The tests were written with pytest and requests and ran against a disposable copy of the application (Abdullateef, 2026c).
 
 **Table 3.3**
 
@@ -251,7 +251,7 @@ The web list and the dashboard stayed at or below 75 ms at the 95th percentile u
 
 ## 3.7 Week 6: Test Automation and Regression
 
-*What was tested and how.* The 85 manual test cases were reviewed for automation (Abdullateef, 2026f). Nineteen were automated, 28 were already covered by an existing automated test, 12 were feasible but deferred, and 26 were kept manual because they depend on visual judgement, subjective assessment or a screen reader. Four HTML checks were added, giving 23 automated tests, of which four drive a real browser. A regression set of 39 cases combines 18 of these tests with 21 tests from earlier weeks. Known Open defects are recorded as strict expected failures: a new failure fails the run, and a defect that starts to pass also fails it, which signals that a fix has arrived and must be retested.
+*What was tested and how.* The 85 manual test cases were reviewed for automation (Abdullateef, 2026e). Nineteen were automated, 28 were already covered by an existing automated test, 12 were feasible but deferred, and 26 were kept manual because they depend on visual judgement, subjective assessment or a screen reader. Four HTML checks were added, giving 23 automated tests, of which four drive a real browser. A regression set of 39 cases combines 18 of these tests with 21 tests from earlier weeks. Known Open defects are recorded as strict expected failures: a new failure fails the run, and a defect that starts to pass also fails it, which signals that a fix has arrived and must be retested.
 
 *Results.* The full run of the 23 automated tests gave 13 passes and 10 expected failures. The regression set was run three times, each on a fresh copy of the application, and every run gave 9 passes and 30 expected failures, with no failure, no unexpected pass and no error. Outcomes and assertion messages were identical in all three runs, so no flaky behaviour was seen. Table 3.5 and Figure 3.3 show the runs.
 
@@ -374,7 +374,7 @@ Table 4.4 and Figure 4.3 show when the defects were found. Week 6 found no new d
 
 ## 4.4 Defect Density
 
-Defect density relates the number of confirmed defects to the size of the software, for example defects per 1,000 lines of code (Abdullateef, 2026g, slide 7). The confirmed defects are the 30 Open defects. The size is the number of physical lines, including blank and comment lines, of the supplied source files as counted in the reconnaissance stage. The headline figure uses all source files, because eight of the 30 defects lie in templates or the style sheet.
+Defect density relates the number of confirmed defects to the size of the software, for example defects per 1,000 lines of code (Abdullateef, 2026f, slide 7). The confirmed defects are the 30 Open defects. The size is the number of physical lines, including blank and comment lines, of the supplied source files as counted in the reconnaissance stage. The headline figure uses all source files, because eight of the 30 defects lie in templates or the style sheet.
 
 **Table 4.5**
 
@@ -460,7 +460,7 @@ Testing can show that defects are present, not that they are absent. In the area
 
 ## 6.1 ISO/IEC 25010 Product Quality
 
-ISO/IEC 25010 defines eight product quality characteristics: functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability and portability (International Organization for Standardization & International Electrotechnical Commission [ISO/IEC], 2011; Abdullateef, 2026g). Table 6.1 relates the 207 test cases and the 30 Open defects to them. A characteristic counts as directly evaluated only if tests were designed for it. It counts as indirectly evaluated if the group has observations but no design aimed at it. Each test case and each Open defect is assigned to one row; the assignment of defects to their primary characteristic is a judgement of the QA team.
+ISO/IEC 25010 defines eight product quality characteristics: functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability and portability (International Organization for Standardization & International Electrotechnical Commission [ISO/IEC], 2011; Abdullateef, 2026f). Table 6.1 relates the 207 test cases and the 30 Open defects to them. A characteristic counts as directly evaluated only if tests were designed for it. It counts as indirectly evaluated if the group has observations but no design aimed at it. Each test case and each Open defect is assigned to one row; the assignment of defects to their primary characteristic is a judgement of the QA team.
 
 **Table 6.1**
 
@@ -483,7 +483,7 @@ Several characteristics were not adequately evaluated. Reliability was not teste
 
 ## 6.2 Regression Tests in CI/CD and Continuous Testing
 
-Continuous integration and delivery automate the building, testing and release of software, and continuous testing gives early defect detection and rapid feedback (Abdullateef, 2026g). The regression suite of Section 3.7 fits the test stage of such a pipeline, and an example workflow for a hosted pipeline is included in the repository with a manual trigger. The workflow is an example derived from the documented local procedure, and it has not been run, because the application package is not part of the repository. Table 6.2 maps the pipeline stages to the assets of this project.
+Continuous integration and delivery automate the building, testing and release of software, and continuous testing gives early defect detection and rapid feedback (Abdullateef, 2026f). The regression suite of Section 3.7 fits the test stage of such a pipeline, and an example workflow for a hosted pipeline is included in the repository with a manual trigger. The workflow is an example derived from the documented local procedure, and it has not been run, because the application package is not part of the repository. Table 6.2 maps the pipeline stages to the assets of this project.
 
 **Table 6.2**
 
@@ -503,7 +503,7 @@ The pass or fail gate is the exit code of the run. Because known Open defects ar
 
 ## 6.3 Agile and DevOps Improvements
 
-The defects suggest process improvements that match the practices taught in the course (Abdullateef, 2026g). Boundary defects (DEF-001, 006, 007 and 008) arose from rules that are documented but were never turned into examples, which argues for shifting testing left by agreeing boundary examples with each requirement and writing the test with the story. The nine validation defects share one cause, so a team that owns one validation layer and a definition of done that requires a negative test for every new input would prevent a whole group of faults. The access-control and injection defects point to a documented access-control matrix with tests generated from it, a secure-coding checklist and static analysis in the pipeline. In an Agile team these checks move from a final gate to part of each story, and QA acts as an enabler who reviews designs and checklists instead of finding each instance. The application also has no error handlers and its logs name no user, so a DevOps release checklist should require debug mode off, a secret taken from the environment, JSON error handlers for the API and monitoring of the server error rate.
+The defects suggest process improvements that match the practices taught in the course (Abdullateef, 2026f). Boundary defects (DEF-001, 006, 007 and 008) arose from rules that are documented but were never turned into examples, which argues for shifting testing left by agreeing boundary examples with each requirement and writing the test with the story. The nine validation defects share one cause, so a team that owns one validation layer and a definition of done that requires a negative test for every new input would prevent a whole group of faults. The access-control and injection defects point to a documented access-control matrix with tests generated from it, a secure-coding checklist and static analysis in the pipeline. In an Agile team these checks move from a final gate to part of each story, and QA acts as an enabler who reviews designs and checklists instead of finding each instance. The application also has no error handlers and its logs name no user, so a DevOps release checklist should require debug mode off, a secret taken from the environment, JSON error handlers for the API and monitoring of the server error rate.
 
 # 7. CONCLUSION, LIMITATIONS AND RECOMMENDATIONS
 
@@ -575,17 +575,17 @@ The first need is confirmation testing and regression on a fixed version. A new 
 
 Abdullateef. (2026a). *Course group project: Software testing and quality assurance (TEB3433/TFB3433)* [Course brief]. Department of Computing, Universiti Teknologi PETRONAS.
 
-Abdullateef. (2026b). *STQA05* [Lecture slides]. Department of Computing, Universiti Teknologi PETRONAS.
+Abdullateef. (2026b). *Special Types of Testing Technique* [Lecture slides]. TEB3433/TFB3433 Software Testing and Quality Assurance, Universiti Teknologi PETRONAS.
 
-Abdullateef. (2026c). *STQA06* [Lecture slides]. Department of Computing, Universiti Teknologi PETRONAS.
+Abdullateef. (2026c). *STQA07 - Web, API, and Mobile Testing* [Lecture slides]. TEB3433/TFB3433 Software Testing and Quality Assurance, Universiti Teknologi PETRONAS.
 
-Abdullateef. (2026d). *STQA07 - Web, API, and Mobile Testing* [Lecture slides]. Department of Computing, Universiti Teknologi PETRONAS.
+Abdullateef. (2026d). *STQA08 - Security and Performance Testing* [Lecture slides]. TEB3433/TFB3433 Software Testing and Quality Assurance, Universiti Teknologi PETRONAS.
 
-Abdullateef. (2026e). *STQA08 - Security and Performance Testing* [Lecture slides]. Department of Computing, Universiti Teknologi PETRONAS.
+Abdullateef. (2026e). *STQA0910 - Testing Automations, Test Planning and Test Managements* [Lecture slides]. TEB3433/TFB3433 Software Testing and Quality Assurance, Universiti Teknologi PETRONAS.
 
-Abdullateef. (2026f). *STQA0910 - Testing Automations, Test Planning and Test Managements* [Lecture slides]. Department of Computing, Universiti Teknologi PETRONAS.
+Abdullateef. (2026f). *STQA1112 - Software Quality Assurance, Metrics, Standards, Modern QA* [Lecture slides]. TEB3433/TFB3433 Software Testing and Quality Assurance, Universiti Teknologi PETRONAS.
 
-Abdullateef. (2026g). *STQA1112 - Software Quality Assurance, Metrics, Standards, Modern QA* [Lecture slides]. Department of Computing, Universiti Teknologi PETRONAS.
+Abdullateef. (2026g). *White-Box Testing Technique* [Lecture slides]. TEB3433/TFB3433 Software Testing and Quality Assurance, Universiti Teknologi PETRONAS.
 
 Deque Systems. (n.d.). *axe DevTools*. https://www.deque.com/axe/devtools/
 
