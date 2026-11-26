@@ -1,0 +1,110 @@
+TC-SEC-002 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome xfailed (DEF-029 (known open defect))
+--- #1 [register s002_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "s002_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:05 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 45,
+  "username": "s002_u"
+}
+
+--- #2 [s002_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "s002_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:05 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 45,
+  "username": "s002_u"
+}
+
+--- #3 [s002_u] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:05 GMT
+< Content-Type: application/json
+< Content-Length: 3
+< Vary: Cookie
+< Connection: close
+< body: []
+
+--- #4 [s002_u] GET http://127.0.0.1:5000/logout
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:05 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 199
+< Location: /login
+< Vary: Cookie
+< Set-Cookie: session=<empty>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; HttpOnly; Path=/
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/login">/login</a>. If not, click the link.
+
+--- #5 [s002_u] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:05 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+
+--- #6 [replay of saved cookie] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:05 GMT
+< Content-Type: application/json
+< Content-Length: 3
+< Vary: Cookie
+< Connection: close
+< body: []
+

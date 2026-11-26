@@ -1,0 +1,284 @@
+TC-API-018 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome xfailed (DEF-021 (known open defect))
+--- #1 [register a018_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a018_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 36,
+  "username": "a018_u"
+}
+
+--- #2 [a018_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a018_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 36,
+  "username": "a018_u"
+}
+
+--- #3 [a018_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 22
+> Content-Type: application/json
+> body: {"title": "a018 base"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: application/json
+< Content-Length: 238
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-12T05:22:03.688707",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 58,
+  "title": "a018 base",
+  "urgency": "No due date"
+}
+
+--- #4 [anon] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Content-Length: 5
+> body: ["x"]
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 15523
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-018_2026-11-12_4.html]
+--- #5 [anon] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Content-Length: 5
+> body: ["x"]
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 15450
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-018_2026-11-12_5.html]
+--- #6 [a018_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 5
+> body: ["x"]
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 17028
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-018_2026-11-12_6.html]
+--- #7 [a018_u] PUT http://127.0.0.1:5000/api/tasks/58
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 5
+> body: ["x"]
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 17105
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-018_2026-11-12_7.html]
+--- #8 [anon] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Content-Length: 6
+> body: "text"
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 15518
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-018_2026-11-12_8.html]
+--- #9 [anon] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Content-Length: 6
+> body: "text"
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 15445
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-018_2026-11-12_9.html]
+--- #10 [a018_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 6
+> body: "text"
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 17023
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-018_2026-11-12_10.html]
+--- #11 [a018_u] PUT http://127.0.0.1:5000/api/tasks/58
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 6
+> body: "text"
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 17100
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-018_2026-11-12_11.html]
+--- #12 [anon] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Content-Length: 2
+> body: 42
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 15518
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-018_2026-11-12_12.html]
+--- #13 [anon] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Content-Length: 2
+> body: 42
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 15445
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-018_2026-11-12_13.html]
+--- #14 [a018_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 2
+> body: 42
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 17023
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-018_2026-11-12_14.html]
+--- #15 [a018_u] PUT http://127.0.0.1:5000/api/tasks/58
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 2
+> body: 42
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 17100
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-018_2026-11-12_15.html]
+--- #16 [a018_u] GET http://127.0.0.1:5000/api/tasks/58
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: application/json
+< Content-Length: 238
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-12T05:22:03.688707",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 58,
+  "title": "a018 base",
+  "urgency": "No due date"
+}
+

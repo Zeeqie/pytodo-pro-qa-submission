@@ -1,0 +1,183 @@
+OC-003 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome skipped
+--- #1 [register oc003_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 50
+> Content-Type: application/json
+> body: {"username": "oc003_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: application/json
+< Content-Length: 40
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 76,
+  "username": "oc003_u"
+}
+
+--- #2 [oc003_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 50
+> Content-Type: application/json
+> body: {"username": "oc003_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: application/json
+< Content-Length: 40
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 76,
+  "username": "oc003_u"
+}
+
+--- #3 [oc003_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 23
+> Content-Type: application/json
+> body: {"title": "oc003 task"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: application/json
+< Content-Length: 240
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:17.736978",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 100,
+  "title": "oc003 task",
+  "urgency": "No due date"
+}
+
+--- #4 [oc003_u] PUT http://127.0.0.1:5000/api/tasks/100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 14
+> Content-Type: application/json
+> body: {"done": true}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: application/json
+< Content-Length: 249
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": "2026-11-09 02:49:17",
+  "created_at": "2026-11-09T02:49:17.736978",
+  "description": "",
+  "done": true,
+  "due_date": null,
+  "id": 100,
+  "title": "oc003 task",
+  "urgency": "Done"
+}
+
+--- #5 [oc003_u] GET http://127.0.0.1:5000/api/tasks/100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: application/json
+< Content-Length: 249
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": "2026-11-09 02:49:17",
+  "created_at": "2026-11-09T02:49:17.736978",
+  "description": "",
+  "done": true,
+  "due_date": null,
+  "id": 100,
+  "title": "oc003 task",
+  "urgency": "Done"
+}
+
+--- #6 [oc003_u] PUT http://127.0.0.1:5000/api/tasks/100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 15
+> Content-Type: application/json
+> body: {"done": false}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: application/json
+< Content-Length: 240
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:17.736978",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 100,
+  "title": "oc003 task",
+  "urgency": "No due date"
+}
+
+--- #7 [oc003_u] GET http://127.0.0.1:5000/api/tasks/100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: application/json
+< Content-Length: 240
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:17.736978",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 100,
+  "title": "oc003 task",
+  "urgency": "No due date"
+}
+
+*** OBSERVATION: completed_at after done: '2026-11-09 02:49:17'; after reopen: None

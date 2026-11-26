@@ -1,0 +1,104 @@
+TC-API-001 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [anon] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:05 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+
+--- #2 [anon] GET http://127.0.0.1:5000/api/tasks/1
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:05 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+
+--- #3 [anon] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 22
+> Content-Type: application/json
+> body: {"title": "a001 anon"}
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:05 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+
+--- #4 [anon] PUT http://127.0.0.1:5000/api/tasks/1
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 22
+> Content-Type: application/json
+> body: {"title": "a001 anon"}
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:05 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+
+--- #5 [anon] DELETE http://127.0.0.1:5000/api/tasks/1
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 0
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:05 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+
+--- #6 [anon] GET http://127.0.0.1:5000/api/dashboard
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:05 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+

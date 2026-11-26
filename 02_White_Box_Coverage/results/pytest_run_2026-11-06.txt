@@ -1,0 +1,138 @@
+# Command (run from pytodo-pro-qa/, 2026-11-06 19:57:16 +0800):
+# COVERAGE_FILE=/tmp/.coverage_pytodo PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m pytest 02_White_Box_Coverage/tests -p no:cacheprovider -v --junitxml=02_White_Box_Coverage/results/junit_2026-11-06.xml --cov=helpers --cov-branch --cov-report=term-missing --cov-report=json:02_White_Box_Coverage/results/coverage.json --cov-report=xml:02_White_Box_Coverage/results/coverage.xml --cov-report=html:/Users/admin/Downloads/STQA_Project/tools_out/coverage_html
+
+============================= test session starts ==============================
+platform darwin -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/.venv/bin/python
+rootdir: /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/02_White_Box_Coverage
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 32 items
+
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_001_urgency_empty_no_today PASSED [  3%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_002_urgency_none PASSED [  6%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_003_urgency_yesterday PASSED [  9%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_004_urgency_today FAILED [ 12%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_005_urgency_tomorrow PASSED [ 15%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_006_urgency_plus2 PASSED [ 18%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_007_urgency_plus3 PASSED [ 21%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_008_urgency_invalid_format PASSED [ 25%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_009_password_none PASSED [ 28%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_010_password_len7 PASSED [ 31%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_011_password_len8 FAILED [ 34%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_012_password_len9 PASSED [ 37%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_013_password_empty PASSED [ 40%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_014_username_none PASSED [ 43%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_015_username_len2 PASSED [ 46%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_016_username_len3 PASSED [ 50%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_017_username_len20 PASSED [ 53%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_018_username_len21 PASSED [ 56%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_019_username_underscore PASSED [ 59%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_020_username_hyphen PASSED [ 62%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_021_username_surrounding_spaces PASSED [ 65%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_022_username_non_ascii_letter PASSED [ 68%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_023_completed_none PASSED [ 71%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_024_completed_empty PASSED [ 75%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_025_completed_4_days_ago PASSED [ 78%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_026_completed_long_ago_real_clock PASSED [ 81%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_027_completed_6d23h59m59s PASSED [ 84%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_028_completed_exactly_7_days FAILED [ 87%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_029_completed_7d_plus_1s PASSED [ 90%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_030_completed_future PASSED [ 93%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_031_completed_age_zero FAILED [ 96%]
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_032_completed_invalid_format PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_tc_wb_004_urgency_today _________________________
+
+    @pytest.mark.compute_urgency
+    def test_tc_wb_004_urgency_today():
+        """TC-WB-004 (BVA today): '2026-11-05' -> 'Due Today' (helpers.py:19)."""
+>       check(helpers.compute_urgency("2026-11-05", today=TODAY), "Due Today")
+
+02_White_Box_Coverage/tests/test_helpers.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = 'Overdue', expected = 'Due Today'
+
+    def check(actual, expected):
+>       assert actual == expected, f"expected {expected!r}, actual {actual!r}"
+E       AssertionError: expected 'Due Today', actual 'Overdue'
+E       assert 'Overdue' == 'Due Today'
+E         
+E         - Due Today
+E         + Overdue
+
+02_White_Box_Coverage/tests/test_helpers.py:21: AssertionError
+_________________________ test_tc_wb_011_password_len8 _________________________
+
+    @pytest.mark.is_valid_password
+    def test_tc_wb_011_password_len8():
+        """TC-WB-011 (BVA length 8): 'Abcdefgh' -> True (helpers.py:44 'at least 8')."""
+>       check(helpers.is_valid_password("Abcdefgh"), True)
+
+02_White_Box_Coverage/tests/test_helpers.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = False, expected = True
+
+    def check(actual, expected):
+>       assert actual == expected, f"expected {expected!r}, actual {actual!r}"
+E       AssertionError: expected True, actual False
+E       assert False == True
+
+02_White_Box_Coverage/tests/test_helpers.py:21: AssertionError
+___________________ test_tc_wb_028_completed_exactly_7_days ____________________
+
+    @pytest.mark.completed_in_last_n_days
+    def test_tc_wb_028_completed_exactly_7_days():
+        """TC-WB-028 (BVA exactly 7d 0s ago): '2026-10-29 12:00:00' -> True (inclusive, helpers.py:63-65)."""
+>       check(helpers.completed_in_last_n_days("2026-10-29 12:00:00", now=NOW), True)
+
+02_White_Box_Coverage/tests/test_helpers.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = False, expected = True
+
+    def check(actual, expected):
+>       assert actual == expected, f"expected {expected!r}, actual {actual!r}"
+E       AssertionError: expected True, actual False
+E       assert False == True
+
+02_White_Box_Coverage/tests/test_helpers.py:21: AssertionError
+______________________ test_tc_wb_031_completed_age_zero _______________________
+
+    @pytest.mark.completed_in_last_n_days
+    def test_tc_wb_031_completed_age_zero():
+        """TC-WB-031 (age 0 s): '2026-11-05 12:00:00' -> True (assumption A-1: age 0 is within the last N days)."""
+>       check(helpers.completed_in_last_n_days("2026-11-05 12:00:00", now=NOW), True)
+
+02_White_Box_Coverage/tests/test_helpers.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = False, expected = True
+
+    def check(actual, expected):
+>       assert actual == expected, f"expected {expected!r}, actual {actual!r}"
+E       AssertionError: expected True, actual False
+E       assert False == True
+
+02_White_Box_Coverage/tests/test_helpers.py:21: AssertionError
+- generated xml file: /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/02_White_Box_Coverage/results/junit_2026-11-06.xml -
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.15-final-0 _______________
+
+Name                                                        Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------------------------
+/Users/admin/Downloads/STQA_Project/pytodo-pro/helpers.py      31      0     18      0   100%
+-------------------------------------------------------------------------------------------------------
+TOTAL                                                          31      0     18      0   100%
+Coverage HTML written to dir /Users/admin/Downloads/STQA_Project/tools_out/coverage_html
+Coverage XML written to file 02_White_Box_Coverage/results/coverage.xml
+Coverage JSON written to file 02_White_Box_Coverage/results/coverage.json
+=========================== short test summary info ============================
+FAILED 02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_004_urgency_today
+FAILED 02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_011_password_len8
+FAILED 02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_028_completed_exactly_7_days
+FAILED 02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_031_completed_age_zero
+========================= 4 failed, 28 passed in 0.10s =========================
+# exit code: 1

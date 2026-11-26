@@ -1,0 +1,279 @@
+AT-003 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register at003_alice] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 54
+> Content-Type: application/json
+> body: {"username": "at003_alice", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:21:58 GMT
+< Content-Type: application/json
+< Content-Length: 43
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 9,
+  "username": "at003_alice"
+}
+
+--- #2 [at003_alice (web)] POST http://127.0.0.1:5000/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 41
+> Content-Type: application/x-www-form-urlencoded
+> body: username=at003_alice&password=Passw0rd123
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:21:58 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 189
+< Location: /
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.
+
+--- #3 [at003_alice (web)] GET http://127.0.0.1:5000/
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:21:58 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 1768
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Tasks — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/">PyTodo Pro</a>
+        
+        <div class="nav-links">
+            <a href="/">Tasks</a>
+            <a href="/dashboard">Dashboard</a>
+            <span class="nav-user">at003_alice</span>
+            <a href="/logout">Log out</a>
+        </div>
+        
+    </nav>
+    <div class="container">
+        
+<div class="page-header">
+    <h1>My Tasks</h1>
+    <a class="btn" href="/tasks/new">+ New Task</a>
+</div>
+
+<form method="get" class="filters">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All categories</option>
+        
+        <option value="Personal" >Personal</option>
+        
+        <option value="Study" >Study</option>
+        
+        <option value="Urgent" >Urgent</option>
+        
+        <option value="Work" >Work</option>
+        
+    </select>
+    <select name="status" onchange="this.form.submit()">
+        <option value="">All statuses</option>
+        <option value="open" >Open</option>
+        <option value="done" >Done</option>
+    </select>
+    <input type="text" name="q" placeholder="Search title..." value="">
+    <button type="submit">Filter</button>
+</form>
+
+<table class="task-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Due Date</th>
+            <th>Urgency</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr><td colspan="6" class="empty">No tasks match your filters.</td></tr>
+        
+    </tbody>
+</table>
+
+    </div>
+</body>
+</html>
+--- #4 [at003_alice (web)] GET http://127.0.0.1:5000/api/categories
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:21:58 GMT
+< Content-Type: application/json
+< Content-Length: 174
+< Connection: close
+< body: [
+  {
+    "id": 2,
+    "name": "Personal"
+  },
+  {
+    "id": 3,
+    "name": "Study"
+  },
+  {
+    "id": 4,
+    "name": "Urgent"
+  },
+  {
+    "id": 1,
+    "name": "Work"
+  }
+]
+
+--- #5 [at003_alice (web)] POST http://127.0.0.1:5000/tasks/new
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 84
+> Content-Type: application/x-www-form-urlencoded
+> body: title=Submit+STQA+report&description=Group+project&category_id=3&due_date=2026-11-17
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:21:58 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 189
+< Location: /
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.
+
+--- #6 [at003_alice (web)] GET http://127.0.0.1:5000/
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:21:58 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 2416
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Tasks — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/">PyTodo Pro</a>
+        
+        <div class="nav-links">
+            <a href="/">Tasks</a>
+            <a href="/dashboard">Dashboard</a>
+            <span class="nav-user">at003_alice</span>
+            <a href="/logout">Log out</a>
+        </div>
+        
+    </nav>
+    <div class="container">
+        
+<div class="page-header">
+    <h1>My Tasks</h1>
+    <a class="btn" href="/tasks/new">+ New Task</a>
+</div>
+
+<form method="get" class="filters">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All categories</option>
+        
+        <option value="Personal" >Personal</option>
+        
+        <option value="Study" >Study</option>
+        
+        <option value="Urgent" >Urgent</option>
+        
+        <option value="Work" >Work</option>
+        
+    </select>
+    <select name="status" onchange="this.form.submit()">
+        <option value="">All statuses</option>
+        <option value="open" >Open</option>
+        <option value="done" >Done</option>
+    </select>
+    <input type="text" name="q" placeholder="Search title..." value="">
+    <button type="submit">Filter</button>
+</form>
+
+<table class="task-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Due Date</th>
+            <th>Urgency</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr class="">
+            <td>
+                <form method="post" action="/tasks/6/toggle">
+                    <button type="submit" class="check-btn">○</button>
+                </form>
+            </td>
+            <td class="title-cell">Submit STQA report</td>
+            <td>Study</td>
+            <td>2026-11-17</td>
+            <td><span class="badge badge-upcoming">Upcoming</span></td>
+            <td class="actions">
+                <a href="/tasks/6/edit">Edit</a>
+                <form method="post" action="/tasks/6/delete" onsubmit="return confirm('Delete this task?');">
+                    <button type="submit" class="link-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+        
+    </tbody>
+</table>
+
+    </div>
+</body>
+</html>

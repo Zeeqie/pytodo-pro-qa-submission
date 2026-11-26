@@ -1,0 +1,80 @@
+TC-API-003 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a003_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:05 GMT
+< Content-Type: application/json
+< Content-Length: 38
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 3,
+  "username": "a003_u"
+}
+
+--- #2 [a003_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a003_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:05 GMT
+< Content-Type: application/json
+< Content-Length: 38
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 3,
+  "username": "a003_u"
+}
+
+*** OBSERVATION: Set-Cookie at API login: session=<redacted>; HttpOnly; Path=/
+--- #3 [a003_u] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:05 GMT
+< Content-Type: application/json
+< Content-Length: 3
+< Vary: Cookie
+< Connection: close
+< body: []
+
+--- #4 [a003_u] GET http://127.0.0.1:5000/api/dashboard
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:05 GMT
+< Content-Type: application/json
+< Content-Length: 91
+< Vary: Cookie
+< Connection: close
+< body: {
+  "completed_this_week": 0,
+  "due_soon": 0,
+  "open": 0,
+  "overdue": 0,
+  "total": 0
+}
+

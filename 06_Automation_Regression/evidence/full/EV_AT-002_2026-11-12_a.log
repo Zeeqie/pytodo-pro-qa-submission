@@ -1,0 +1,92 @@
+AT-002 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome xfailed (DEF-002 (known open defect))
+--- #1 [register qa_alice] POST http://127.0.0.1:5000/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 37
+> Content-Type: application/x-www-form-urlencoded
+> body: username=qa_alice&password=Alice12345
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:28 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 189
+< Location: /
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.
+
+--- #2 [register duplicate qa_alice] POST http://127.0.0.1:5000/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 37
+> Content-Type: application/x-www-form-urlencoded
+> body: username=qa_alice&password=Other12345
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:28 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 189
+< Location: /
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.
+
+--- #3 [login second qa_alice] POST http://127.0.0.1:5000/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 37
+> Content-Type: application/x-www-form-urlencoded
+> body: username=qa_alice&password=Other12345
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:28 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 772
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Log in — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/login">PyTodo Pro</a>
+        
+    </nav>
+    <div class="container">
+        
+<div class="auth-card">
+    <h1>Log in</h1>
+    <p class="error">Invalid username or password.</p>
+    <form method="post">
+        <label>Username</label>
+        <input type="text" name="username" required>
+        <label>Password</label>
+        <input type="password" name="password" required>
+        <button type="submit">Log in</button>
+    </form>
+    <p class="muted">No account? <a href="/register">Register</a></p>
+</div>
+
+    </div>
+</body>
+</html>

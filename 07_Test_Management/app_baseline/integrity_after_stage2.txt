@@ -1,0 +1,31 @@
+Ignored file names (OS metadata, both modes): .DS_Store
+App folder: /Users/admin/Downloads/STQA_Project/pytodo-pro
+Manifest:   /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/07_Test_Management/app_baseline/app_hash_manifest_before.txt
+Baseline files: 11  Current files: 13
+UNCHANGED: 11
+MODIFIED:  0
+DELETED:   0
+NEW:       2
+
+[UNCHANGED]
+  README.md
+  app.py
+  helpers.py
+  requirements.txt
+  static/style.css
+  templates/base.html
+  templates/dashboard.html
+  templates/index.html
+  templates/login.html
+  templates/register.html
+  templates/task_form.html
+
+[MODIFIED]
+  (none)
+
+[DELETED]
+  (none)
+
+[NEW]
+  __pycache__/helpers.cpython-312.pyc
+  pytodo_pro.db

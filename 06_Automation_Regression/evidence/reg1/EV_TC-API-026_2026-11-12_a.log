@@ -1,0 +1,284 @@
+TC-API-026 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome xfailed (DEF-025 (known open defect))
+--- #1 [register a026_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a026_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:04 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 40,
+  "username": "a026_u"
+}
+
+--- #2 [a026_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a026_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:04 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 40,
+  "username": "a026_u"
+}
+
+--- #3 [a026_u] GET http://127.0.0.1:5000/api/categories
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:04 GMT
+< Content-Type: application/json
+< Content-Length: 174
+< Connection: close
+< body: [
+  {
+    "id": 2,
+    "name": "Personal"
+  },
+  {
+    "id": 3,
+    "name": "Study"
+  },
+  {
+    "id": 4,
+    "name": "Urgent"
+  },
+  {
+    "id": 1,
+    "name": "Work"
+  }
+]
+
+--- #4 [a026_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 45
+> Content-Type: application/json
+> body: {"title": "a026 work open", "category_id": 1}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:04 GMT
+< Content-Type: application/json
+< Content-Length: 242
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Work",
+  "category_id": 1,
+  "completed_at": null,
+  "created_at": "2026-11-12T05:22:04.432916",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 63,
+  "title": "a026 work open",
+  "urgency": "No due date"
+}
+
+--- #5 [a026_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 45
+> Content-Type: application/json
+> body: {"title": "a026 work done", "category_id": 1}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:04 GMT
+< Content-Type: application/json
+< Content-Length: 242
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Work",
+  "category_id": 1,
+  "completed_at": null,
+  "created_at": "2026-11-12T05:22:04.434582",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 64,
+  "title": "a026 work done",
+  "urgency": "No due date"
+}
+
+--- #6 [a026_u] PUT http://127.0.0.1:5000/api/tasks/64
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 14
+> Content-Type: application/json
+> body: {"done": true}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:04 GMT
+< Content-Type: application/json
+< Content-Length: 251
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Work",
+  "category_id": 1,
+  "completed_at": "2026-11-12 05:22:04",
+  "created_at": "2026-11-12T05:22:04.434582",
+  "description": "",
+  "done": true,
+  "due_date": null,
+  "id": 64,
+  "title": "a026 work done",
+  "urgency": "Done"
+}
+
+--- #7 [a026_u] GET http://127.0.0.1:5000/api/tasks?category=Nope&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:04 GMT
+< Content-Type: application/json
+< Content-Length: 546
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": "2026-11-12 05:22:04",
+    "created_at": "2026-11-12T05:22:04.434582",
+    "description": "",
+    "done": true,
+    "due_date": null,
+    "id": 64,
+    "title": "a026 work done",
+    "urgency": "Done"
+  },
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": null,
+    "created_at": "2026-11-12T05:22:04.432916",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 63,
+    "title": "a026 work open",
+    "urgency": "No due date"
+  }
+]
+
+*** OBSERVATION: {'category': 'Nope'}: status 200, titles ['a026 work done', 'a026 work open'] (G8, recorded)
+--- #8 [a026_u] GET http://127.0.0.1:5000/api/tasks?status=closed&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:04 GMT
+< Content-Type: application/json
+< Content-Length: 546
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": "2026-11-12 05:22:04",
+    "created_at": "2026-11-12T05:22:04.434582",
+    "description": "",
+    "done": true,
+    "due_date": null,
+    "id": 64,
+    "title": "a026 work done",
+    "urgency": "Done"
+  },
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": null,
+    "created_at": "2026-11-12T05:22:04.432916",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 63,
+    "title": "a026 work open",
+    "urgency": "No due date"
+  }
+]
+
+*** OBSERVATION: {'status': 'closed'}: status 200, titles ['a026 work done', 'a026 work open'] (G8, recorded)
+--- #9 [a026_u] GET http://127.0.0.1:5000/api/tasks?status=DONE&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:04 GMT
+< Content-Type: application/json
+< Content-Length: 546
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": "2026-11-12 05:22:04",
+    "created_at": "2026-11-12T05:22:04.434582",
+    "description": "",
+    "done": true,
+    "due_date": null,
+    "id": 64,
+    "title": "a026 work done",
+    "urgency": "Done"
+  },
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": null,
+    "created_at": "2026-11-12T05:22:04.432916",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 63,
+    "title": "a026 work open",
+    "urgency": "No due date"
+  }
+]
+
+*** OBSERVATION: {'status': 'DONE'}: status 200, titles ['a026 work done', 'a026 work open'] (G8, recorded)

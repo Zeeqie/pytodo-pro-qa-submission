@@ -1,0 +1,82 @@
+TC-API-017 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome failed
+--- #1 [username number] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 46
+> Content-Type: application/json
+> body: {"username": 12345, "password": "Passw0rd123"}
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 15553
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage6/TC-API-017_2026-11-09_1.html]
+--- #2 [password number] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 45
+> Content-Type: application/json
+> body: {"username": "a017_b", "password": 123456789}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: application/json
+< Content-Length: 34
+< Connection: close
+< body: {
+  "error": "invalid password"
+}
+
+--- #3 [username null] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 45
+> Content-Type: application/json
+> body: {"username": null, "password": "Passw0rd123"}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: application/json
+< Content-Length: 34
+< Connection: close
+< body: {
+  "error": "invalid username"
+}
+
+--- #4 [username list] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": ["a017"], "password": "Passw0rd123"}
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 15558
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage6/TC-API-017_2026-11-09_4.html]
+--- #5 [username boolean] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 45
+> Content-Type: application/json
+> body: {"username": true, "password": "Passw0rd123"}
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 15558
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage6/TC-API-017_2026-11-09_5.html]

@@ -1,0 +1,21 @@
+Read-only database check, taken after all sessions S1-S3 on 2026-11-05. Columns shown: id, username, length only.
+
+Query 1: SELECT id, username, length(username) FROM users ORDER BY id;
+id  username              length(username)
+--  --------------------  ----------------
+1   qa_alice              8
+2   q3a                   3
+3   q4ab                  4
+4   qa_len19_abcdefghij   19
+5   qa_len20_abcdefghijk  20
+6   qa_trim               7
+7   qa_pw9                6
+8   qa_alice              8
+9   qa_bob                6
+10  qa_filter             9
+11  qa_dash               7
+
+Query 2: SELECT username, COUNT(*) AS n FROM users GROUP BY username HAVING COUNT(*)>1;
+username  n
+--------  -
+qa_alice  2

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="32" time="0.111" timestamp="2026-11-06T19:57:17.748340+08:00" hostname="Zeeqies-MacBook.local"><testcase classname="tests.test_helpers" name="test_tc_wb_001_urgency_empty_no_today" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_002_urgency_none" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_003_urgency_yesterday" time="0.004" /><testcase classname="tests.test_helpers" name="test_tc_wb_004_urgency_today" time="0.001"><failure message="AssertionError: expected 'Due Today', actual 'Overdue'&#10;assert 'Overdue' == 'Due Today'&#10;  &#10;  - Due Today&#10;  + Overdue">@pytest.mark.compute_urgency
+    def test_tc_wb_004_urgency_today():
+        """TC-WB-004 (BVA today): '2026-11-05' -&gt; 'Due Today' (helpers.py:19)."""
+&gt;       check(helpers.compute_urgency("2026-11-05", today=TODAY), "Due Today")
+
+02_White_Box_Coverage/tests/test_helpers.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = 'Overdue', expected = 'Due Today'
+
+    def check(actual, expected):
+&gt;       assert actual == expected, f"expected {expected!r}, actual {actual!r}"
+E       AssertionError: expected 'Due Today', actual 'Overdue'
+E       assert 'Overdue' == 'Due Today'
+E         
+E         - Due Today
+E         + Overdue
+
+02_White_Box_Coverage/tests/test_helpers.py:21: AssertionError</failure></testcase><testcase classname="tests.test_helpers" name="test_tc_wb_005_urgency_tomorrow" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_006_urgency_plus2" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_007_urgency_plus3" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_008_urgency_invalid_format" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_009_password_none" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_010_password_len7" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_011_password_len8" time="0.000"><failure message="AssertionError: expected True, actual False&#10;assert False == True">@pytest.mark.is_valid_password
+    def test_tc_wb_011_password_len8():
+        """TC-WB-011 (BVA length 8): 'Abcdefgh' -&gt; True (helpers.py:44 'at least 8')."""
+&gt;       check(helpers.is_valid_password("Abcdefgh"), True)
+
+02_White_Box_Coverage/tests/test_helpers.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = False, expected = True
+
+    def check(actual, expected):
+&gt;       assert actual == expected, f"expected {expected!r}, actual {actual!r}"
+E       AssertionError: expected True, actual False
+E       assert False == True
+
+02_White_Box_Coverage/tests/test_helpers.py:21: AssertionError</failure></testcase><testcase classname="tests.test_helpers" name="test_tc_wb_012_password_len9" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_013_password_empty" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_014_username_none" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_015_username_len2" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_016_username_len3" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_017_username_len20" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_018_username_len21" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_019_username_underscore" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_020_username_hyphen" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_021_username_surrounding_spaces" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_022_username_non_ascii_letter" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_023_completed_none" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_024_completed_empty" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_025_completed_4_days_ago" time="0.002" /><testcase classname="tests.test_helpers" name="test_tc_wb_026_completed_long_ago_real_clock" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_027_completed_6d23h59m59s" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_028_completed_exactly_7_days" time="0.000"><failure message="AssertionError: expected True, actual False&#10;assert False == True">@pytest.mark.completed_in_last_n_days
+    def test_tc_wb_028_completed_exactly_7_days():
+        """TC-WB-028 (BVA exactly 7d 0s ago): '2026-10-29 12:00:00' -&gt; True (inclusive, helpers.py:63-65)."""
+&gt;       check(helpers.completed_in_last_n_days("2026-10-29 12:00:00", now=NOW), True)
+
+02_White_Box_Coverage/tests/test_helpers.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = False, expected = True
+
+    def check(actual, expected):
+&gt;       assert actual == expected, f"expected {expected!r}, actual {actual!r}"
+E       AssertionError: expected True, actual False
+E       assert False == True
+
+02_White_Box_Coverage/tests/test_helpers.py:21: AssertionError</failure></testcase><testcase classname="tests.test_helpers" name="test_tc_wb_029_completed_7d_plus_1s" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_030_completed_future" time="0.000" /><testcase classname="tests.test_helpers" name="test_tc_wb_031_completed_age_zero" time="0.000"><failure message="AssertionError: expected True, actual False&#10;assert False == True">@pytest.mark.completed_in_last_n_days
+    def test_tc_wb_031_completed_age_zero():
+        """TC-WB-031 (age 0 s): '2026-11-05 12:00:00' -&gt; True (assumption A-1: age 0 is within the last N days)."""
+&gt;       check(helpers.completed_in_last_n_days("2026-11-05 12:00:00", now=NOW), True)
+
+02_White_Box_Coverage/tests/test_helpers.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = False, expected = True
+
+    def check(actual, expected):
+&gt;       assert actual == expected, f"expected {expected!r}, actual {actual!r}"
+E       AssertionError: expected True, actual False
+E       assert False == True
+
+02_White_Box_Coverage/tests/test_helpers.py:21: AssertionError</failure></testcase><testcase classname="tests.test_helpers" name="test_tc_wb_032_completed_invalid_format" time="0.000" /></testsuite></testsuites>

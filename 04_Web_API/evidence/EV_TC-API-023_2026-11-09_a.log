@@ -1,0 +1,213 @@
+TC-API-023 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register a023_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a023_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 21,
+  "username": "a023_u"
+}
+
+--- #2 [a023_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a023_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 21,
+  "username": "a023_u"
+}
+
+--- #3 [a023_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 26
+> Content-Type: application/json
+> body: {"title": "a023 Buy milk"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 242
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:08.586409",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 19,
+  "title": "a023 Buy milk",
+  "urgency": "No due date"
+}
+
+--- #4 [a023_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 28
+> Content-Type: application/json
+> body: {"title": "a023 Milk shake"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 244
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:08.589118",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 20,
+  "title": "a023 Milk shake",
+  "urgency": "No due date"
+}
+
+--- #5 [a023_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 26
+> Content-Type: application/json
+> body: {"title": "a023 Pay rent"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 242
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:08.590810",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 21,
+  "title": "a023 Pay rent",
+  "urgency": "No due date"
+}
+
+--- #6 [a023_u] GET http://127.0.0.1:5000/api/tasks?q=ilk&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 539
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.589118",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 20,
+    "title": "a023 Milk shake",
+    "urgency": "No due date"
+  },
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.586409",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 19,
+    "title": "a023 Buy milk",
+    "urgency": "No due date"
+  }
+]
+
+--- #7 [a023_u] GET http://127.0.0.1:5000/api/tasks?q=rent&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 270
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.590810",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 21,
+    "title": "a023 Pay rent",
+    "urgency": "No due date"
+  }
+]
+
+--- #8 [a023_u] GET http://127.0.0.1:5000/api/tasks?q=zzz&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 3
+< Vary: Cookie
+< Connection: close
+< body: []
+

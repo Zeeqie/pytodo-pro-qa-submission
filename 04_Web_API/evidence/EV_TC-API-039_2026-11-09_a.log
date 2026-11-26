@@ -1,0 +1,183 @@
+TC-API-039 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register a039_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a039_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 51,
+  "username": "a039_u"
+}
+
+--- #2 [a039_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a039_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 51,
+  "username": "a039_u"
+}
+
+--- #3 [a039_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 22
+> Content-Type: application/json
+> body: {"title": "a039 keep"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 238
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:13.679819",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 56,
+  "title": "a039 keep",
+  "urgency": "No due date"
+}
+
+--- #4 [a039_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 23
+> Content-Type: application/json
+> body: {"title": "a039 twice"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 239
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:13.681797",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 57,
+  "title": "a039 twice",
+  "urgency": "No due date"
+}
+
+--- #5 [a039_u] DELETE http://127.0.0.1:5000/api/tasks/999999
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 0
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 21
+< Vary: Cookie
+< Connection: close
+< body: {
+  "result": "ok"
+}
+
+*** OBSERVATION: delete of a missing id -> 200 (recorded; 2xx = A-4 observation, L32)
+--- #6 [a039_u] DELETE http://127.0.0.1:5000/api/tasks/57
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 0
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 21
+< Vary: Cookie
+< Connection: close
+< body: {
+  "result": "ok"
+}
+
+--- #7 [a039_u] DELETE http://127.0.0.1:5000/api/tasks/57
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 0
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 21
+< Vary: Cookie
+< Connection: close
+< body: {
+  "result": "ok"
+}
+
+*** OBSERVATION: second delete -> 200 (recorded; 2xx = A-4 observation, L32)
+--- #8 [a039_u] GET http://127.0.0.1:5000/api/tasks/56
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 238
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:13.679819",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 56,
+  "title": "a039 keep",
+  "urgency": "No due date"
+}
+

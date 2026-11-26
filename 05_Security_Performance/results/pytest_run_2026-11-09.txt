@@ -1,0 +1,305 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/.venv/bin/python
+rootdir: /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/05_Security_Performance
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 19 items
+
+05_Security_Performance/tests/test_observations.py::test_oc_010_server_header SKIPPED [  5%]
+05_Security_Performance/tests/test_observations.py::test_oc_011_cookie_flags_and_transport SKIPPED [ 10%]
+05_Security_Performance/tests/test_observations.py::test_oc_012_cache_headers_on_html_pages SKIPPED [ 15%]
+05_Security_Performance/tests/test_observations.py::test_oc_013_login_error_for_unknown_user_vs_wrong_password SKIPPED [ 21%]
+05_Security_Performance/tests/test_observations.py::test_oc_014_per_page_all_tasks SKIPPED [ 26%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_001_wrong_passwords_are_refused PASSED [ 31%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_002_saved_cookie_after_logout FAILED [ 36%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_003_search_syntax_probes FAILED [ 42%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_004_search_condition_stays_own_data FAILED [ 47%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_005_altered_cookie_is_rejected PASSED [ 52%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_007_title_markup_shown_as_text FAILED [ 57%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_010_error_response_exposes_no_internals FAILED [ 63%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_011_categories_need_login FAILED [ 68%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_012_other_users_task_not_readable PASSED [ 73%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_013_no_db_or_source_over_http PASSED [ 78%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_015_own_pages_stay_available_after_bad_date FAILED [ 84%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_016_large_body_no_server_error PASSED [ 89%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_017_api_delete_of_other_users_task FAILED [ 94%]
+05_Security_Performance/tests/test_security.py::test_tc_sec_018_other_users_task_not_changeable PASSED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_tc_sec_002_saved_cookie_after_logout ___________________
+
+client = <function client.<locals>.make at 0x107b272e0>
+user = <function user.<locals>.make at 0x107b27100>
+
+    @pytest.mark.stride_s
+    def test_tc_sec_002_saved_cookie_after_logout(client, user):
+        """TC-SEC-002 (STRIDE-S / session replay, P5) - A session cookie saved before logout no longer works.
+    
+        Expected: after GET /logout, re-sending the cookie value saved before logout gives no access:
+        GET /api/tasks → 401 (REQ-06 'log out … ends the session'; REQ-07; STQA08 s.8 Spoofing example
+        'Session hijacking', mitigation 'Token validation'). Lead L39.
+        """
+        c = user("s002_u")
+        pre(c.get("/api/tasks"), 200, "logged in")
+        saved = c.cookies.get("session")
+        if not saved:
+            pytest.skip("BLOCKED (A-6): precondition failed - no session cookie after login")
+        c.get("/logout")
+        chk = Checks()
+        chk.status(c.get("/api/tasks"), 401, "same client after logout")
+        replay = client("replay of saved cookie")
+        chk.status(replay.get("/api/tasks", cookies={"session": saved}), 401, "saved pre-logout cookie re-sent")
+>       chk.done()
+
+05_Security_Performance/tests/test_security.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x106789f70>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: saved pre-logout cookie re-sent: expected status 401, actual 200
+
+04_Web_API/tests/support.py:199: AssertionError
+_____________________ test_tc_sec_003_search_syntax_probes _____________________
+
+user = <function user.<locals>.make at 0x107b82660>
+web_user = <function web_user.<locals>.make at 0x107b81c60>
+
+    @pytest.mark.stride_t
+    @pytest.mark.payload_gated
+    def test_tc_sec_003_search_syntax_probes(user, web_user):
+        """TC-SEC-003 (STRIDE-T / error guessing, P1) - Approved P1 probes in the search text are handled safely.
+    
+        Expected: for every approved P1 payload, GET /api/tasks?q= and GET /?q= return 200 with only the
+        user's own tasks whose title contains the text (README.md:25, 33; REQ-15), never 5xx (A-4) and
+        never a database error (STQA08 s.11 'Injection flaws – SQL injection … attacks occur when untrusted
+        data is interpreted as code'; OWASP 'Injection', STQA08 s.6). Lead L5; DEF-022.
+        """
+        items = payloads("P1")
+        c = web_user("s003_u")
+        c.create_task(title="s003 plain task")
+        chk = Checks()
+        for p in items:
+            api = c.get("/api/tasks", params={"q": p, "per_page": 100})
+            if chk.no_5xx(api, f"API search {p!r}") and chk.status(api, 200, f"API search {p!r}"):
+                chk.true(all(p in t for t in titles(api)), f"API search {p!r}: a title without the text was returned")
+            web = c.get("/", params={"q": p})
+            chk.no_5xx(web, f"web search {p!r}")
+            chk.status(web, 200, f"web search {p!r}")
+>       chk.done()
+
+05_Security_Performance/tests/test_security.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x10670edb0>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: API search "'": server error 500 caused by client input (A-4: 5xx = defect)
+E       API search "Mum's": server error 500 caused by client input (A-4: 5xx = defect)
+
+04_Web_API/tests/support.py:199: AssertionError
+_______________ test_tc_sec_004_search_condition_stays_own_data ________________
+
+user = <function user.<locals>.make at 0x107b81bc0>
+
+    @pytest.mark.stride_t
+    @pytest.mark.payload_gated
+    def test_tc_sec_004_search_condition_stays_own_data(user):
+        """TC-SEC-004 (STRIDE-T / error guessing, P2) - An approved P2 payload cannot widen the search.
+    
+        Expected: user A's API search with each approved P2 payload returns no task of user B (REQ-08) and
+        no task whose title does not contain the search text (REQ-15); never 5xx (A-4) (STQA08 s.11
+        'Injection flaws'; OWASP 'Injection', 'Broken access control', STQA08 s.6). Lead L5; DEF-022.
+        """
+        items = payloads("P2")
+        a, b = user("s004_a"), user("s004_b")
+        a.create_task(title="s004 A task")
+        b.create_task(title="s004 B task")
+        chk = Checks()
+        for p in items:
+            r = a.get("/api/tasks", params={"q": p, "per_page": 100})
+            chk.no_5xx(r, f"search {p!r}")
+            chk.true("s004 B task" not in titles(r), f"search {p!r}: user B's task returned to user A")
+            chk.true(all(p in t for t in titles(r)), f"search {p!r}: a title without the text was returned")
+>       chk.done()
+
+05_Security_Performance/tests/test_security.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x107b36030>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: search "%' OR 1=1 OR title LIKE '%": user B's task returned to user A
+E       search "%' OR 1=1 OR title LIKE '%": a title without the text was returned
+
+04_Web_API/tests/support.py:199: AssertionError
+__________________ test_tc_sec_007_title_markup_shown_as_text __________________
+
+web_user = <function web_user.<locals>.make at 0x107b82200>
+
+    @pytest.mark.stride_t
+    @pytest.mark.payload_gated
+    def test_tc_sec_007_title_markup_shown_as_text(web_user):
+        """TC-SEC-007 (STRIDE-T / error guessing, P4) - An approved inert P4 marker in a title is shown as text.
+    
+        Expected: for each approved P4 title, the task list HTML contains the title HTML-escaped and not
+        as raw markup (REQ-09 title shown as entered; Stage 3 DEF-005 Expected Result; NFR-01 'injection';
+        OWASP 'Injection', STQA08 s.6). Lead L7; DEF-005.
+        """
+        import html
+        items = payloads("P4")
+        c = web_user("s007_u")
+        chk = Checks()
+        for p in items:
+            c.create_task(title=p)
+            page = c.get("/")
+            chk.status(page, 200, "task list")
+            chk.true(p not in page.text, f"title {p!r} appears as raw markup in the page")
+            chk.true(html.escape(p, quote=False) in page.text or html.escape(p) in page.text,
+                     f"title {p!r} not shown escaped")
+>       chk.done()
+
+05_Security_Performance/tests/test_security.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x107b508f0>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: title '<b>QA-MARK-P4</b>' appears as raw markup in the page
+E       title '<b>QA-MARK-P4</b>' not shown escaped
+
+04_Web_API/tests/support.py:199: AssertionError
+_____________ test_tc_sec_010_error_response_exposes_no_internals ______________
+
+user = <function user.<locals>.make at 0x107b823e0>
+
+    @pytest.mark.stride_i
+    def test_tc_sec_010_error_response_exposes_no_internals(user):
+        """TC-SEC-010 (STRIDE-I / error guessing) - An error response shows no traceback, source or debugger.
+    
+        Expected: the response to a malformed JSON body (POST /api/tasks with a JSON list, DEF-021) shows
+        no traceback, source lines, file paths or debugger (STQA08 s.11 'Configuration errors – … debug mode
+        enabled'; OWASP 'Security misconfiguration', 'Sensitive data exposure', STQA08 s.6). The debugger
+        console is never requested. DEF-018; lead L13.
+        """
+        c = user("s010_u")
+        r = c.post("/api/tasks", json=["s010"])
+        shown = internals_shown(r)
+>       assert not shown, f"status {r.status_code}: internals shown {shown}"
+E       AssertionError: status 500: internals shown ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "']
+E       assert not ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "']
+
+05_Security_Performance/tests/test_security.py:173: AssertionError
+____________________ test_tc_sec_011_categories_need_login _____________________
+
+client = <function client.<locals>.make at 0x107b836a0>
+
+    @pytest.mark.stride_i
+    def test_tc_sec_011_categories_need_login(client):
+        """TC-SEC-011 (STRIDE-I / EP) - GET /api/categories without a session is refused.
+    
+        Expected: 401 (README.md:29 'session-cookie authenticated except register/login'; REQ-07; OWASP
+        'Broken access control', STQA08 s.6). Lead L4; risk R-14.
+        """
+        r = client("logged out").get("/api/categories")
+>       assert r.status_code == 401, f"expected 401, actual {r.status_code}"
+E       AssertionError: expected 401, actual 200
+E       assert 200 == 401
+E        +  where 200 = <Response [200]>.status_code
+
+05_Security_Performance/tests/test_security.py:184: AssertionError
+___________ test_tc_sec_015_own_pages_stay_available_after_bad_date ____________
+
+user = <function user.<locals>.make at 0x107b83ba0>
+
+    @pytest.mark.stride_d
+    def test_tc_sec_015_own_pages_stay_available_after_bad_date(user):
+        """TC-SEC-015 (STRIDE-D / error guessing) - One bad due date does not make the user's pages unavailable.
+    
+        Expected: after one API create with due_date '31/12/2026' (not YYYY-MM-DD, README.md:34), five
+        later GET /api/tasks and GET /api/dashboard requests, 1 s apart, return 200 (STQA08 s.4
+        'Availability: Guaranteeing that the system and data are available to authorized users when
+        needed'; A-4). DEF-017 (availability re-rating).
+        """
+        c = user("s015_u")
+        c.create_task(title="s015 good")
+        c.post("/api/tasks", json={"title": "s015 bad date", "due_date": "31/12/2026"})
+        chk = Checks()
+        for i in range(5):
+            chk.status(c.get("/api/tasks"), 200, f"list, check {i + 1}")
+            chk.status(c.get("/api/dashboard"), 200, f"dashboard, check {i + 1}")
+            time.sleep(1)
+>       chk.done()
+
+05_Security_Performance/tests/test_security.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x107c72330>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: list, check 1: expected status 200, actual 500
+E       dashboard, check 1: expected status 200, actual 500
+E       list, check 2: expected status 200, actual 500
+E       dashboard, check 2: expected status 200, actual 500
+E       list, check 3: expected status 200, actual 500
+E       dashboard, check 3: expected status 200, actual 500
+E       list, check 4: expected status 200, actual 500
+E       dashboard, check 4: expected status 200, actual 500
+E       list, check 5: expected status 200, actual 500
+E       dashboard, check 5: expected status 200, actual 500
+
+04_Web_API/tests/support.py:199: AssertionError
+________________ test_tc_sec_017_api_delete_of_other_users_task ________________
+
+user = <function user.<locals>.make at 0x107bb8040>
+
+    @pytest.mark.stride_e
+    def test_tc_sec_017_api_delete_of_other_users_task(user):
+        """TC-SEC-017 (STRIDE-E / EP) - User B cannot delete user A's task through the API.
+    
+        Expected: B's DELETE /api/tasks/<A's id> returns 404 or 403 and A's task still exists unchanged
+        (A's GET → 200, same title) (REQ-08; REQ-14 'a user can delete a task' = own task; OWASP 'Broken
+        access control', STQA08 s.6, s.11). Lead L6; risk R-02.
+        """
+        a, b = user("s017_a"), user("s017_b")
+        task = a.create_task(title="s017 A keep")
+        chk = Checks()
+        chk.status(b.delete(f"/api/tasks/{task['id']}"), (403, 404), "B deletes A's task")
+        after = a.task(task["id"])
+        if chk.status(after, 200, "A reads own task after B's delete"):
+            chk.true((body(after) or {}).get("title") == "s017 A keep", "A's task changed")
+>       chk.done()
+
+05_Security_Performance/tests/test_security.py:284: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x107c702c0>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: B deletes A's task: expected status 403/404, actual 200
+E       A reads own task after B's delete: expected status 200, actual 404
+
+04_Web_API/tests/support.py:199: AssertionError
+- generated xml file: /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/05_Security_Performance/results/junit_2026-11-09.xml -
+=========================== short test summary info ============================
+FAILED 05_Security_Performance/tests/test_security.py::test_tc_sec_002_saved_cookie_after_logout
+FAILED 05_Security_Performance/tests/test_security.py::test_tc_sec_003_search_syntax_probes
+FAILED 05_Security_Performance/tests/test_security.py::test_tc_sec_004_search_condition_stays_own_data
+FAILED 05_Security_Performance/tests/test_security.py::test_tc_sec_007_title_markup_shown_as_text
+FAILED 05_Security_Performance/tests/test_security.py::test_tc_sec_010_error_response_exposes_no_internals
+FAILED 05_Security_Performance/tests/test_security.py::test_tc_sec_011_categories_need_login
+FAILED 05_Security_Performance/tests/test_security.py::test_tc_sec_015_own_pages_stay_available_after_bad_date
+FAILED 05_Security_Performance/tests/test_security.py::test_tc_sec_017_api_delete_of_other_users_task
+==================== 8 failed, 6 passed, 5 skipped in 9.81s ====================

@@ -1,0 +1,607 @@
+{
+ "execution": {
+  "planned": 207,
+  "executed": 207,
+  "passed": 146,
+  "failed": 61,
+  "blocked": 0,
+  "not_run": 0,
+  "execution_rate": 100.0,
+  "pass_rate": 70.5,
+  "fail_rate": 29.5,
+  "blocked_rate": 0.0
+ },
+ "by_stage": [
+  {
+   "stage": 3,
+   "week": "W1",
+   "name": "Black-box",
+   "planned": 52,
+   "executed": 52,
+   "passed": 41,
+   "failed": 11,
+   "blocked": 0,
+   "not_run": 0
+  },
+  {
+   "stage": 4,
+   "week": "W2",
+   "name": "White-box",
+   "planned": 32,
+   "executed": 32,
+   "passed": 28,
+   "failed": 4,
+   "blocked": 0,
+   "not_run": 0
+  },
+  {
+   "stage": 5,
+   "week": "W3",
+   "name": "GUI / ACC / CMP",
+   "planned": 26,
+   "executed": 26,
+   "passed": 19,
+   "failed": 7,
+   "blocked": 0,
+   "not_run": 0
+  },
+  {
+   "stage": 6,
+   "week": "W4",
+   "name": "Web / API",
+   "planned": 75,
+   "executed": 75,
+   "passed": 45,
+   "failed": 30,
+   "blocked": 0,
+   "not_run": 0
+  },
+  {
+   "stage": 7,
+   "week": "W5",
+   "name": "Security / Perf",
+   "planned": 22,
+   "executed": 22,
+   "passed": 13,
+   "failed": 9,
+   "blocked": 0,
+   "not_run": 0
+  }
+ ],
+ "by_prefix": [
+  [
+   "TC-BB",
+   52,
+   41,
+   11,
+   0,
+   0
+  ],
+  [
+   "TC-WB",
+   32,
+   28,
+   4,
+   0,
+   0
+  ],
+  [
+   "TC-GUI",
+   11,
+   9,
+   2,
+   0,
+   0
+  ],
+  [
+   "TC-ACC",
+   9,
+   5,
+   4,
+   0,
+   0
+  ],
+  [
+   "TC-CMP",
+   6,
+   5,
+   1,
+   0,
+   0
+  ],
+  [
+   "TC-WEB",
+   25,
+   16,
+   9,
+   0,
+   0
+  ],
+  [
+   "TC-API",
+   50,
+   29,
+   21,
+   0,
+   0
+  ],
+  [
+   "TC-SEC",
+   16,
+   7,
+   9,
+   0,
+   0
+  ],
+  [
+   "TC-PERF",
+   6,
+   6,
+   0,
+   0,
+   0
+  ]
+ ],
+ "defects": {
+  "total": 31,
+  "status": {
+   "Open": 30,
+   "Rejected": 1
+  },
+  "final_open": {
+   "Moderate": 16,
+   "Major": 7,
+   "Critical": 2,
+   "Minor": 5
+  },
+  "recorded_open": {
+   "Moderate": 17,
+   "Major": 7,
+   "Minor": 5,
+   "Critical": 1
+  },
+  "final_priority_open": {
+   "Medium": 13,
+   "High": 9,
+   "Low": 8
+  },
+  "stage_found": {
+   "3": 6,
+   "4": 2,
+   "5": 8,
+   "6": 11,
+   "7": 4
+  },
+  "rejection_rate": 3.2,
+  "feature_multi": {
+   "F-01": 4,
+   "F-02": 6,
+   "F-03": 7,
+   "F-04": 6,
+   "F-05": 3,
+   "F-06": 1,
+   "F-07": 8,
+   "F-08": 1,
+   "F-09": 4,
+   "F-10": 1,
+   "F-11": 4,
+   "X": 4
+  },
+  "feature_primary": {
+   "F-01": 4,
+   "F-03": 5,
+   "F-07": 5,
+   "F-08": 1,
+   "F-09": 2,
+   "F-05": 3,
+   "X": 4,
+   "F-04": 1,
+   "F-02": 3,
+   "F-06": 1,
+   "F-10": 1
+  },
+  "cross_cutting": [
+   "DEF-015",
+   "DEF-016",
+   "DEF-018",
+   "DEF-024"
+  ]
+ },
+ "density": {
+  "confirmed": 30,
+  "loc_source": 805,
+  "loc_python": 557,
+  "loc_html": 169,
+  "loc_css": 79,
+  "per_kloc_source": 37.3,
+  "per_kloc_python": 53.9
+ },
+ "coverage": {
+  "statements": "31/31",
+  "branches": "18/18",
+  "req_covered": 25,
+  "req_total": 25,
+  "req_failing": 23
+ },
+ "automation": {
+  "at_total": 23,
+  "at_full": {
+   "Pass": 13,
+   "XFAIL": 10
+  },
+  "in_regression": 18,
+  "runs": {
+   "full": {
+    "passed": 13,
+    "xfailed": 10,
+    "failed": 0,
+    "xpassed": 0,
+    "errors": 0,
+    "seconds": 27.12
+   },
+   "reg1": {
+    "passed": 9,
+    "xfailed": 30,
+    "failed": 0,
+    "xpassed": 0,
+    "errors": 0,
+    "seconds": 16.47
+   },
+   "reg2": {
+    "passed": 9,
+    "xfailed": 30,
+    "failed": 0,
+    "xpassed": 0,
+    "errors": 0,
+    "seconds": 20.62
+   },
+   "reg3": {
+    "passed": 9,
+    "xfailed": 30,
+    "failed": 0,
+    "xpassed": 0,
+    "errors": 0,
+    "seconds": 17.46
+   }
+  },
+  "regression_defects": 25,
+  "manual_only": [
+   "DEF-004",
+   "DEF-009",
+   "DEF-012",
+   "DEF-015",
+   "DEF-031"
+  ]
+ },
+ "performance": {
+  "scenarios": [
+   {
+    "tc": "001",
+    "name": "Baseline 1 VU",
+    "req": 81.0,
+    "rps": 3.9,
+    "avg": 8.0,
+    "p90": 20.0,
+    "p95": 22.0,
+    "max": 75.0,
+    "err": 0.0,
+    "e5xx": 0.0
+   },
+   {
+    "tc": "002",
+    "name": "Web list GET / (ladder)",
+    "req": 7222.0,
+    "rps": 15.7,
+    "avg": 72.0,
+    "p90": 30.0,
+    "p95": 91.0,
+    "max": 2905.0,
+    "err": 0.0,
+    "e5xx": 0.0
+   },
+   {
+    "tc": "003 _b",
+    "name": "Dashboard (ladder)",
+    "req": 15064.0,
+    "rps": 32.7,
+    "avg": 10.0,
+    "p90": 18.0,
+    "p95": 41.0,
+    "max": 244.0,
+    "err": 0.0,
+    "e5xx": 0.0
+   },
+   {
+    "tc": "004",
+    "name": "API list per_page=100 (ladder)",
+    "req": 21086.0,
+    "rps": 45.8,
+    "avg": 31.0,
+    "p90": 91.0,
+    "p95": 138.0,
+    "max": 418.0,
+    "err": 0.0,
+    "e5xx": 0.0
+   },
+   {
+    "tc": "005",
+    "name": "API login every iter (ladder)",
+    "req": 6344.0,
+    "rps": 13.8,
+    "avg": 207.0,
+    "p90": 570.0,
+    "p95": 639.0,
+    "max": 755.0,
+    "err": 0.0,
+    "e5xx": 0.0
+   },
+   {
+    "tc": "006",
+    "name": "Stress 100 VUs, no think time",
+    "req": 2237.0,
+    "rps": 61.4,
+    "avg": 824.0,
+    "p90": 3379.0,
+    "p95": 5331.0,
+    "max": 9607.0,
+    "err": 0.0,
+    "e5xx": 0.0
+   },
+   {
+    "tc": "001 (recovery)",
+    "name": "Baseline after stress",
+    "req": 81.0,
+    "rps": 3.9,
+    "avg": 8.0,
+    "p90": 20.0,
+    "p95": 22.0,
+    "max": 71.0,
+    "err": 0.0,
+    "e5xx": 0.0
+   }
+  ],
+  "steps": {
+   "002 web list GET /": [
+    25,
+    26,
+    32,
+    54,
+    75
+   ],
+   "003 dashboard (_b)": [
+    10,
+    15,
+    17,
+    60,
+    46
+   ],
+   "004 API list (per_page=100)": [
+    7,
+    49,
+    82,
+    135,
+    166
+   ],
+   "005 API login": [
+    112,
+    117,
+    140,
+    191,
+    684
+   ]
+  }
+ },
+ "risks": {
+  "rows": [
+   {
+    "id": "R-01",
+    "risk": "Urgency labels are wrong (especially tasks due today), so users miss deadlines and dashboard counts are wrong.",
+    "L": 3,
+    "I": 3,
+    "score": 9,
+    "level": "High",
+    "rL": 3,
+    "rI": 3,
+    "rscore": 9,
+    "rlevel": "High",
+    "change": "Same",
+    "observed": "18 TCs (13 Pass, 5 Fail); confirmed by DEF-006 (1 Open). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   },
+   {
+    "id": "R-02",
+    "risk": "A user can delete another user's tasks through the API.",
+    "L": 3,
+    "I": 3,
+    "score": 9,
+    "level": "High",
+    "rL": 3,
+    "rI": 3,
+    "rscore": 9,
+    "rlevel": "High",
+    "change": "Same",
+    "observed": "5 TCs (4 Pass, 1 Fail); confirmed by DEF-028 (1 Open). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   },
+   {
+    "id": "R-03",
+    "risk": "Injection through search (SQL) or task title (script/XSS).",
+    "L": 3,
+    "I": 3,
+    "score": 9,
+    "level": "High",
+    "rL": 3,
+    "rI": 3,
+    "rscore": 9,
+    "rlevel": "High",
+    "change": "Same",
+    "observed": "6 TCs (1 Pass, 5 Fail); confirmed by DEF-005, DEF-022 (2 Open). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   },
+   {
+    "id": "R-04",
+    "risk": "Duplicate usernames break login and account identity.",
+    "L": 3,
+    "I": 3,
+    "score": 9,
+    "level": "High",
+    "rL": 3,
+    "rI": 3,
+    "rscore": 9,
+    "rlevel": "High",
+    "change": "Same",
+    "observed": "4 TCs (1 Pass, 3 Fail); confirmed by DEF-002 (1 Open). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   },
+   {
+    "id": "R-05",
+    "risk": "A valid 8-character password is rejected at registration.",
+    "L": 3,
+    "I": 2,
+    "score": 6,
+    "level": "High",
+    "rL": 3,
+    "rI": 2,
+    "rscore": 6,
+    "rlevel": "High",
+    "change": "Same",
+    "observed": "12 TCs (7 Pass, 5 Fail); confirmed by DEF-001 (1 Open). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   },
+   {
+    "id": "R-06",
+    "risk": "'Completed in last 7 days' counter excludes tasks completed exactly 7 days ago.",
+    "L": 3,
+    "I": 2,
+    "score": 6,
+    "level": "High",
+    "rL": 2,
+    "rI": 2,
+    "rscore": 4,
+    "rlevel": "Medium",
+    "change": "Down",
+    "observed": "10 TCs (8 Pass, 2 Fail); confirmed by DEF-007, DEF-008 (2 Open). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   },
+   {
+    "id": "R-07",
+    "risk": "Invalid task data is accepted or crashes pages (empty title, bad date format, unknown category).",
+    "L": 2,
+    "I": 3,
+    "score": 6,
+    "level": "High",
+    "rL": 3,
+    "rI": 3,
+    "rscore": 9,
+    "rlevel": "High",
+    "change": "Up",
+    "observed": "25 TCs (5 Pass, 20 Fail); confirmed by DEF-003, DEF-004, DEF-017, DEF-019, DEF-020, DEF-021, DEF-027 (7 Open). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   },
+   {
+    "id": "R-08",
+    "risk": "Session/configuration weaknesses (hard-coded secret key, debug mode, no CSRF tokens).",
+    "L": 2,
+    "I": 3,
+    "score": 6,
+    "level": "High",
+    "rL": 3,
+    "rI": 3,
+    "rscore": 9,
+    "rlevel": "High",
+    "change": "Up",
+    "observed": "14 TCs (10 Pass, 4 Fail); confirmed by DEF-018, DEF-029, DEF-031 (3 Open). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   },
+   {
+    "id": "R-09",
+    "risk": "Completion state is inconsistent (completed_at not set/cleared correctly; non-boolean 'done' values via API).",
+    "L": 2,
+    "I": 2,
+    "score": 4,
+    "level": "Medium",
+    "rL": 3,
+    "rI": 3,
+    "rscore": 9,
+    "rlevel": "High",
+    "change": "Up",
+    "observed": "6 TCs (4 Pass, 2 Fail); confirmed by DEF-006, DEF-023 (2 Open). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   },
+   {
+    "id": "R-10",
+    "risk": "Filtering, search or pagination returns wrong results.",
+    "L": 2,
+    "I": 2,
+    "score": 4,
+    "level": "Medium",
+    "rL": 3,
+    "rI": 3,
+    "rscore": 9,
+    "rlevel": "High",
+    "change": "Up",
+    "observed": "15 TCs (12 Pass, 3 Fail); confirmed by DEF-022, DEF-025 (2 Open). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   },
+   {
+    "id": "R-11",
+    "risk": "Usability or accessibility barriers on forms and pages.",
+    "L": 2,
+    "I": 2,
+    "score": 4,
+    "level": "Medium",
+    "rL": 3,
+    "rI": 2,
+    "rscore": 6,
+    "rlevel": "High",
+    "change": "Up",
+    "observed": "22 TCs (15 Pass, 7 Fail); confirmed by DEF-009, DEF-010, DEF-011, DEF-012, DEF-014, DEF-015, DEF-016 (7 Open). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   },
+   {
+    "id": "R-12",
+    "risk": "Inconsistent behaviour across browsers (date input, layout).",
+    "L": 2,
+    "I": 2,
+    "score": 4,
+    "level": "Medium",
+    "rL": 3,
+    "rI": 2,
+    "rscore": 6,
+    "rlevel": "High",
+    "change": "Up",
+    "observed": "7 TCs (5 Pass, 2 Fail); confirmed by DEF-016 (1 Open). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   },
+   {
+    "id": "R-13",
+    "risk": "Slow responses under load on busy pages/endpoints.",
+    "L": 2,
+    "I": 2,
+    "score": 4,
+    "level": "Medium",
+    "rL": 2,
+    "rI": 2,
+    "rscore": 4,
+    "rlevel": "Medium",
+    "change": "Same",
+    "observed": "6 TCs (6 Pass, 0 Fail); no defect found - no documented performance target (NFR-04). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   },
+   {
+    "id": "R-14",
+    "risk": "Category list readable without login, contrary to README.",
+    "L": 3,
+    "I": 1,
+    "score": 3,
+    "level": "Medium",
+    "rL": 3,
+    "rI": 1,
+    "rscore": 3,
+    "rlevel": "Medium",
+    "change": "Same",
+    "observed": "1 TC (0 Pass, 1 Fail); confirmed by DEF-030 (1 Open). Residual re-score: 08_Final_QA_Report/03_Residual_Risk.md (Risks columns L-Q)."
+   }
+  ],
+  "old_levels": {
+   "High": 8,
+   "Medium": 6
+  },
+  "new_levels": {
+   "High": 11,
+   "Medium": 3
+  },
+  "changes": {
+   "Same": 7,
+   "Down": 1,
+   "Up": 6
+  }
+ }
+}

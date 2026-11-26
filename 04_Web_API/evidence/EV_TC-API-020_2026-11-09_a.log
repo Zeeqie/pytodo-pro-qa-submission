@@ -1,0 +1,90 @@
+TC-API-020 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a020_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 18,
+  "username": "a020_u"
+}
+
+--- #2 [wrong password] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 48
+> Content-Type: application/json
+> body: {"username": "a020_u", "password": "Wrong12345"}
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: application/json
+< Content-Length: 37
+< Connection: close
+< body: {
+  "error": "invalid credentials"
+}
+
+--- #3 [wrong password] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+
+--- #4 [password with different case] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a020_u", "password": "passw0rd123"}
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 37
+< Connection: close
+< body: {
+  "error": "invalid credentials"
+}
+
+--- #5 [password with different case] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+

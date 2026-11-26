@@ -1,0 +1,44 @@
+AT-004 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome xfailed (DEF-005 (known open defect))
+--- #1 [register at004_alice] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 54
+> Content-Type: application/json
+> body: {"username": "at004_alice", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:16 GMT
+< Content-Type: application/json
+< Content-Length: 43
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 1,
+  "username": "at004_alice"
+}
+
+--- #2 [at004_alice] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 54
+> Content-Type: application/json
+> body: {"username": "at004_alice", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:16 GMT
+< Content-Type: application/json
+< Content-Length: 43
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 1,
+  "username": "at004_alice"
+}
+
+*** OBSERVATION: list shows 'Test bold & co'; rendered as bold element: True

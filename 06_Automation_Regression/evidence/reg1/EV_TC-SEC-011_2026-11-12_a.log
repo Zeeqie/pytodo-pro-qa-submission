@@ -1,0 +1,31 @@
+TC-SEC-011 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome xfailed (DEF-030 (known open defect))
+--- #1 [logged out] GET http://127.0.0.1:5000/api/categories
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:05 GMT
+< Content-Type: application/json
+< Content-Length: 174
+< Connection: close
+< body: [
+  {
+    "id": 2,
+    "name": "Personal"
+  },
+  {
+    "id": 3,
+    "name": "Study"
+  },
+  {
+    "id": 4,
+    "name": "Urgent"
+  },
+  {
+    "id": 1,
+    "name": "Work"
+  }
+]
+

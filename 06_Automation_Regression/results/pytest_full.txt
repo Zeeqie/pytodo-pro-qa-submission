@@ -1,0 +1,79 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+Stage 8 run full: copy /Users/admin/Downloads/STQA_Project/tools_out/stage8_app, evidence /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/06_Automation_Regression/evidence/full
+rootdir: /Users/admin/Downloads/STQA_Project/pytodo-pro-qa
+configfile: 06_Automation_Regression/pytest.ini
+plugins: cov-7.1.0
+collected 23 items
+
+06_Automation_Regression/tests/test_at_browser.py x.x.                   [ 17%]
+06_Automation_Regression/tests/test_at_html_checks.py xxxx               [ 34%]
+06_Automation_Regression/tests/test_at_http.py .x..x........xx           [100%]
+
+==================================== PASSES ====================================
+- generated xml file: /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/06_Automation_Regression/results/junit_full.xml -
+============================== slowest durations ===============================
+12.27s setup    06_Automation_Regression/tests/test_at_browser.py::test_at_004_title_with_html_characters_shown_literally
+4.91s call     06_Automation_Regression/tests/test_at_browser.py::test_at_018_register_form_rules_and_password_boundary
+1.81s setup    06_Automation_Regression/tests/test_at_browser.py::test_at_009_delete_after_confirm
+1.77s setup    06_Automation_Regression/tests/test_at_browser.py::test_at_019_back_after_logout_requires_login
+1.29s call     06_Automation_Regression/tests/test_at_browser.py::test_at_004_title_with_html_characters_shown_literally
+0.61s setup    06_Automation_Regression/tests/test_at_browser.py::test_at_018_register_form_rules_and_password_boundary
+0.21s setup    06_Automation_Regression/tests/test_at_http.py::test_at_017_reopen_updates_dashboard
+0.19s setup    06_Automation_Regression/tests/test_at_http.py::test_at_010_filter_by_category
+0.19s setup    06_Automation_Regression/tests/test_at_http.py::test_at_012_filter_by_done_status
+0.19s setup    06_Automation_Regression/tests/test_at_http.py::test_at_013_search_by_title
+0.18s setup    06_Automation_Regression/tests/test_at_http.py::test_at_011_filter_by_open_status
+0.18s setup    06_Automation_Regression/tests/test_at_http.py::test_at_014_combined_filters
+0.18s setup    06_Automation_Regression/tests/test_at_http.py::test_at_015_search_with_no_match
+0.17s call     06_Automation_Regression/tests/test_at_browser.py::test_at_019_back_after_logout_requires_login
+0.17s setup    06_Automation_Regression/tests/test_at_html_checks.py::test_at_021_no_empty_table_headers
+0.16s setup    06_Automation_Regression/tests/test_at_html_checks.py::test_at_020_form_labels_are_programmatically_linked
+0.16s setup    06_Automation_Regression/tests/test_at_http.py::test_at_006_edit_title_to_spaces_is_rejected
+0.16s setup    06_Automation_Regression/tests/test_at_html_checks.py::test_at_022_toggle_button_name_describes_action
+0.16s setup    06_Automation_Regression/tests/test_at_http.py::test_at_007_reopen_a_done_task
+0.15s setup    06_Automation_Regression/tests/test_at_html_checks.py::test_at_023_viewport_meta_tag_present
+0.15s call     06_Automation_Regression/tests/test_at_http.py::test_at_003_create_task_with_all_fields
+0.15s setup    06_Automation_Regression/tests/test_at_http.py::test_at_008_done_label_wins_over_overdue
+0.15s call     06_Automation_Regression/tests/test_at_http.py::test_at_005_create_task_with_title_only
+0.15s setup    06_Automation_Regression/tests/test_at_http.py::test_at_016_urgency_life_cycle
+0.15s call     06_Automation_Regression/tests/test_at_http.py::test_at_001_username_spaces_are_stripped
+0.15s setup    06_Automation_Regression/tests/test_at_http.py::test_at_002_duplicate_account_can_log_in
+0.14s call     06_Automation_Regression/tests/test_at_browser.py::test_at_009_delete_after_confirm
+0.09s teardown 06_Automation_Regression/tests/test_at_browser.py::test_at_018_register_form_rules_and_password_boundary
+0.08s teardown 06_Automation_Regression/tests/test_at_browser.py::test_at_009_delete_after_confirm
+0.08s teardown 06_Automation_Regression/tests/test_at_browser.py::test_at_004_title_with_html_characters_shown_literally
+0.08s teardown 06_Automation_Regression/tests/test_at_browser.py::test_at_019_back_after_logout_requires_login
+0.07s call     06_Automation_Regression/tests/test_at_http.py::test_at_002_duplicate_account_can_log_in
+0.02s call     06_Automation_Regression/tests/test_at_http.py::test_at_016_urgency_life_cycle
+0.01s call     06_Automation_Regression/tests/test_at_html_checks.py::test_at_020_form_labels_are_programmatically_linked
+0.01s call     06_Automation_Regression/tests/test_at_http.py::test_at_006_edit_title_to_spaces_is_rejected
+0.01s call     06_Automation_Regression/tests/test_at_html_checks.py::test_at_023_viewport_meta_tag_present
+0.01s call     06_Automation_Regression/tests/test_at_http.py::test_at_017_reopen_updates_dashboard
+
+(32 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+PASSED 06_Automation_Regression/tests/test_at_browser.py::test_at_009_delete_after_confirm
+PASSED 06_Automation_Regression/tests/test_at_browser.py::test_at_019_back_after_logout_requires_login
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_001_username_spaces_are_stripped
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_003_create_task_with_all_fields
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_005_create_task_with_title_only
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_007_reopen_a_done_task
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_008_done_label_wins_over_overdue
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_010_filter_by_category
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_011_filter_by_open_status
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_012_filter_by_done_status
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_013_search_by_title
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_014_combined_filters
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_015_search_with_no_match
+XFAIL 06_Automation_Regression/tests/test_at_browser.py::test_at_004_title_with_html_characters_shown_literally - DEF-005 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_browser.py::test_at_018_register_form_rules_and_password_boundary - DEF-001 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_html_checks.py::test_at_020_form_labels_are_programmatically_linked - DEF-010 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_html_checks.py::test_at_021_no_empty_table_headers - DEF-011 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_html_checks.py::test_at_022_toggle_button_name_describes_action - DEF-014 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_html_checks.py::test_at_023_viewport_meta_tag_present - DEF-016 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_http.py::test_at_002_duplicate_account_can_log_in - DEF-002 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_http.py::test_at_006_edit_title_to_spaces_is_rejected - DEF-003 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_http.py::test_at_016_urgency_life_cycle - DEF-006 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_http.py::test_at_017_reopen_updates_dashboard - DEF-006 (known open defect)
+======================= 13 passed, 10 xfailed in 27.12s ========================

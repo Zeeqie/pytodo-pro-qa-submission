@@ -1,0 +1,416 @@
+TC-WEB-023 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome xfailed (DEF-018 (known open defect))
+--- #1 [register w023_1] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "w023_1", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:02 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 30,
+  "username": "w023_1"
+}
+
+--- #2 [w023_1] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "w023_1", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:02 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 30,
+  "username": "w023_1"
+}
+
+--- #3 [w023_1] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 5
+> body: ["x"]
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:02 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 17028
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-WEB-023_2026-11-12_3.html]
+--- #4 [register w023_2] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "w023_2", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:02 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 31,
+  "username": "w023_2"
+}
+
+--- #5 [w023_2 (web)] POST http://127.0.0.1:5000/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 36
+> Content-Type: application/x-www-form-urlencoded
+> body: username=w023_2&password=Passw0rd123
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:02 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 189
+< Location: /
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.
+
+--- #6 [w023_2 (web)] GET http://127.0.0.1:5000/
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:02 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 1763
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Tasks — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/">PyTodo Pro</a>
+        
+        <div class="nav-links">
+            <a href="/">Tasks</a>
+            <a href="/dashboard">Dashboard</a>
+            <span class="nav-user">w023_2</span>
+            <a href="/logout">Log out</a>
+        </div>
+        
+    </nav>
+    <div class="container">
+        
+<div class="page-header">
+    <h1>My Tasks</h1>
+    <a class="btn" href="/tasks/new">+ New Task</a>
+</div>
+
+<form method="get" class="filters">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All categories</option>
+        
+        <option value="Personal" >Personal</option>
+        
+        <option value="Study" >Study</option>
+        
+        <option value="Urgent" >Urgent</option>
+        
+        <option value="Work" >Work</option>
+        
+    </select>
+    <select name="status" onchange="this.form.submit()">
+        <option value="">All statuses</option>
+        <option value="open" >Open</option>
+        <option value="done" >Done</option>
+    </select>
+    <input type="text" name="q" placeholder="Search title..." value="">
+    <button type="submit">Filter</button>
+</form>
+
+<table class="task-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Due Date</th>
+            <th>Urgency</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr><td colspan="6" class="empty">No tasks match your filters.</td></tr>
+        
+    </tbody>
+</table>
+
+    </div>
+</body>
+</html>
+--- #7 [w023_2 (web)] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 48
+> Content-Type: application/json
+> body: {"title": "w023 date", "due_date": "2026-02-29"}
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:02 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 25240
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-WEB-023_2026-11-12_7.html]
+--- #8 [w023_2 (web)] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:02 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 25102
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-WEB-023_2026-11-12_8.html]
+--- #9 [w023_2 (web)] GET http://127.0.0.1:5000/
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:02 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 25138
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-WEB-023_2026-11-12_9.html]
+--- #10 [register w023_3] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "w023_3", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:02 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 32,
+  "username": "w023_3"
+}
+
+--- #11 [w023_3] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "w023_3", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:02 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 32,
+  "username": "w023_3"
+}
+
+--- #12 [w023_3] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 23
+> Content-Type: application/json
+> body: {"title": "Mum's call"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:02 GMT
+< Content-Type: application/json
+< Content-Length: 239
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-12T05:22:02.997091",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 51,
+  "title": "Mum's call",
+  "urgency": "No due date"
+}
+
+--- #13 [w023_3] GET http://127.0.0.1:5000/api/tasks?q=Mum%27s
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 16936
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-WEB-023_2026-11-12_13.html]
+--- #14 [register w023_4] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "w023_4", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 33,
+  "username": "w023_4"
+}
+
+--- #15 [w023_4] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "w023_4", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 33,
+  "username": "w023_4"
+}
+
+--- #16 [w023_4] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 23
+> Content-Type: application/json
+> body: {"title": "w023 title"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: application/json
+< Content-Length: 239
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-12T05:22:03.150735",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 52,
+  "title": "w023 title",
+  "urgency": "No due date"
+}
+
+--- #17 [w023_4] PUT http://127.0.0.1:5000/api/tasks/52
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 15
+> Content-Type: application/json
+> body: {"title": null}
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 16894
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-WEB-023_2026-11-12_17.html]
+--- #18 [anon] GET http://127.0.0.1:5000/no-such-page
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 404 NOT FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+
+*** OBSERVATION: statuses: POST /api/tasks 500, POST /api/tasks 500, GET /api/tasks 500, GET / 500, GET /api/tasks?q=Mum%27s 500, PUT /api/tasks/52 500, GET /no-such-page 404

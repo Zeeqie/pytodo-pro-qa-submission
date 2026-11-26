@@ -1,0 +1,438 @@
+AT-022 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome xfailed (DEF-014 (known open defect))
+--- #1 [register at_html_user] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 55
+> Content-Type: application/json
+> body: {"username": "at_html_user", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:27 GMT
+< Content-Type: application/json
+< Content-Length: 44
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 7,
+  "username": "at_html_user"
+}
+
+--- #2 [at_html_user (web)] POST http://127.0.0.1:5000/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 42
+> Content-Type: application/x-www-form-urlencoded
+> body: username=at_html_user&password=Passw0rd123
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:27 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 189
+< Location: /
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.
+
+--- #3 [at_html_user (web)] GET http://127.0.0.1:5000/
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:27 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 3133
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Tasks — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/">PyTodo Pro</a>
+        
+        <div class="nav-links">
+            <a href="/">Tasks</a>
+            <a href="/dashboard">Dashboard</a>
+            <span class="nav-user">at_html_user</span>
+            <a href="/logout">Log out</a>
+        </div>
+        
+    </nav>
+    <div class="container">
+        
+<div class="page-header">
+    <h1>My Tasks</h1>
+    <a class="btn" href="/tasks/new">+ New Task</a>
+</div>
+
+<form method="get" class="filters">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All categories</option>
+        
+        <option value="Personal" >Personal</option>
+        
+        <option value="Study" >Study</option>
+        
+        <option value="Urgent" >Urgent</option>
+        
+        <option value="Work" >Work</option>
+        
+    </select>
+    <select name="status" onchange="this.form.submit()">
+        <option value="">All statuses</option>
+        <option value="open" >Open</option>
+        <option value="done" >Done</option>
+    </select>
+    <input type="text" name="q" placeholder="Search title..." value="">
+    <button type="submit">Filter</button>
+</form>
+
+<table class="task-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Due Date</th>
+            <th>Urgency</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr class="">
+            <td>
+                <form method="post" action="/tasks/5/toggle">
+                    <button type="submit" class="check-btn">○</button>
+                </form>
+            </td>
+            <td class="title-cell">Proxy task</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="badge badge-no-due-date">No due date</span></td>
+            <td class="actions">
+                <a href="/tasks/5/edit">Edit</a>
+                <form method="post" action="/tasks/5/delete" onsubmit="return confirm('Delete this task?');">
+                    <button type="submit" class="link-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td>
+                <form method="post" action="/tasks/4/toggle">
+                    <button type="submit" class="check-btn">○</button>
+                </form>
+            </td>
+            <td class="title-cell">Proxy task</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="badge badge-no-due-date">No due date</span></td>
+            <td class="actions">
+                <a href="/tasks/4/edit">Edit</a>
+                <form method="post" action="/tasks/4/delete" onsubmit="return confirm('Delete this task?');">
+                    <button type="submit" class="link-btn">Delete</but
+--- #4 [at_html_user (web)] POST http://127.0.0.1:5000/tasks/new
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 52
+> Content-Type: application/x-www-form-urlencoded
+> body: title=Proxy+task&description=&category_id=&due_date=
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:27 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 189
+< Location: /
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.
+
+--- #5 [at_html_user (web)] GET http://127.0.0.1:5000/
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:27 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 3860
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Tasks — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/">PyTodo Pro</a>
+        
+        <div class="nav-links">
+            <a href="/">Tasks</a>
+            <a href="/dashboard">Dashboard</a>
+            <span class="nav-user">at_html_user</span>
+            <a href="/logout">Log out</a>
+        </div>
+        
+    </nav>
+    <div class="container">
+        
+<div class="page-header">
+    <h1>My Tasks</h1>
+    <a class="btn" href="/tasks/new">+ New Task</a>
+</div>
+
+<form method="get" class="filters">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All categories</option>
+        
+        <option value="Personal" >Personal</option>
+        
+        <option value="Study" >Study</option>
+        
+        <option value="Urgent" >Urgent</option>
+        
+        <option value="Work" >Work</option>
+        
+    </select>
+    <select name="status" onchange="this.form.submit()">
+        <option value="">All statuses</option>
+        <option value="open" >Open</option>
+        <option value="done" >Done</option>
+    </select>
+    <input type="text" name="q" placeholder="Search title..." value="">
+    <button type="submit">Filter</button>
+</form>
+
+<table class="task-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Due Date</th>
+            <th>Urgency</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr class="">
+            <td>
+                <form method="post" action="/tasks/6/toggle">
+                    <button type="submit" class="check-btn">○</button>
+                </form>
+            </td>
+            <td class="title-cell">Proxy task</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="badge badge-no-due-date">No due date</span></td>
+            <td class="actions">
+                <a href="/tasks/6/edit">Edit</a>
+                <form method="post" action="/tasks/6/delete" onsubmit="return confirm('Delete this task?');">
+                    <button type="submit" class="link-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td>
+                <form method="post" action="/tasks/5/toggle">
+                    <button type="submit" class="check-btn">○</button>
+                </form>
+            </td>
+            <td class="title-cell">Proxy task</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="badge badge-no-due-date">No due date</span></td>
+            <td class="actions">
+                <a href="/tasks/5/edit">Edit</a>
+                <form method="post" action="/tasks/5/delete" onsubmit="return confirm('Delete this task?');">
+                    <button type="submit" class="link-btn">Delete</but
+--- #6 [at_html_user (web)] GET http://127.0.0.1:5000/api/tasks?per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:27 GMT
+< Content-Type: application/json
+< Content-Length: 792
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-12T05:20:27.836915",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 6,
+    "title": "Proxy task",
+    "urgency": "No due date"
+  },
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-12T05:20:27.670126",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 5,
+    "title": "Proxy task",
+    "urgency": "No due date"
+  },
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-12T05:20:27.495079",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 4,
+    "title": "Proxy task",
+    "urgency": "No due date"
+  }
+]
+
+--- #7 [at_html_user (web)] GET http://127.0.0.1:5000/
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:27 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 3860
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Tasks — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/">PyTodo Pro</a>
+        
+        <div class="nav-links">
+            <a href="/">Tasks</a>
+            <a href="/dashboard">Dashboard</a>
+            <span class="nav-user">at_html_user</span>
+            <a href="/logout">Log out</a>
+        </div>
+        
+    </nav>
+    <div class="container">
+        
+<div class="page-header">
+    <h1>My Tasks</h1>
+    <a class="btn" href="/tasks/new">+ New Task</a>
+</div>
+
+<form method="get" class="filters">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All categories</option>
+        
+        <option value="Personal" >Personal</option>
+        
+        <option value="Study" >Study</option>
+        
+        <option value="Urgent" >Urgent</option>
+        
+        <option value="Work" >Work</option>
+        
+    </select>
+    <select name="status" onchange="this.form.submit()">
+        <option value="">All statuses</option>
+        <option value="open" >Open</option>
+        <option value="done" >Done</option>
+    </select>
+    <input type="text" name="q" placeholder="Search title..." value="">
+    <button type="submit">Filter</button>
+</form>
+
+<table class="task-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Due Date</th>
+            <th>Urgency</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr class="">
+            <td>
+                <form method="post" action="/tasks/6/toggle">
+                    <button type="submit" class="check-btn">○</button>
+                </form>
+            </td>
+            <td class="title-cell">Proxy task</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="badge badge-no-due-date">No due date</span></td>
+            <td class="actions">
+                <a href="/tasks/6/edit">Edit</a>
+                <form method="post" action="/tasks/6/delete" onsubmit="return confirm('Delete this task?');">
+                    <button type="submit" class="link-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td>
+                <form method="post" action="/tasks/5/toggle">
+                    <button type="submit" class="check-btn">○</button>
+                </form>
+            </td>
+            <td class="title-cell">Proxy task</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="badge badge-no-due-date">No due date</span></td>
+            <td class="actions">
+                <a href="/tasks/5/edit">Edit</a>
+                <form method="post" action="/tasks/5/delete" onsubmit="return confirm('Delete this task?');">
+                    <button type="submit" class="link-btn">Delete</but

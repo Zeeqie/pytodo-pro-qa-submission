@@ -1,0 +1,191 @@
+TC-API-005 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register a005_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a005_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:05 GMT
+< Content-Type: application/json
+< Content-Length: 38
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 5,
+  "username": "a005_u"
+}
+
+--- #2 [a005_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a005_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:06 GMT
+< Content-Type: application/json
+< Content-Length: 38
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 5,
+  "username": "a005_u"
+}
+
+--- #3 [a005_u] GET http://127.0.0.1:5000/api/categories
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:06 GMT
+< Content-Type: application/json
+< Content-Length: 174
+< Connection: close
+< body: [
+  {
+    "id": 2,
+    "name": "Personal"
+  },
+  {
+    "id": 3,
+    "name": "Study"
+  },
+  {
+    "id": 4,
+    "name": "Urgent"
+  },
+  {
+    "id": 1,
+    "name": "Work"
+  }
+]
+
+--- #4 [a005_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 45
+> Content-Type: application/json
+> body: {"title": "a005 Work open", "category_id": 1}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:06 GMT
+< Content-Type: application/json
+< Content-Length: 241
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Work",
+  "category_id": 1,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:06.028995",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 1,
+  "title": "a005 Work open",
+  "urgency": "No due date"
+}
+
+--- #5 [a005_u] GET http://127.0.0.1:5000/api/categories
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:06 GMT
+< Content-Type: application/json
+< Content-Length: 174
+< Connection: close
+< body: [
+  {
+    "id": 2,
+    "name": "Personal"
+  },
+  {
+    "id": 3,
+    "name": "Study"
+  },
+  {
+    "id": 4,
+    "name": "Urgent"
+  },
+  {
+    "id": 1,
+    "name": "Work"
+  }
+]
+
+--- #6 [a005_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 41
+> Content-Type: application/json
+> body: {"title": "a005 Study", "category_id": 3}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:06 GMT
+< Content-Type: application/json
+< Content-Length: 238
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Study",
+  "category_id": 3,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:06.032581",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 2,
+  "title": "a005 Study",
+  "urgency": "No due date"
+}
+
+--- #7 [a005_u] GET http://127.0.0.1:5000/api/tasks?category=Work&status=open&q=a005&per_page=10
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:06 GMT
+< Content-Type: application/json
+< Content-Length: 269
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:06.028995",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 1,
+    "title": "a005 Work open",
+    "urgency": "No due date"
+  }
+]
+

@@ -1,0 +1,38 @@
+OC-001 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome skipped
+--- #1 [register] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 50
+> Content-Type: application/json
+> body: {"username": "oc001_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: application/json
+< Content-Length: 40
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 74,
+  "username": "oc001_u"
+}
+
+--- #2 [register] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: application/json
+< Content-Length: 3
+< Vary: Cookie
+< Connection: close
+< body: []
+
+*** OBSERVATION: after registration the same client gets GET /api/tasks -> 200 (auto-login: yes)

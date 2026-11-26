@@ -1,0 +1,7 @@
+AT-018 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome xfailed (DEF-001 (known open defect))
+*** OBSERVATION: input attributes (recorded only): {'username': {'required': 'true', 'minlength': None, 'maxlength': None, 'pattern': ''}, 'password': {'required': 'true', 'minlength': None, 'maxlength': None, 'pattern': ''}}
+*** OBSERVATION: empty form: stays on /register, browser valueMissing=True, page error None
+*** OBSERVATION: cd/11-char password: page /register, error 'Username must be 3-20 characters (letters, numbers, underscore).'
+*** OBSERVATION: m002_pw7/7-char password: page /register, error 'Password must be at least 8 characters.'
+*** OBSERVATION: m002_pw8/8-char password: page /register, error 'Password must be at least 8 characters.'
+*** OBSERVATION: m002_pw9/9-char password: page /, error None

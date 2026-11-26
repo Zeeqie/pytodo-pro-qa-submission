@@ -1,0 +1,511 @@
+TC-API-031 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome failed
+--- #1 [register a031_0] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a031_0", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:10 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 32,
+  "username": "a031_0"
+}
+
+--- #2 [a031_0] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a031_0", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:10 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 32,
+  "username": "a031_0"
+}
+
+--- #3 [a031_0] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 54
+> Content-Type: application/json
+> body: {"title": "a031 2026-02-28", "due_date": "2026-02-28"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:10 GMT
+< Content-Type: application/json
+< Content-Length: 248
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:10.647630",
+  "description": "",
+  "done": false,
+  "due_date": "2026-02-28",
+  "id": 36,
+  "title": "a031 2026-02-28",
+  "urgency": "Overdue"
+}
+
+--- #4 [a031_0] GET http://127.0.0.1:5000/api/tasks?per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:10 GMT
+< Content-Type: application/json
+< Content-Length: 276
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:10.647630",
+    "description": "",
+    "done": false,
+    "due_date": "2026-02-28",
+    "id": 36,
+    "title": "a031 2026-02-28",
+    "urgency": "Overdue"
+  }
+]
+
+--- #5 [register a031_1] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a031_1", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:10 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 33,
+  "username": "a031_1"
+}
+
+--- #6 [a031_1] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a031_1", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:10 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 33,
+  "username": "a031_1"
+}
+
+--- #7 [a031_1] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 54
+> Content-Type: application/json
+> body: {"title": "a031 2026-02-29", "due_date": "2026-02-29"}
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:10 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 25240
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage6/TC-API-031_2026-11-09_7.html]
+--- #8 [a031_1] GET http://127.0.0.1:5000/api/tasks?per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:10 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 25102
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage6/TC-API-031_2026-11-09_8.html]
+--- #9 [register a031_2] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a031_2", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:10 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 34,
+  "username": "a031_2"
+}
+
+--- #10 [a031_2] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a031_2", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:10 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 34,
+  "username": "a031_2"
+}
+
+--- #11 [a031_2] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 54
+> Content-Type: application/json
+> body: {"title": "a031 2028-02-29", "due_date": "2028-02-29"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:10 GMT
+< Content-Type: application/json
+< Content-Length: 249
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:10.947295",
+  "description": "",
+  "done": false,
+  "due_date": "2028-02-29",
+  "id": 38,
+  "title": "a031 2028-02-29",
+  "urgency": "Upcoming"
+}
+
+--- #12 [a031_2] GET http://127.0.0.1:5000/api/tasks?per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:10 GMT
+< Content-Type: application/json
+< Content-Length: 277
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:10.947295",
+    "description": "",
+    "done": false,
+    "due_date": "2028-02-29",
+    "id": 38,
+    "title": "a031 2028-02-29",
+    "urgency": "Upcoming"
+  }
+]
+
+--- #13 [register a031_3] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a031_3", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:11 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 35,
+  "username": "a031_3"
+}
+
+--- #14 [a031_3] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a031_3", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:11 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 35,
+  "username": "a031_3"
+}
+
+--- #15 [a031_3] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 54
+> Content-Type: application/json
+> body: {"title": "a031 2026-12-31", "due_date": "2026-12-31"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:11 GMT
+< Content-Type: application/json
+< Content-Length: 249
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:11.093237",
+  "description": "",
+  "done": false,
+  "due_date": "2026-12-31",
+  "id": 39,
+  "title": "a031 2026-12-31",
+  "urgency": "Upcoming"
+}
+
+--- #16 [a031_3] GET http://127.0.0.1:5000/api/tasks?per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:11 GMT
+< Content-Type: application/json
+< Content-Length: 277
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:11.093237",
+    "description": "",
+    "done": false,
+    "due_date": "2026-12-31",
+    "id": 39,
+    "title": "a031 2026-12-31",
+    "urgency": "Upcoming"
+  }
+]
+
+--- #17 [register a031_4] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a031_4", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:11 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 36,
+  "username": "a031_4"
+}
+
+--- #18 [a031_4] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a031_4", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:11 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 36,
+  "username": "a031_4"
+}
+
+--- #19 [a031_4] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 54
+> Content-Type: application/json
+> body: {"title": "a031 2026-13-01", "due_date": "2026-13-01"}
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:11 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 25192
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage6/TC-API-031_2026-11-09_19.html]
+--- #20 [a031_4] GET http://127.0.0.1:5000/api/tasks?per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:11 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 25054
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage6/TC-API-031_2026-11-09_20.html]
+--- #21 [register a031_5] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a031_5", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:11 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 37,
+  "username": "a031_5"
+}
+
+--- #22 [a031_5] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a031_5", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:11 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 37,
+  "username": "a031_5"
+}
+
+--- #23 [a031_5] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 54
+> Content-Type: application/json
+> body: {"title": "a031 2026-00-10", "due_date": "2026-00-10"}
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:11 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 25192
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage6/TC-API-031_2026-11-09_23.html]
+--- #24 [a031_5] GET http://127.0.0.1:5000/api/tasks?per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:11 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 25054
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage6/TC-API-031_2026-11-09_24.html]

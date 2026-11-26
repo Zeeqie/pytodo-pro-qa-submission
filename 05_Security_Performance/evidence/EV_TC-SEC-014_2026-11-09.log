@@ -1,0 +1,17 @@
+TC-SEC-014 - static review (SAST) - 2026-11-09 - app copy (read-only)
+Purpose: record WHERE the session secret and the debug setting are defined. File and line only;
+the SECRET_KEY value is never recorded. No other source lines are reproduced.
+
+Finding 1 - hard-coded session secret:
+  app.py:28    app.config["SECRET_KEY"] = "<redacted>"
+  -> the signing key for the session cookie is a literal in the source (value redacted).
+     STQA08 s.5 SAST 'hardcoded secrets'. Threat rows S3 / I9 / E4; lead L13.
+
+Finding 2 - debug mode enabled in the run configuration:
+  app.py:482   app.run(debug=True)
+  -> the app is started with the Werkzeug debugger enabled (README-exact start).
+     STQA08 s.11 'Configuration errors - ... debug mode enabled'; s.6 'Security misconfiguration'.
+     Root cause of the debugger pages in DEF-018.
+
+Method: read-only inspection of the disposable copy's source; no value extracted; interactive
+debugger console never opened.

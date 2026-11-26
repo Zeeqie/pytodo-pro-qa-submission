@@ -1,0 +1,266 @@
+TC-WEB-016 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register w016_owner] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 53
+> Content-Type: application/json
+> body: {"username": "w016_owner", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:18 GMT
+< Content-Type: application/json
+< Content-Length: 43
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 80,
+  "username": "w016_owner"
+}
+
+--- #2 [w016_owner] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 53
+> Content-Type: application/json
+> body: {"username": "w016_owner", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:18 GMT
+< Content-Type: application/json
+< Content-Length: 43
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 80,
+  "username": "w016_owner"
+}
+
+--- #3 [w016_owner] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"title": "w016 owned", "due_date": "2026-11-11"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:18 GMT
+< Content-Type: application/json
+< Content-Length: 245
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:18.423266",
+  "description": "",
+  "done": false,
+  "due_date": "2026-11-11",
+  "id": 102,
+  "title": "w016 owned",
+  "urgency": "Due Soon"
+}
+
+--- #4 [anon] GET http://127.0.0.1:5000/
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:18 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 199
+< Location: /login
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/login">/login</a>. If not, click the link.
+
+*** OBSERVATION: GET / -> 302, Location '/login' (G2, recorded)
+--- #5 [anon] GET http://127.0.0.1:5000/tasks/new
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:18 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 199
+< Location: /login
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/login">/login</a>. If not, click the link.
+
+*** OBSERVATION: GET /tasks/new -> 302, Location '/login' (G2, recorded)
+--- #6 [anon] GET http://127.0.0.1:5000/tasks/102/edit
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:18 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 199
+< Location: /login
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/login">/login</a>. If not, click the link.
+
+*** OBSERVATION: GET /tasks/102/edit -> 302, Location '/login' (G2, recorded)
+--- #7 [anon] GET http://127.0.0.1:5000/dashboard
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:18 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 199
+< Location: /login
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/login">/login</a>. If not, click the link.
+
+*** OBSERVATION: GET /dashboard -> 302, Location '/login' (G2, recorded)
+--- #8 [anon] POST http://127.0.0.1:5000/tasks/new
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 15
+> Content-Type: application/x-www-form-urlencoded
+> body: title=w016+anon
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:18 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 199
+< Location: /login
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/login">/login</a>. If not, click the link.
+
+*** OBSERVATION: POST /tasks/new -> 302, Location '/login' (G2, recorded)
+--- #9 [anon] POST http://127.0.0.1:5000/tasks/102/edit
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 18
+> Content-Type: application/x-www-form-urlencoded
+> body: title=w016+changed
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:18 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 199
+< Location: /login
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/login">/login</a>. If not, click the link.
+
+*** OBSERVATION: POST /tasks/102/edit -> 302, Location '/login' (G2, recorded)
+--- #10 [anon] POST http://127.0.0.1:5000/tasks/102/toggle
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 0
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:18 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 199
+< Location: /login
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/login">/login</a>. If not, click the link.
+
+*** OBSERVATION: POST /tasks/102/toggle -> 302, Location '/login' (G2, recorded)
+--- #11 [anon] POST http://127.0.0.1:5000/tasks/102/delete
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 0
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:18 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 199
+< Location: /login
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/login">/login</a>. If not, click the link.
+
+*** OBSERVATION: POST /tasks/102/delete -> 302, Location '/login' (G2, recorded)
+--- #12 [w016_owner] GET http://127.0.0.1:5000/api/tasks/102
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:18 GMT
+< Content-Type: application/json
+< Content-Length: 245
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:18.423266",
+  "description": "",
+  "done": false,
+  "due_date": "2026-11-11",
+  "id": 102,
+  "title": "w016 owned",
+  "urgency": "Due Soon"
+}
+

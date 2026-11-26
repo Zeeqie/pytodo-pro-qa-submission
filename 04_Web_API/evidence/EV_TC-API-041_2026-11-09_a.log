@@ -1,0 +1,244 @@
+TC-API-041 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome failed
+--- #1 [register a041_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a041_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 53,
+  "username": "a041_u"
+}
+
+--- #2 [a041_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a041_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 53,
+  "username": "a041_u"
+}
+
+--- #3 [a041_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 22
+> Content-Type: application/json
+> body: {"title": "a041 task"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 238
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:13.992287",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 64,
+  "title": "a041 task",
+  "urgency": "No due date"
+}
+
+--- #4 [a041_u] PATCH http://127.0.0.1:5000/api/tasks/64
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 25
+> Content-Type: application/json
+> body: {"title": "a041 changed"}
+< status: 405 METHOD NOT ALLOWED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: text/html; charset=utf-8
+< Allow: GET, HEAD, DELETE, PUT, OPTIONS
+< Content-Length: 153
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>405 Method Not Allowed</title>
+<h1>Method Not Allowed</h1>
+<p>The method is not allowed for the requested URL.</p>
+
+--- #5 [a041_u] POST http://127.0.0.1:5000/api/tasks/64
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 25
+> Content-Type: application/json
+> body: {"title": "a041 changed"}
+< status: 405 METHOD NOT ALLOWED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: text/html; charset=utf-8
+< Allow: GET, HEAD, DELETE, PUT, OPTIONS
+< Content-Length: 153
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>405 Method Not Allowed</title>
+<h1>Method Not Allowed</h1>
+<p>The method is not allowed for the requested URL.</p>
+
+--- #6 [a041_u] PUT http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 25
+> Content-Type: application/json
+> body: {"title": "a041 changed"}
+< status: 405 METHOD NOT ALLOWED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: text/html; charset=utf-8
+< Allow: GET, HEAD, OPTIONS, POST
+< Content-Length: 153
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>405 Method Not Allowed</title>
+<h1>Method Not Allowed</h1>
+<p>The method is not allowed for the requested URL.</p>
+
+--- #7 [a041_u] DELETE http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 0
+< status: 405 METHOD NOT ALLOWED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: text/html; charset=utf-8
+< Allow: GET, HEAD, OPTIONS, POST
+< Content-Length: 153
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>405 Method Not Allowed</title>
+<h1>Method Not Allowed</h1>
+<p>The method is not allowed for the requested URL.</p>
+
+--- #8 [a041_u] GET http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 405 METHOD NOT ALLOWED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: text/html; charset=utf-8
+< Allow: OPTIONS, POST
+< Content-Length: 153
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>405 Method Not Allowed</title>
+<h1>Method Not Allowed</h1>
+<p>The method is not allowed for the requested URL.</p>
+
+--- #9 [a041_u] GET http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 405 METHOD NOT ALLOWED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: text/html; charset=utf-8
+< Allow: OPTIONS, POST
+< Content-Length: 153
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>405 Method Not Allowed</title>
+<h1>Method Not Allowed</h1>
+<p>The method is not allowed for the requested URL.</p>
+
+--- #10 [a041_u] POST http://127.0.0.1:5000/api/dashboard
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 25
+> Content-Type: application/json
+> body: {"title": "a041 changed"}
+< status: 405 METHOD NOT ALLOWED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:14 GMT
+< Content-Type: text/html; charset=utf-8
+< Allow: GET, HEAD, OPTIONS
+< Content-Length: 153
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>405 Method Not Allowed</title>
+<h1>Method Not Allowed</h1>
+<p>The method is not allowed for the requested URL.</p>
+
+--- #11 [a041_u] GET http://127.0.0.1:5000/api/tasks/64
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:14 GMT
+< Content-Type: application/json
+< Content-Length: 238
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:13.992287",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 64,
+  "title": "a041 task",
+  "urgency": "No due date"
+}
+

@@ -1,0 +1,420 @@
+TC-API-045 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome xfailed (DEF-022 (known open defect))
+--- #1 [register a045_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a045_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 37,
+  "username": "a045_u"
+}
+
+--- #2 [a045_u (web)] POST http://127.0.0.1:5000/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 36
+> Content-Type: application/x-www-form-urlencoded
+> body: username=a045_u&password=Passw0rd123
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 189
+< Location: /
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.
+
+--- #3 [a045_u (web)] GET http://127.0.0.1:5000/
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 1763
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Tasks — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/">PyTodo Pro</a>
+        
+        <div class="nav-links">
+            <a href="/">Tasks</a>
+            <a href="/dashboard">Dashboard</a>
+            <span class="nav-user">a045_u</span>
+            <a href="/logout">Log out</a>
+        </div>
+        
+    </nav>
+    <div class="container">
+        
+<div class="page-header">
+    <h1>My Tasks</h1>
+    <a class="btn" href="/tasks/new">+ New Task</a>
+</div>
+
+<form method="get" class="filters">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All categories</option>
+        
+        <option value="Personal" >Personal</option>
+        
+        <option value="Study" >Study</option>
+        
+        <option value="Urgent" >Urgent</option>
+        
+        <option value="Work" >Work</option>
+        
+    </select>
+    <select name="status" onchange="this.form.submit()">
+        <option value="">All statuses</option>
+        <option value="open" >Open</option>
+        <option value="done" >Done</option>
+    </select>
+    <input type="text" name="q" placeholder="Search title..." value="">
+    <button type="submit">Filter</button>
+</form>
+
+<table class="task-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Due Date</th>
+            <th>Urgency</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr><td colspan="6" class="empty">No tasks match your filters.</td></tr>
+        
+    </tbody>
+</table>
+
+    </div>
+</body>
+</html>
+--- #4 [a045_u (web)] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 27
+> Content-Type: application/json
+> body: {"title": "Mum's birthday"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: application/json
+< Content-Length: 243
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-12T05:22:03.896807",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 59,
+  "title": "Mum's birthday",
+  "urgency": "No due date"
+}
+
+--- #5 [a045_u (web)] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 22
+> Content-Type: application/json
+> body: {"title": "Dad's car"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: application/json
+< Content-Length: 238
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-12T05:22:03.898603",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 60,
+  "title": "Dad's car",
+  "urgency": "No due date"
+}
+
+--- #6 [a045_u (web)] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 23
+> Content-Type: application/json
+> body: {"title": "Plain task"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: application/json
+< Content-Length: 239
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-12T05:22:03.900217",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 61,
+  "title": "Plain task",
+  "urgency": "No due date"
+}
+
+--- #7 [a045_u (web)] GET http://127.0.0.1:5000/?q=Mum%27s
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 2416
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Tasks — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/">PyTodo Pro</a>
+        
+        <div class="nav-links">
+            <a href="/">Tasks</a>
+            <a href="/dashboard">Dashboard</a>
+            <span class="nav-user">a045_u</span>
+            <a href="/logout">Log out</a>
+        </div>
+        
+    </nav>
+    <div class="container">
+        
+<div class="page-header">
+    <h1>My Tasks</h1>
+    <a class="btn" href="/tasks/new">+ New Task</a>
+</div>
+
+<form method="get" class="filters">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All categories</option>
+        
+        <option value="Personal" >Personal</option>
+        
+        <option value="Study" >Study</option>
+        
+        <option value="Urgent" >Urgent</option>
+        
+        <option value="Work" >Work</option>
+        
+    </select>
+    <select name="status" onchange="this.form.submit()">
+        <option value="">All statuses</option>
+        <option value="open" >Open</option>
+        <option value="done" >Done</option>
+    </select>
+    <input type="text" name="q" placeholder="Search title..." value="Mum&#39;s">
+    <button type="submit">Filter</button>
+</form>
+
+<table class="task-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Due Date</th>
+            <th>Urgency</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr class="">
+            <td>
+                <form method="post" action="/tasks/59/toggle">
+                    <button type="submit" class="check-btn">○</button>
+                </form>
+            </td>
+            <td class="title-cell">Mum's birthday</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="badge badge-no-due-date">No due date</span></td>
+            <td class="actions">
+                <a href="/tasks/59/edit">Edit</a>
+                <form method="post" action="/tasks/59/delete" onsubmit="return confirm('Delete this task?');">
+                    <button type="submit" class="link-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+        
+    </tbody>
+</table>
+
+    </div>
+</body>
+</html>
+--- #8 [a045_u (web)] GET http://127.0.0.1:5000/api/tasks?q=Mum%27s&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 16936
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-045_2026-11-12_8.html]
+--- #9 [a045_u (web)] GET http://127.0.0.1:5000/?q=O%27Brien
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 1774
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Tasks — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/">PyTodo Pro</a>
+        
+        <div class="nav-links">
+            <a href="/">Tasks</a>
+            <a href="/dashboard">Dashboard</a>
+            <span class="nav-user">a045_u</span>
+            <a href="/logout">Log out</a>
+        </div>
+        
+    </nav>
+    <div class="container">
+        
+<div class="page-header">
+    <h1>My Tasks</h1>
+    <a class="btn" href="/tasks/new">+ New Task</a>
+</div>
+
+<form method="get" class="filters">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All categories</option>
+        
+        <option value="Personal" >Personal</option>
+        
+        <option value="Study" >Study</option>
+        
+        <option value="Urgent" >Urgent</option>
+        
+        <option value="Work" >Work</option>
+        
+    </select>
+    <select name="status" onchange="this.form.submit()">
+        <option value="">All statuses</option>
+        <option value="open" >Open</option>
+        <option value="done" >Done</option>
+    </select>
+    <input type="text" name="q" placeholder="Search title..." value="O&#39;Brien">
+    <button type="submit">Filter</button>
+</form>
+
+<table class="task-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Due Date</th>
+            <th>Urgency</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr><td colspan="6" class="empty">No tasks match your filters.</td></tr>
+        
+    </tbody>
+</table>
+
+    </div>
+</body>
+</html>
+--- #10 [a045_u (web)] GET http://127.0.0.1:5000/api/tasks?q=O%27Brien&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:03 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 16956
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-045_2026-11-12_10.html]

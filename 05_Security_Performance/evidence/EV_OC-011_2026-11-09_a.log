@@ -1,0 +1,68 @@
+OC-011 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome skipped
+--- #1 [register] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "o011_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:32 GMT
+< Content-Type: application/json
+< Content-Length: 38
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 2,
+  "username": "o011_u"
+}
+
+--- #2 [web] POST http://127.0.0.1:5000/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 36
+> Content-Type: application/x-www-form-urlencoded
+> body: username=o011_u&password=Passw0rd123
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:32 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 189
+< Location: /
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.
+
+--- #3 [api] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "o011_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:32 GMT
+< Content-Type: application/json
+< Content-Length: 38
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 2,
+  "username": "o011_u"
+}
+
+*** OBSERVATION: web login: status 302, Set-Cookie session=<redacted>; HttpOnly; Path=/
+*** OBSERVATION: API login: status 200, Set-Cookie session=<redacted>; HttpOnly; Path=/

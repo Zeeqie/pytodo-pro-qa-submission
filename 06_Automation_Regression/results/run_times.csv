@@ -1,0 +1,5 @@
+run,mode,started,wall_seconds,pytest_exit
+full,full,2026-11-12T05:20:30,27.4,0
+reg1,regression,2026-11-12T05:22:05,16.8,0
+reg2,regression,2026-11-12T05:22:47,21.0,0
+reg3,regression,2026-11-12T05:23:20,17.8,0

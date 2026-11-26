@@ -1,0 +1,102 @@
+OC-010 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome skipped
+--- #1 [anon] GET http://127.0.0.1:5000/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:32 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 722
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Log in — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/login">PyTodo Pro</a>
+        
+    </nav>
+    <div class="container">
+        
+<div class="auth-card">
+    <h1>Log in</h1>
+    
+    <form method="post">
+        <label>Username</label>
+        <input type="text" name="username" required>
+        <label>Password</label>
+        <input type="password" name="password" required>
+        <button type="submit">Log in</button>
+    </form>
+    <p class="muted">No account? <a href="/register">Register</a></p>
+</div>
+
+    </div>
+</body>
+</html>
+--- #2 [register o010_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "o010_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:32 GMT
+< Content-Type: application/json
+< Content-Length: 38
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 1,
+  "username": "o010_u"
+}
+
+--- #3 [o010_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "o010_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:32 GMT
+< Content-Type: application/json
+< Content-Length: 38
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 1,
+  "username": "o010_u"
+}
+
+--- #4 [o010_u] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:32 GMT
+< Content-Type: application/json
+< Content-Length: 3
+< Vary: Cookie
+< Connection: close
+< body: []
+
+*** OBSERVATION: GET /login: Server='Werkzeug/3.1.9 Python/3.12.15', X-Powered-By=None
+*** OBSERVATION: GET /api/tasks: Server='Werkzeug/3.1.9 Python/3.12.15', X-Powered-By=None

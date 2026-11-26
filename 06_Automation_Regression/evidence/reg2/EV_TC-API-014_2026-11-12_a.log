@@ -1,0 +1,97 @@
+TC-API-014 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome xfailed (DEF-001 (known open defect))
+--- #1 [a014_7] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 45
+> Content-Type: application/json
+> body: {"username": "a014_7", "password": "Abcdefg"}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:43 GMT
+< Content-Type: application/json
+< Content-Length: 34
+< Connection: close
+< body: {
+  "error": "invalid password"
+}
+
+--- #2 [a014_8] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 46
+> Content-Type: application/json
+> body: {"username": "a014_8", "password": "Abcdefgh"}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:43 GMT
+< Content-Type: application/json
+< Content-Length: 34
+< Connection: close
+< body: {
+  "error": "invalid password"
+}
+
+--- #3 [login] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 46
+> Content-Type: application/json
+> body: {"username": "a014_8", "password": "Abcdefgh"}
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:43 GMT
+< Content-Type: application/json
+< Content-Length: 37
+< Connection: close
+< body: {
+  "error": "invalid credentials"
+}
+
+--- #4 [a014_9] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 47
+> Content-Type: application/json
+> body: {"username": "a014_9", "password": "Abcdefghi"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:43 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 21,
+  "username": "a014_9"
+}
+
+--- #5 [login] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 47
+> Content-Type: application/json
+> body: {"username": "a014_9", "password": "Abcdefghi"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:43 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 21,
+  "username": "a014_9"
+}
+

@@ -1,0 +1,7 @@
+TC-PERF-001 - baseline, 1 VU x 20 iter - 2026-11-11 - base URL http://127.0.0.1:5000 (disposable copy, 5 users x 200 tasks)
+requests: 81  throughput: 3.9 req/s
+response time ms: avg 8  p90 20  p95 22  max 75
+error rate (http_req_failed): 0.0%   server 5xx rate: 0.0%
+server (ps sampling, n=10): peak CPU 6%  peak RSS 73 MB
+k6 thresholds: {"server_5xx": {"rate<0.01": {"ok": true}}, "http_req_duration": {"p(95)<5000": {"ok": true}}, "http_req_failed": {"rate<0.05": {"ok": true}}}
+Summary JSON: EV_TC-PERF-001_2026-11-11_a.json ; raw per-request CSV + server CSV in perf/results/

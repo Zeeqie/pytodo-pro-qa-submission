@@ -1,0 +1,138 @@
+# Example CI workflow: PyTodo Pro regression suite (Stage 8, 39 cases).
+#
+# STATUS: EXAMPLE, NOT YET EXECUTED. It is derived from the documented local procedure
+# (README "Running the application", 04_Web_API/01_Scope_and_Approach.md section 8,
+# 06_Automation_Regression/02_Automation_Report.md section 8). No GitHub Actions run has been made.
+#
+# TRIGGER: manual only (workflow_dispatch). Add push / pull_request triggers only after one
+# successful manual run and after the questions in 08_Final_QA_Report/05_Standards_Integration.md
+# section 4 are decided.
+#
+# WHAT IT DOES (the pipeline stages of STQA1112 s.11):
+#   Source/Commit -> checkout of this repo and of the application package
+#   Build         -> Python 3.12 virtual environment, pinned dependencies (requirements-qa.txt)
+#   Test          -> integrity check, fresh app copy, start it, run the regression suite
+#   Staging       -> the hash-checked disposable copy plays the staging environment
+#   (Deploy and Monitor are out of scope: nothing is deployed.)
+#
+# EXPECTED RESULT (reg1-3, 2026-11-12): 9 passed, 5 deselected, 30 xfailed; exit code 0.
+#   Known Open defects are strict xfails, so the job is green while they stay unfixed.
+#   It turns RED when (a) a test fails or errors = a new regression, or (b) a known defect
+#   XPASSes = a fix arrived; then set that defect to Retest in the workbook (README, lifecycle).
+#
+# WORKSPACE LAYOUT: the scripts expect the workspace root to contain pytodo-pro/ (the app as
+# supplied, unmodified) and pytodo-pro-qa/ (this repo); the disposable copy is tools_out/stage8_app/.
+#
+# THE APPLICATION IS NOT IN THIS REPOSITORY (independence rule, no licence file). Provide it as a
+# private repository that holds the supplied package unchanged, and set:
+#   repository variable  APP_REPOSITORY  e.g. <owner>/<private-repo>
+#   repository secret    APP_REPO_TOKEN  a read-only token for that repository
+# If the package is not available, the "Check out the application" step fails and nothing runs.
+
+name: regression
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_label:
+        description: "Label for the result files (letters, digits, dash)"
+        required: false
+        default: "ci"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regression
+  cancel-in-progress: false   # the suite uses port 5000 and one disposable copy
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      RUN_LABEL: ${{ inputs.run_label }}-${{ github.run_number }}
+
+    steps:
+      # ---- Source / Commit -------------------------------------------------------------
+      - name: Check out the QA repository
+        uses: actions/checkout@v4          # pin to a commit SHA before enabling on main
+        with:
+          path: pytodo-pro-qa
+
+      - name: Check out the application (as supplied, unmodified)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.APP_REPOSITORY }}
+          token: ${{ secrets.APP_REPO_TOKEN }}
+          path: pytodo-pro
+
+      # ---- Build -----------------------------------------------------------------------
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lsof (the run guard uses it to find the process on port 5000)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lsof rsync
+
+      - name: Create the virtual environment and install pinned dependencies
+        run: |
+          python -m venv pytodo-pro-qa/.venv
+          pytodo-pro-qa/.venv/bin/pip install --quiet -r pytodo-pro/requirements.txt -r pytodo-pro-qa/requirements-qa.txt
+
+      - name: Record tool versions (stored with the results)
+        run: |
+          mkdir -p tools_out
+          {
+            python --version
+            pytodo-pro-qa/.venv/bin/python -m pytest --version
+            google-chrome --version || true
+          } | tee tools_out/versions.txt
+
+      # ---- Test ------------------------------------------------------------------------
+      - name: Integrity check of the application (expect MODIFIED 0, DELETED 0)
+        run: python3 -B pytodo-pro-qa/07_Test_Management/app_baseline/verify_app_integrity.py verify
+
+      - name: Make a fresh disposable copy (no database, no bytecode) and verify it
+        run: |
+          rsync -a --exclude .git --exclude pytodo_pro.db --exclude __pycache__ pytodo-pro/ tools_out/stage8_app/
+          python3 -B pytodo-pro-qa/07_Test_Management/app_baseline/verify_app_integrity.py verify --app tools_out/stage8_app
+
+      - name: Start the copy exactly as the README documents (python app.py)
+        run: |
+          cd tools_out/stage8_app
+          nohup ../../pytodo-pro-qa/.venv/bin/python app.py > ../server.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fs -o /dev/null http://127.0.0.1:5000/login && exit 0
+            sleep 1
+          done
+          echo "The application did not start"; tail -n 20 ../server.log; exit 1
+
+      - name: Run the regression suite
+        run: python pytodo-pro-qa/06_Automation_Regression/run_regression.py --mode regression --run "$RUN_LABEL"
+        # exit code 0 = 0 failed, 0 xpassed, 0 errors. Non-zero stops the job.
+
+      - name: Summarise
+        if: always()
+        run: |
+          f="pytodo-pro-qa/06_Automation_Regression/results/pytest_${RUN_LABEL}.txt"
+          if [ -f "$f" ]; then
+            { echo "### Regression ${RUN_LABEL}"; echo; echo '```'; tail -n 1 "$f"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # ---- Results ---------------------------------------------------------------------
+      # server.log is NOT uploaded: it holds the debugger PIN and raw error pages (evidence rule:
+      # raw server logs and debug pages stay out of the repository and out of shared artefacts).
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-${{ env.RUN_LABEL }}
+          path: |
+            pytodo-pro-qa/06_Automation_Regression/results/junit_${{ env.RUN_LABEL }}.xml
+            pytodo-pro-qa/06_Automation_Regression/results/pytest_${{ env.RUN_LABEL }}.txt
+            pytodo-pro-qa/06_Automation_Regression/results/xfail_details_${{ env.RUN_LABEL }}.txt
+            tools_out/versions.txt
+          retention-days: 14
+          if-no-files-found: warn

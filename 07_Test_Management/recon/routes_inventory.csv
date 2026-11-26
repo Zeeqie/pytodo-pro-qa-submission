@@ -1,0 +1,24 @@
+method,path,handler,file_line,login_required,returns,changes_data,notes
+GET,/register,register_page,app.py:138-139,no,HTML (register.html),no,Renders registration form (app.py:160)
+POST,/register,register_page,app.py:138-139,no,HTML on error / 302 redirect to / on success,yes,Inserts users row (app.py:152-156); sets session (app.py:157-158)
+GET,/login,login_page,app.py:163-164,no,HTML (login.html),no,Renders login form (app.py:176)
+POST,/login,login_page,app.py:163-164,no,HTML on error / 302 redirect to / on success,no (session only),Reads users; sets session user_id/username (app.py:170-174)
+GET,/logout,logout,app.py:179-180,no,302 redirect to /login,no (session only),session.clear() (app.py:181)
+GET,/,index,app.py:189-191,yes (login_required_web -> 302 /login),HTML (index.html),no,Query params category/status/q (app.py:193-195)
+GET,/tasks/new,new_task,app.py:225-227,yes (login_required_web),HTML (task_form.html),no,
+POST,/tasks/new,new_task,app.py:225-227,yes (login_required_web),302 redirect to /,yes,Inserts tasks row (app.py:235-240)
+GET,/tasks/<int:task_id>/edit,edit_task,app.py:245-247,yes (login_required_web),HTML (task_form.html) or 302 to / if not owned/not found,no,Ownership select (app.py:250-254)
+POST,/tasks/<int:task_id>/edit,edit_task,app.py:245-247,yes (login_required_web),302 redirect to /,yes,UPDATE tasks (app.py:260-264)
+POST,/tasks/<int:task_id>/toggle,toggle_task,app.py:269-271,yes (login_required_web),302 redirect to /,yes,Flips done and sets/clears completed_at (app.py:276-280)
+POST,/tasks/<int:task_id>/delete,delete_task_web,app.py:284-286,yes (login_required_web),302 redirect to /,yes,DELETE scoped to user_id (app.py:288)
+GET,/dashboard,dashboard,app.py:293-295,yes (login_required_web),HTML (dashboard.html),no,
+POST,/api/register,api_register,app.py:315-316,no,JSON (201 / 400),yes,Inserts users row; sets session (app.py:326-329)
+POST,/api/login,api_login,app.py:333-334,no,JSON (200 / 401),no (session only),Sets session (app.py:341-342)
+GET,/api/categories,api_categories,app.py:347-348,no (no decorator present),JSON (200),no,
+GET,/api/tasks,api_list_tasks,app.py:354-356,yes (login_required_api -> 401 JSON),JSON (200),no,Query params page/per_page/category/status/q (app.py:358-362)
+GET,/api/tasks/<int:task_id>,api_get_task,app.py:389-391,yes (login_required_api),JSON (200 / 404),no,
+POST,/api/tasks,api_create_task,app.py:401-403,yes (login_required_api),JSON (201 / 400),yes,Inserts tasks row (app.py:413-418)
+PUT,/api/tasks/<int:task_id>,api_update_task,app.py:423-425,yes (login_required_api),JSON (200 / 404),yes,UPDATE tasks (app.py:445-449)
+DELETE,/api/tasks/<int:task_id>,api_delete_task,app.py:454-456,yes (login_required_api),JSON (200),yes,DELETE by id (app.py:459); see comment app.py:458
+GET,/api/dashboard,api_dashboard,app.py:464-466,yes (login_required_api),JSON (200),no,
+GET,/static/<path:filename>,Flask built-in static,(Flask default; used at templates/base.html:6),no,static file,no,Serves static/style.css

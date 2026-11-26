@@ -1,0 +1,83 @@
+TC-API-015 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome xfailed (DEF-002 (known open defect))
+--- #1 [first] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 51
+> Content-Type: application/json
+> body: {"username": "a015_dup", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:43 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 22,
+  "username": "a015_dup"
+}
+
+--- #2 [second] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 50
+> Content-Type: application/json
+> body: {"username": "a015_dup", "password": "Other12345"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:43 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 23,
+  "username": "a015_dup"
+}
+
+--- #3 [login] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 51
+> Content-Type: application/json
+> body: {"username": "a015_dup", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:43 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 22,
+  "username": "a015_dup"
+}
+
+--- #4 [login 2] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 50
+> Content-Type: application/json
+> body: {"username": "a015_dup", "password": "Other12345"}
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:43 GMT
+< Content-Type: application/json
+< Content-Length: 37
+< Connection: close
+< body: {
+  "error": "invalid credentials"
+}
+
+*** OBSERVATION: login with the second password -> 401

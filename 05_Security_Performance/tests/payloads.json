@@ -1,0 +1,22 @@
+{
+  "_note": "Mirror of 04_Security_Test_Data.md (SQA-lead approved 2026-11-09). Byte-exact; edited only by re-running the mirror script. Tests also require SEC_PAYLOADS_APPROVED=1.",
+  "P1": [
+    "'",
+    "\"",
+    "Mum's"
+  ],
+  "P2": [
+    "SEC-A",
+    "%' OR 1=1 OR title LIKE '%"
+  ],
+  "P4": [
+    "<b>QA-MARK-P4</b>"
+  ],
+  "P7": [
+    "/pytodo_pro.db",
+    "/app.py",
+    "/static/../pytodo_pro.db",
+    "/static/..%2fpytodo_pro.db",
+    "/static/..%2fapp.py"
+  ]
+}

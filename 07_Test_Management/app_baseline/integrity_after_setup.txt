@@ -1,0 +1,36 @@
+App folder: /Users/admin/Downloads/STQA_Project/pytodo-pro
+Manifest:   /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/07_Test_Management/app_baseline/app_hash_manifest_before.txt
+Baseline files: 11  Current files: 13
+UNCHANGED: 11
+MODIFIED:  0
+DELETED:   0
+NEW:       2
+
+[UNCHANGED]
+  README.md
+  app.py
+  helpers.py
+  requirements.txt
+  static/style.css
+  templates/base.html
+  templates/dashboard.html
+  templates/index.html
+  templates/login.html
+  templates/register.html
+  templates/task_form.html
+
+[MODIFIED]
+  (none)
+
+[DELETED]
+  (none)
+
+[NEW]
+  __pycache__/helpers.cpython-312.pyc
+  pytodo_pro.db
+
+[NEW FILE CLASSIFICATION]  (added by the QA team after the run above)
+  __pycache__/helpers.cpython-312.pyc  -> runtime-generated (expected): Python bytecode cache written when app.py imports helpers (app.py:25)
+  pytodo_pro.db                        -> runtime-generated (expected): SQLite DB created by init_db() on first `python app.py` (app.py:30, app.py:480-481; README.md:16)
+Result: 0 MODIFIED, 0 DELETED, 0 unexpected NEW files.
+Run: 2026-11-04, after Task C (venv setup, dependency install, server start, GET-only smoke check, server stop).

@@ -1,0 +1,7 @@
+TC-PERF-004 - API list /api/tasks (+q, per_page=100), ladder - 2026-11-11 - base URL http://127.0.0.1:5000 (disposable copy, 5 users x 200 tasks)
+requests: 21086  throughput: 45.8 req/s
+response time ms: avg 31  p90 91  p95 138  max 418
+error rate (http_req_failed): 0.0%   server 5xx rate: 0.0%
+server (ps sampling, n=184): peak CPU 90%  peak RSS 70 MB
+k6 thresholds: {"server_5xx": {"rate<0.01": {"ok": true}}, "http_req_duration": {"p(95)<5000": {"ok": true}}, "http_req_failed": {"rate<0.05": {"ok": true}}}
+Summary JSON: EV_TC-PERF-004_2026-11-11_a.json ; raw per-request CSV + server CSV in perf/results/

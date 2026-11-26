@@ -1,0 +1,83 @@
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <title>Tasks — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/">PyTodo Pro</a>
+        
+        <div class="nav-links">
+            <a href="/">Tasks</a>
+            <a href="/dashboard">Dashboard</a>
+            <span class="nav-user">at004_alice</span>
+            <a href="/logout">Log out</a>
+        </div>
+        
+    </nav>
+    <div class="container">
+        
+<div class="page-header">
+    <h1>My Tasks</h1>
+    <a class="btn" href="/tasks/new">+ New Task</a>
+</div>
+
+<form method="get" class="filters">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All categories</option>
+        
+        <option value="Personal">Personal</option>
+        
+        <option value="Study">Study</option>
+        
+        <option value="Urgent">Urgent</option>
+        
+        <option value="Work">Work</option>
+        
+    </select>
+    <select name="status" onchange="this.form.submit()">
+        <option value="">All statuses</option>
+        <option value="open">Open</option>
+        <option value="done">Done</option>
+    </select>
+    <input type="text" name="q" placeholder="Search title..." value="">
+    <button type="submit">Filter</button>
+</form>
+
+<table class="task-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Due Date</th>
+            <th>Urgency</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr class="">
+            <td>
+                <form method="post" action="/tasks/1/toggle">
+                    <button type="submit" class="check-btn">○</button>
+                </form>
+            </td>
+            <td class="title-cell">Test <b>bold</b> &amp; co</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="badge badge-no-due-date">No due date</span></td>
+            <td class="actions">
+                <a href="/tasks/1/edit">Edit</a>
+                <form method="post" action="/tasks/1/delete" onsubmit="return confirm('Delete this task?');">
+                    <button type="submit" class="link-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+        
+    </tbody>
+</table>
+
+    </div>
+
+</body></html>

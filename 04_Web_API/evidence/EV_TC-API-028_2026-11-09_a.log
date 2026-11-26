@@ -1,0 +1,158 @@
+TC-API-028 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register a028_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a028_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:09 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 26,
+  "username": "a028_u"
+}
+
+--- #2 [a028_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a028_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:09 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 26,
+  "username": "a028_u"
+}
+
+--- #3 [a028_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 32
+> Content-Type: application/json
+> body: {"description": "a028 no title"}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:09 GMT
+< Content-Type: application/json
+< Content-Length: 35
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "title is required"
+}
+
+--- #4 [a028_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 13
+> Content-Type: application/json
+> body: {"title": ""}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:09 GMT
+< Content-Type: application/json
+< Content-Length: 35
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "title is required"
+}
+
+--- #5 [a028_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 16
+> Content-Type: application/json
+> body: {"title": "   "}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:09 GMT
+< Content-Type: application/json
+< Content-Length: 35
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "title is required"
+}
+
+--- #6 [a028_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 15
+> Content-Type: application/json
+> body: {"title": null}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:09 GMT
+< Content-Type: application/json
+< Content-Length: 35
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "title is required"
+}
+
+--- #7 [a028_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 15
+> Content-Type: application/x-www-form-urlencoded
+> body: title=a028+form
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:09 GMT
+< Content-Type: application/json
+< Content-Length: 35
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "title is required"
+}
+
+--- #8 [a028_u] GET http://127.0.0.1:5000/api/tasks?per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:09 GMT
+< Content-Type: application/json
+< Content-Length: 3
+< Vary: Cookie
+< Connection: close
+< body: []
+

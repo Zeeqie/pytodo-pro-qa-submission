@@ -1,0 +1,158 @@
+TC-API-008 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register a008_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a008_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:06 GMT
+< Content-Type: application/json
+< Content-Length: 38
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 8,
+  "username": "a008_u"
+}
+
+--- #2 [a008_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a008_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:06 GMT
+< Content-Type: application/json
+< Content-Length: 38
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 8,
+  "username": "a008_u"
+}
+
+--- #3 [a008_u] GET http://127.0.0.1:5000/api/categories
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:06 GMT
+< Content-Type: application/json
+< Content-Length: 174
+< Connection: close
+< body: [
+  {
+    "id": 2,
+    "name": "Personal"
+  },
+  {
+    "id": 3,
+    "name": "Study"
+  },
+  {
+    "id": 4,
+    "name": "Urgent"
+  },
+  {
+    "id": 1,
+    "name": "Work"
+  }
+]
+
+--- #4 [a008_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 94
+> Content-Type: application/json
+> body: {"title": "a008 task", "description": "a008 desc", "category_id": 1, "due_date": "2026-11-15"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:06 GMT
+< Content-Type: application/json
+< Content-Length: 250
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Work",
+  "category_id": 1,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:06.480521",
+  "description": "a008 desc",
+  "done": false,
+  "due_date": "2026-11-15",
+  "id": 5,
+  "title": "a008 task",
+  "urgency": "Upcoming"
+}
+
+--- #5 [a008_u] PUT http://127.0.0.1:5000/api/tasks/5
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 25
+> Content-Type: application/json
+> body: {"title": "a008 renamed"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:06 GMT
+< Content-Type: application/json
+< Content-Length: 253
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Work",
+  "category_id": 1,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:06.480521",
+  "description": "a008 desc",
+  "done": false,
+  "due_date": "2026-11-15",
+  "id": 5,
+  "title": "a008 renamed",
+  "urgency": "Upcoming"
+}
+
+--- #6 [a008_u] GET http://127.0.0.1:5000/api/tasks/5
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:06 GMT
+< Content-Type: application/json
+< Content-Length: 253
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Work",
+  "category_id": 1,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:06.480521",
+  "description": "a008 desc",
+  "done": false,
+  "due_date": "2026-11-15",
+  "id": 5,
+  "title": "a008 renamed",
+  "urgency": "Upcoming"
+}
+

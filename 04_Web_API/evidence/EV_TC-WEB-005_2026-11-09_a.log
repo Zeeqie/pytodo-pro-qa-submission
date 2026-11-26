@@ -1,0 +1,213 @@
+TC-WEB-005 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome failed
+--- #1 [w005_pw7] POST http://127.0.0.1:5000/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 34
+> Content-Type: application/x-www-form-urlencoded
+> body: username=w005_pw7&password=Abcdefg
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:14 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 917
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Register — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/login">PyTodo Pro</a>
+        
+    </nav>
+    <div class="container">
+        
+<div class="auth-card">
+    <h1>Create an account</h1>
+    <p class="error">Password must be at least 8 characters.</p>
+    <form method="post">
+        <label>Username <span class="hint">(3-20 chars, letters/numbers/underscore)</span></label>
+        <input type="text" name="username" required>
+        <label>Password <span class="hint">(min 8 characters)</span></label>
+        <input type="password" name="password" required>
+        <button type="submit">Register</button>
+    </form>
+    <p class="muted">Already have an account? <a href="/login">Log in</a></p>
+</div>
+
+    </div>
+</body>
+</html>
+--- #2 [login check] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 47
+> Content-Type: application/json
+> body: {"username": "w005_pw7", "password": "Abcdefg"}
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:14 GMT
+< Content-Type: application/json
+< Content-Length: 37
+< Connection: close
+< body: {
+  "error": "invalid credentials"
+}
+
+--- #3 [w005_pw7] GET http://127.0.0.1:5000/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:14 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 857
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Register — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/login">PyTodo Pro</a>
+        
+    </nav>
+    <div class="container">
+        
+<div class="auth-card">
+    <h1>Create an account</h1>
+    
+    <form method="post">
+        <label>Username <span class="hint">(3-20 chars, letters/numbers/underscore)</span></label>
+        <input type="text" name="username" required>
+        <label>Password <span class="hint">(min 8 characters)</span></label>
+        <input type="password" name="password" required>
+        <button type="submit">Register</button>
+    </form>
+    <p class="muted">Already have an account? <a href="/login">Log in</a></p>
+</div>
+
+    </div>
+</body>
+</html>
+--- #4 [w005_pw8] POST http://127.0.0.1:5000/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 35
+> Content-Type: application/x-www-form-urlencoded
+> body: username=w005_pw8&password=Abcdefgh
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:14 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 917
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Register — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/login">PyTodo Pro</a>
+        
+    </nav>
+    <div class="container">
+        
+<div class="auth-card">
+    <h1>Create an account</h1>
+    <p class="error">Password must be at least 8 characters.</p>
+    <form method="post">
+        <label>Username <span class="hint">(3-20 chars, letters/numbers/underscore)</span></label>
+        <input type="text" name="username" required>
+        <label>Password <span class="hint">(min 8 characters)</span></label>
+        <input type="password" name="password" required>
+        <button type="submit">Register</button>
+    </form>
+    <p class="muted">Already have an account? <a href="/login">Log in</a></p>
+</div>
+
+    </div>
+</body>
+</html>
+--- #5 [login check] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 48
+> Content-Type: application/json
+> body: {"username": "w005_pw8", "password": "Abcdefgh"}
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:14 GMT
+< Content-Type: application/json
+< Content-Length: 37
+< Connection: close
+< body: {
+  "error": "invalid credentials"
+}
+
+--- #6 [w005_pw9] POST http://127.0.0.1:5000/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 36
+> Content-Type: application/x-www-form-urlencoded
+> body: username=w005_pw9&password=Abcdefghi
+< status: 302 FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:14 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 189
+< Location: /
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: <!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.
+
+--- #7 [login check] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "w005_pw9", "password": "Abcdefghi"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:14 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 54,
+  "username": "w005_pw9"
+}
+

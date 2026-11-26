@@ -1,0 +1,251 @@
+TC-API-021 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome xfailed (DEF-026 (known open defect))
+--- #1 [register] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a021_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:46 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 41,
+  "username": "a021_u"
+}
+
+--- #2 [empty object] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 2
+> Content-Type: application/json
+> body: {}
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:46 GMT
+< Content-Type: application/json
+< Content-Length: 37
+< Connection: close
+< body: {
+  "error": "invalid credentials"
+}
+
+--- #3 [empty object] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:46 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+
+--- #4 [username only] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 22
+> Content-Type: application/json
+> body: {"username": "a021_u"}
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:47 GMT
+< Content-Type: application/json
+< Content-Length: 37
+< Connection: close
+< body: {
+  "error": "invalid credentials"
+}
+
+--- #5 [username only] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:47 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+
+--- #6 [password only] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 27
+> Content-Type: application/json
+> body: {"password": "Passw0rd123"}
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:47 GMT
+< Content-Type: application/json
+< Content-Length: 37
+< Connection: close
+< body: {
+  "error": "invalid credentials"
+}
+
+--- #7 [password only] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:47 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+
+--- #8 [username number] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 46
+> Content-Type: application/json
+> body: {"username": 12345, "password": "Passw0rd123"}
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:47 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 15480
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-021_2026-11-12_8.html]
+--- #9 [username number] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:47 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+
+--- #10 [password number] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 44
+> Content-Type: application/json
+> body: {"username": "a021_u", "password": 12345678}
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:47 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 19725
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-021_2026-11-12_10.html]
+--- #11 [password number] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:47 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+
+--- #12 [JSON list] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Type: application/json
+> Content-Length: 5
+> body: ["x"]
+< status: 500 INTERNAL SERVER ERROR
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:47 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 15450
+< Connection: close
+< body: [debug/traceback page - raw HTML kept outside the repo: /Users/admin/Downloads/STQA_Project/tools_out/stage8/TC-API-021_2026-11-12_12.html]
+--- #13 [JSON list] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:47 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+
+--- #14 [form-encoded] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 36
+> Content-Type: application/x-www-form-urlencoded
+> body: username=a021_u&password=Passw0rd123
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:47 GMT
+< Content-Type: application/json
+< Content-Length: 37
+< Connection: close
+< body: {
+  "error": "invalid credentials"
+}
+
+--- #15 [form-encoded] GET http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:22:47 GMT
+< Content-Type: application/json
+< Content-Length: 41
+< Vary: Cookie
+< Connection: close
+< body: {
+  "error": "authentication required"
+}
+

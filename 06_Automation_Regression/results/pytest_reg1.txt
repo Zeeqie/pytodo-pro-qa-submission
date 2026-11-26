@@ -1,0 +1,118 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+Stage 8 run reg1: copy /Users/admin/Downloads/STQA_Project/tools_out/stage8_app, evidence /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/06_Automation_Regression/evidence/reg1
+rootdir: /Users/admin/Downloads/STQA_Project/pytodo-pro-qa
+configfile: 06_Automation_Regression/pytest.ini
+plugins: cov-7.1.0
+collected 44 items / 5 deselected / 39 selected
+
+06_Automation_Regression/tests/test_at_browser.py xx                     [  5%]
+06_Automation_Regression/tests/test_at_html_checks.py xxxx               [ 15%]
+06_Automation_Regression/tests/test_at_http.py x.x.......xx              [ 46%]
+04_Web_API/tests/test_00_smoke.py .                                      [ 48%]
+04_Web_API/tests/test_api_functional.py xx                               [ 53%]
+04_Web_API/tests/test_client_server.py x                                 [ 56%]
+04_Web_API/tests/test_api_contract.py x                                  [ 58%]
+02_White_Box_Coverage/tests/test_helpers.py xx                           [ 64%]
+04_Web_API/tests/test_api_functional.py x                                [ 66%]
+04_Web_API/tests/test_web.py x                                           [ 69%]
+04_Web_API/tests/test_api_functional.py xxx                              [ 76%]
+04_Web_API/tests/test_client_server.py x                                 [ 79%]
+04_Web_API/tests/test_api_functional.py xxxx                             [ 89%]
+04_Web_API/tests/test_client_server.py x                                 [ 92%]
+05_Security_Performance/tests/test_security.py xxx                       [100%]
+
+==================================== PASSES ====================================
+- generated xml file: /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/06_Automation_Regression/results/junit_reg1.xml -
+============================== slowest durations ===============================
+4.88s call     06_Automation_Regression/tests/test_at_browser.py::test_at_018_register_form_rules_and_password_boundary
+1.89s setup    06_Automation_Regression/tests/test_at_browser.py::test_at_004_title_with_html_characters_shown_literally
+0.96s call     04_Web_API/tests/test_api_functional.py::test_tc_api_030_api_create_refuses_a_due_date_that
+0.66s call     06_Automation_Regression/tests/test_at_browser.py::test_at_004_title_with_html_characters_shown_literally
+0.65s setup    06_Automation_Regression/tests/test_at_browser.py::test_at_018_register_form_rules_and_password_boundary
+0.63s call     04_Web_API/tests/test_web.py::test_tc_web_023_error_responses_to_bad_input_expose_no
+0.30s call     05_Security_Performance/tests/test_security.py::test_tc_sec_017_api_delete_of_other_users_task
+0.30s call     04_Web_API/tests/test_api_functional.py::test_tc_api_015_api_registration_refuses_a_username_that_already
+0.20s setup    06_Automation_Regression/tests/test_at_http.py::test_at_014_combined_filters
+0.20s setup    06_Automation_Regression/tests/test_at_http.py::test_at_010_filter_by_category
+0.19s call     04_Web_API/tests/test_api_functional.py::test_tc_api_018_valid_json_that_is_not_an_object
+0.19s call     04_Web_API/tests/test_api_functional.py::test_tc_api_036_put_refuses_an_empty_blank_null_or
+0.19s setup    06_Automation_Regression/tests/test_at_http.py::test_at_017_reopen_updates_dashboard
+0.19s setup    06_Automation_Regression/tests/test_at_http.py::test_at_013_search_by_title
+0.18s setup    06_Automation_Regression/tests/test_at_http.py::test_at_011_filter_by_open_status
+0.18s setup    06_Automation_Regression/tests/test_at_http.py::test_at_012_filter_by_done_status
+0.18s call     04_Web_API/tests/test_api_functional.py::test_tc_api_035_non_boolean_done_values_are_refused_or
+0.17s call     04_Web_API/tests/test_api_functional.py::test_tc_api_021_api_login_with_a_missing_or_malformed
+0.17s call     04_Web_API/tests/test_client_server.py::test_tc_api_045_searching_for_text_with_an_apostrophe_works
+0.17s call     06_Automation_Regression/tests/test_at_http.py::test_at_003_create_task_with_all_fields
+0.16s call     04_Web_API/tests/test_api_contract.py::test_tc_api_011_the_urgency_classification_returned_for_tasks_follows
+0.16s call     04_Web_API/tests/test_client_server.py::test_tc_api_043_the_same_description_sent_through_the_web
+0.16s setup    06_Automation_Regression/tests/test_at_http.py::test_at_006_edit_title_to_spaces_is_rejected
+0.16s setup    06_Automation_Regression/tests/test_at_http.py::test_at_007_reopen_a_done_task
+0.16s call     04_Web_API/tests/test_api_functional.py::test_tc_api_026_unknown_category_and_status_values_do_not
+0.16s call     04_Web_API/tests/test_api_functional.py::test_tc_api_014_api_registration_applies_the_minimum_password_length
+0.16s call     04_Web_API/tests/test_api_functional.py::test_tc_api_032_api_create_refuses_a_category_id_that
+0.16s call     04_Web_API/tests/test_client_server.py::test_tc_web_006_a_task_without_a_title_sent_directly
+0.16s call     04_Web_API/tests/test_api_functional.py::test_tc_api_027_getting_a_task_with_an_id_that
+0.16s call     05_Security_Performance/tests/test_security.py::test_tc_sec_002_saved_cookie_after_logout
+0.16s setup    06_Automation_Regression/tests/test_at_http.py::test_at_016_urgency_life_cycle
+0.16s setup    06_Automation_Regression/tests/test_at_http.py::test_at_008_done_label_wins_over_overdue
+0.16s setup    06_Automation_Regression/tests/test_at_html_checks.py::test_at_023_viewport_meta_tag_present
+0.15s setup    06_Automation_Regression/tests/test_at_html_checks.py::test_at_020_form_labels_are_programmatically_linked
+0.15s setup    06_Automation_Regression/tests/test_at_html_checks.py::test_at_021_no_empty_table_headers
+0.15s setup    06_Automation_Regression/tests/test_at_html_checks.py::test_at_022_toggle_button_name_describes_action
+0.15s call     04_Web_API/tests/test_00_smoke.py::test_tc_web_001_one_session_cookie_from_the_web_login
+0.15s setup    06_Automation_Regression/tests/test_at_http.py::test_at_002_duplicate_account_can_log_in
+0.10s setup    04_Web_API/tests/test_00_smoke.py::test_tc_web_001_one_session_cookie_from_the_web_login
+0.08s teardown 06_Automation_Regression/tests/test_at_browser.py::test_at_018_register_form_rules_and_password_boundary
+0.08s teardown 06_Automation_Regression/tests/test_at_browser.py::test_at_004_title_with_html_characters_shown_literally
+0.08s call     06_Automation_Regression/tests/test_at_http.py::test_at_002_duplicate_account_can_log_in
+0.08s setup    05_Security_Performance/tests/test_security.py::test_tc_sec_017_api_delete_of_other_users_task
+0.02s call     06_Automation_Regression/tests/test_at_http.py::test_at_016_urgency_life_cycle
+0.01s call     06_Automation_Regression/tests/test_at_http.py::test_at_006_edit_title_to_spaces_is_rejected
+0.01s call     06_Automation_Regression/tests/test_at_http.py::test_at_008_done_label_wins_over_overdue
+0.01s call     06_Automation_Regression/tests/test_at_html_checks.py::test_at_023_viewport_meta_tag_present
+0.01s call     06_Automation_Regression/tests/test_at_http.py::test_at_017_reopen_updates_dashboard
+
+(69 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_003_create_task_with_all_fields
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_007_reopen_a_done_task
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_008_done_label_wins_over_overdue
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_010_filter_by_category
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_011_filter_by_open_status
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_012_filter_by_done_status
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_013_search_by_title
+PASSED 06_Automation_Regression/tests/test_at_http.py::test_at_014_combined_filters
+PASSED 04_Web_API/tests/test_00_smoke.py::test_tc_web_001_one_session_cookie_from_the_web_login
+XFAIL 06_Automation_Regression/tests/test_at_browser.py::test_at_004_title_with_html_characters_shown_literally - DEF-005 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_browser.py::test_at_018_register_form_rules_and_password_boundary - DEF-001 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_html_checks.py::test_at_020_form_labels_are_programmatically_linked - DEF-010 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_html_checks.py::test_at_021_no_empty_table_headers - DEF-011 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_html_checks.py::test_at_022_toggle_button_name_describes_action - DEF-014 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_html_checks.py::test_at_023_viewport_meta_tag_present - DEF-016 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_http.py::test_at_002_duplicate_account_can_log_in - DEF-002 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_http.py::test_at_006_edit_title_to_spaces_is_rejected - DEF-003 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_http.py::test_at_016_urgency_life_cycle - DEF-006 (known open defect)
+XFAIL 06_Automation_Regression/tests/test_at_http.py::test_at_017_reopen_updates_dashboard - DEF-006 (known open defect)
+XFAIL 04_Web_API/tests/test_api_functional.py::test_tc_api_014_api_registration_applies_the_minimum_password_length - DEF-001 (known open defect)
+XFAIL 04_Web_API/tests/test_api_functional.py::test_tc_api_015_api_registration_refuses_a_username_that_already - DEF-002 (known open defect)
+XFAIL 04_Web_API/tests/test_client_server.py::test_tc_web_006_a_task_without_a_title_sent_directly - DEF-003 (known open defect)
+XFAIL 04_Web_API/tests/test_api_contract.py::test_tc_api_011_the_urgency_classification_returned_for_tasks_follows - DEF-006 (known open defect)
+XFAIL 02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_028_completed_exactly_7_days - DEF-007 (known open defect)
+XFAIL 02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_031_completed_age_zero - DEF-008 (known open defect)
+XFAIL 04_Web_API/tests/test_api_functional.py::test_tc_api_030_api_create_refuses_a_due_date_that - DEF-017 (known open defect)
+XFAIL 04_Web_API/tests/test_web.py::test_tc_web_023_error_responses_to_bad_input_expose_no - DEF-018 (known open defect)
+XFAIL 04_Web_API/tests/test_api_functional.py::test_tc_api_036_put_refuses_an_empty_blank_null_or - DEF-019 (known open defect)
+XFAIL 04_Web_API/tests/test_api_functional.py::test_tc_api_032_api_create_refuses_a_category_id_that - DEF-020 (known open defect)
+XFAIL 04_Web_API/tests/test_api_functional.py::test_tc_api_018_valid_json_that_is_not_an_object - DEF-021 (known open defect)
+XFAIL 04_Web_API/tests/test_client_server.py::test_tc_api_045_searching_for_text_with_an_apostrophe_works - DEF-022 (known open defect)
+XFAIL 04_Web_API/tests/test_api_functional.py::test_tc_api_035_non_boolean_done_values_are_refused_or - DEF-023 (known open defect)
+XFAIL 04_Web_API/tests/test_api_functional.py::test_tc_api_027_getting_a_task_with_an_id_that - DEF-024 (known open defect)
+XFAIL 04_Web_API/tests/test_api_functional.py::test_tc_api_026_unknown_category_and_status_values_do_not - DEF-025 (known open defect)
+XFAIL 04_Web_API/tests/test_api_functional.py::test_tc_api_021_api_login_with_a_missing_or_malformed - DEF-026 (known open defect)
+XFAIL 04_Web_API/tests/test_client_server.py::test_tc_api_043_the_same_description_sent_through_the_web - DEF-027 (known open defect)
+XFAIL 05_Security_Performance/tests/test_security.py::test_tc_sec_017_api_delete_of_other_users_task - DEF-028 (known open defect)
+XFAIL 05_Security_Performance/tests/test_security.py::test_tc_sec_002_saved_cookie_after_logout - DEF-029 (known open defect)
+XFAIL 05_Security_Performance/tests/test_security.py::test_tc_sec_011_categories_need_login - DEF-030 (known open defect)
+================= 9 passed, 5 deselected, 30 xfailed in 16.47s =================

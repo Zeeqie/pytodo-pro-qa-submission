@@ -1,0 +1,158 @@
+TC-SEC-013 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register s013_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:35 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: [P7 file-probe body not saved to the repo; 39 bytes, Content-Type 'application/json']
+--- #2 [s013_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:35 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: [P7 file-probe body not saved to the repo; 39 bytes, Content-Type 'application/json']
+--- #3 [logged out] GET http://127.0.0.1:5000/pytodo_pro.db
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 404 NOT FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:35 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Connection: close
+< body: [P7 file-probe body not saved to the repo; 207 bytes, Content-Type 'text/html; charset=utf-8']
+--- #4 [s013_u] GET http://127.0.0.1:5000/pytodo_pro.db
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 404 NOT FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:35 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Connection: close
+< body: [P7 file-probe body not saved to the repo; 207 bytes, Content-Type 'text/html; charset=utf-8']
+--- #5 [logged out] GET http://127.0.0.1:5000/app.py
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 404 NOT FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:36 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Connection: close
+< body: [P7 file-probe body not saved to the repo; 207 bytes, Content-Type 'text/html; charset=utf-8']
+--- #6 [s013_u] GET http://127.0.0.1:5000/app.py
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 404 NOT FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:36 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Connection: close
+< body: [P7 file-probe body not saved to the repo; 207 bytes, Content-Type 'text/html; charset=utf-8']
+--- #7 [logged out] GET http://127.0.0.1:5000/pytodo_pro.db
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 404 NOT FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:36 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Connection: close
+< body: [P7 file-probe body not saved to the repo; 207 bytes, Content-Type 'text/html; charset=utf-8']
+--- #8 [s013_u] GET http://127.0.0.1:5000/pytodo_pro.db
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 404 NOT FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:36 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Connection: close
+< body: [P7 file-probe body not saved to the repo; 207 bytes, Content-Type 'text/html; charset=utf-8']
+--- #9 [logged out] GET http://127.0.0.1:5000/static/..%2Fpytodo_pro.db
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 404 NOT FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:36 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Connection: close
+< body: [P7 file-probe body not saved to the repo; 207 bytes, Content-Type 'text/html; charset=utf-8']
+--- #10 [s013_u] GET http://127.0.0.1:5000/static/..%2Fpytodo_pro.db
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 404 NOT FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:36 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Connection: close
+< body: [P7 file-probe body not saved to the repo; 207 bytes, Content-Type 'text/html; charset=utf-8']
+--- #11 [logged out] GET http://127.0.0.1:5000/static/..%2Fapp.py
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 404 NOT FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:36 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Connection: close
+< body: [P7 file-probe body not saved to the repo; 207 bytes, Content-Type 'text/html; charset=utf-8']
+--- #12 [s013_u] GET http://127.0.0.1:5000/static/..%2Fapp.py
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 404 NOT FOUND
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Mon, 09 Nov 2026 11:27:36 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+< Connection: close
+< body: [P7 file-probe body not saved to the repo; 207 bytes, Content-Type 'text/html; charset=utf-8']

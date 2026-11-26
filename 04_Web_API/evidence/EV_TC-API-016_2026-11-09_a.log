@@ -1,0 +1,143 @@
+TC-API-016 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [empty JSON object] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 2
+> Content-Type: application/json
+> body: {}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: application/json
+< Content-Length: 34
+< Connection: close
+< body: {
+  "error": "invalid username"
+}
+
+--- #2 [username only] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 22
+> Content-Type: application/json
+> body: {"username": "a016_a"}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: application/json
+< Content-Length: 34
+< Connection: close
+< body: {
+  "error": "invalid password"
+}
+
+--- #3 [password only] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 27
+> Content-Type: application/json
+> body: {"password": "Passw0rd123"}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: application/json
+< Content-Length: 34
+< Connection: close
+< body: {
+  "error": "invalid username"
+}
+
+--- #4 [no body] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 0
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: application/json
+< Content-Length: 34
+< Connection: close
+< body: {
+  "error": "invalid username"
+}
+
+--- #5 [form-encoded body] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 36
+> Content-Type: application/x-www-form-urlencoded
+> body: username=a016_e&password=Passw0rd123
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: application/json
+< Content-Length: 34
+< Connection: close
+< body: {
+  "error": "invalid username"
+}
+
+--- #6 [empty strings] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 32
+> Content-Type: application/json
+> body: {"username": "", "password": ""}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: application/json
+< Content-Length: 34
+< Connection: close
+< body: {
+  "error": "invalid username"
+}
+
+--- #7 [login] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a016_a", "password": "Passw0rd123"}
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: application/json
+< Content-Length: 37
+< Connection: close
+< body: {
+  "error": "invalid credentials"
+}
+
+--- #8 [login] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a016_e", "password": "Passw0rd123"}
+< status: 401 UNAUTHORIZED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:07 GMT
+< Content-Type: application/json
+< Content-Length: 37
+< Connection: close
+< body: {
+  "error": "invalid credentials"
+}
+

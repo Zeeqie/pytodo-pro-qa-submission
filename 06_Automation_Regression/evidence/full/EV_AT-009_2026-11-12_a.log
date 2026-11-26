@@ -1,0 +1,73 @@
+AT-009 - run 2026-11-12 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register at009_alice] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 54
+> Content-Type: application/json
+> body: {"username": "at009_alice", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:18 GMT
+< Content-Type: application/json
+< Content-Length: 43
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 2,
+  "username": "at009_alice"
+}
+
+--- #2 [at009_alice] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 54
+> Content-Type: application/json
+> body: {"username": "at009_alice", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:18 GMT
+< Content-Type: application/json
+< Content-Length: 43
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 2,
+  "username": "at009_alice"
+}
+
+--- #3 [at009_alice] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 48
+> Content-Type: application/json
+> body: {"title": "Late task", "due_date": "2026-11-11"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Wed, 11 Nov 2026 21:20:19 GMT
+< Content-Type: application/json
+< Content-Length: 241
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-12T05:20:19.386117",
+  "description": "",
+  "done": false,
+  "due_date": "2026-11-11",
+  "id": 2,
+  "title": "Late task",
+  "urgency": "Overdue"
+}
+
+*** OBSERVATION: confirm dialog text: 'Delete this task?'

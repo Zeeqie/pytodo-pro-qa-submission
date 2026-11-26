@@ -1,0 +1,120 @@
+06_Automation_Regression/tests/test_at_browser.py::test_at_004_title_with_html_characters_shown_literally
+  reason: DEF-005 (known open defect)
+  outcome: xfailed (DEF-005 (known open defect))
+  assertion: list shows 'Test bold & co' (rendered bold: True) | assert 'Test bold & co' == 'Test <b>bold</b> & co' |    |   - Test <b>bold</b> & co |   ?      ---    ---- |   + Test bold & co
+06_Automation_Regression/tests/test_at_browser.py::test_at_018_register_form_rules_and_password_boundary
+  reason: DEF-001 (known open defect)
+  outcome: xfailed (DEF-001 (known open defect))
+  assertion: m002_pw8 with a 8-character password was refused ('Password must be at least 8 characters.')
+06_Automation_Regression/tests/test_at_html_checks.py::test_at_020_form_labels_are_programmatically_linked
+  reason: DEF-010 (known open defect)
+  outcome: xfailed (DEF-010 (known open defect))
+  assertion: /register: controls without a linked label: ["input name='username'", "input name='password'"] | /login: controls without a linked label: ["input name='username'", "input name='password'"] | /tasks/new: controls without a linked label: ["input name='title'", "textarea name='description'", "select name='category_id'", "input name='due_date'"] | /tasks/<id>/edit: controls without a linked label: ["input name='title'", "textarea name='description'", "select name='category_id'", "input name='due_date'"]
+06_Automation_Regression/tests/test_at_html_checks.py::test_at_021_no_empty_table_headers
+  reason: DEF-011 (known open defect)
+  outcome: xfailed (DEF-011 (known open defect))
+  assertion: task list: empty header cells in ['column 1', 'column 6'] | assert not ['column 1', 'column 6']
+06_Automation_Regression/tests/test_at_html_checks.py::test_at_022_toggle_button_name_describes_action
+  reason: DEF-014 (known open defect)
+  outcome: xfailed (DEF-014 (known open defect))
+  assertion: toggle button names without words: ['○', '○', '○'] | assert not ['○', '○', '○']
+06_Automation_Regression/tests/test_at_html_checks.py::test_at_023_viewport_meta_tag_present
+  reason: DEF-016 (known open defect)
+  outcome: xfailed (DEF-016 (known open defect))
+  assertion: /: viewport meta = None | /tasks/new: viewport meta = None | /dashboard: viewport meta = None
+06_Automation_Regression/tests/test_at_http.py::test_at_002_duplicate_account_can_log_in
+  reason: DEF-002 (known open defect)
+  outcome: xfailed (DEF-002 (known open defect))
+  assertion: login as the second qa_alice failed (status 200, page user None)
+06_Automation_Regression/tests/test_at_http.py::test_at_006_edit_title_to_spaces_is_rejected
+  reason: DEF-003 (known open defect)
+  outcome: xfailed (DEF-003 (known open defect))
+  assertion: no error message shown for the 3-space title | original title not kept (now '')
+06_Automation_Regression/tests/test_at_http.py::test_at_016_urgency_life_cycle
+  reason: DEF-006 (known open defect)
+  outcome: xfailed (DEF-006 (known open defect))
+  assertion: labels ['Upcoming', 'Due Soon', 'Overdue', 'Overdue', 'Done'] | assert ['Upcoming', ...rdue', 'Done'] == ['Upcoming', ...rdue', 'Done'] |    |   At index 2 diff: 'Overdue' != 'Due Today' |   Use -v to get more diff
+06_Automation_Regression/tests/test_at_http.py::test_at_017_reopen_updates_dashboard
+  reason: DEF-006 (known open defect)
+  outcome: xfailed (DEF-006 (known open defect))
+  assertion: dashboard shows {'total': 6, 'open': 6, 'overdue': 3, 'due_soon': 2, 'completed': 0} | assert {'total': 6, ...soon': 2, ...} == {'total': 6, ...soon': 2, ...} |    |   Omitting 4 identical items, use -vv to show |   Differing items: |   {'overdue': 3} != {'overdue': 2} |   Use -v to get more diff
+04_Web_API/tests/test_api_functional.py::test_tc_api_014_api_registration_applies_the_minimum_password_length
+  reason: DEF-001 (known open defect)
+  outcome: xfailed (DEF-001 (known open defect))
+  assertion: password length 8: expected status 201, actual 400 | login a014_8: expected status 200, actual 401
+04_Web_API/tests/test_api_functional.py::test_tc_api_015_api_registration_refuses_a_username_that_already
+  reason: DEF-002 (known open defect)
+  outcome: xfailed (DEF-002 (known open defect))
+  assertion: duplicate registration: expected status 400/409, actual 201
+04_Web_API/tests/test_client_server.py::test_tc_web_006_a_task_without_a_title_sent_directly
+  reason: DEF-003 (known open defect)
+  outcome: xfailed (DEF-003 (known open defect))
+  assertion: title field missing: no error message shown | empty title: no error message shown | task count changed from 0 to 2: a task without title was stored
+04_Web_API/tests/test_api_contract.py::test_tc_api_011_the_urgency_classification_returned_for_tasks_follows
+  reason: DEF-006 (known open defect)
+  outcome: xfailed (DEF-006 (known open defect))
+  assertion: a011 d0: expected 'Due Today', actual 'Overdue'
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_028_completed_exactly_7_days
+  reason: DEF-007 (known open defect)
+  outcome: xfailed (DEF-007 (known open defect))
+  assertion: expected True, actual False | assert False == True
+02_White_Box_Coverage/tests/test_helpers.py::test_tc_wb_031_completed_age_zero
+  reason: DEF-008 (known open defect)
+  outcome: xfailed (DEF-008 (known open defect))
+  assertion: expected True, actual False | assert False == True
+04_Web_API/tests/test_api_functional.py::test_tc_api_030_api_create_refuses_a_due_date_that
+  reason: DEF-017 (known open defect)
+  outcome: xfailed (DEF-017 (known open defect))
+  assertion: create with '31/12/2026': server error 500 caused by client input (A-4: 5xx = defect) | create with '31/12/2026': expected status 400, actual 500 | list after '31/12/2026': expected status 200, actual 500 | dashboard after '31/12/2026': expected status 200, actual 500 | web list after '31/12/2026': expected status 200, actual 500 | create with '2026/12/31': server error 500 caused by client input (A-4: 5xx = defect) | create with '2026/12/31': expected status 400, actual 500 | list after '2026/12/31': expected status 200, actual 500 | dashboard after '2026/12/31': expected status 200, actual 500 | web list after '2026/12/31': expected status 200, actual 500 | create with 'tomorrow': server error 500 caused by client input (A-4: 5xx = defect) | create with 'tomorrow': expected status 400, actual 500 | list after 'tomorrow': expected status 200, actual 500 | dashboard after 'tomorrow': exp
+04_Web_API/tests/test_web.py::test_tc_web_023_error_responses_to_bad_input_expose_no
+  reason: DEF-018 (known open defect)
+  outcome: xfailed (DEF-018 (known open defect))
+  assertion: POST http://127.0.0.1:5000/api/tasks: status 500 shows ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "'] | POST http://127.0.0.1:5000/api/tasks: status 500 shows ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "'] | GET http://127.0.0.1:5000/api/tasks: status 500 shows ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "'] | GET http://127.0.0.1:5000/: status 500 shows ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "'] | GET http://127.0.0.1:5000/api/tasks?q=Mum%27s: status 500 shows ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "'] | PUT http://127.0.0.1:5000/api/tasks/52: status 500 shows ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "']
+04_Web_API/tests/test_api_functional.py::test_tc_api_036_put_refuses_an_empty_blank_null_or
+  reason: DEF-019 (known open defect)
+  outcome: xfailed (DEF-019 (known open defect))
+  assertion: title '': expected status 400, actual 200 | title '': title is now '' | title '   ': expected status 400, actual 200 | title '   ': title is now '   ' | title None: server error 500 caused by client input (A-4: 5xx = defect) | title None: expected status 400, actual 500 | title 123: expected status 400, actual 200 | title 123: title is now '123'
+04_Web_API/tests/test_api_functional.py::test_tc_api_032_api_create_refuses_a_category_id_that
+  reason: DEF-020 (known open defect)
+  outcome: xfailed (DEF-020 (known open defect))
+  assertion: category_id 999: expected status 400, actual 201 | category_id 0: expected status 400, actual 201 | category_id -1: expected status 400, actual 201 | category_id 'abc': expected status 400, actual 201 | a task with an unknown category was stored
+04_Web_API/tests/test_api_functional.py::test_tc_api_018_valid_json_that_is_not_an_object
+  reason: DEF-021 (known open defect)
+  outcome: xfailed (DEF-021 (known open defect))
+  assertion: POST /api/register body ["x"]: server error 500 caused by client input (A-4: 5xx = defect) | POST /api/register body ["x"]: expected status 400, actual 500 | POST /api/login body ["x"]: server error 500 caused by client input (A-4: 5xx = defect) | POST /api/login body ["x"]: expected status 400, actual 500 | POST /api/tasks body ["x"]: server error 500 caused by client input (A-4: 5xx = defect) | POST /api/tasks body ["x"]: expected status 400, actual 500 | PUT /api/tasks/58 body ["x"]: server error 500 caused by client input (A-4: 5xx = defect) | PUT /api/tasks/58 body ["x"]: expected status 400, actual 500 | POST /api/register body "text": server error 500 caused by client input (A-4: 5xx = defect) | POST /api/register body "text": expected status 400, actual 500 | POST /api/login body "text": server error 500 caused by client input (A-4: 5xx = defect) | POST /api/login body "text": ex
+04_Web_API/tests/test_client_server.py::test_tc_api_045_searching_for_text_with_an_apostrophe_works
+  reason: DEF-022 (known open defect)
+  outcome: xfailed (DEF-022 (known open defect))
+  assertion: API search Mum's: server error 500 caused by client input (A-4: 5xx = defect) | API search Mum's: expected status 200, actual 500 | API search O'Brien: server error 500 caused by client input (A-4: 5xx = defect) | API search O'Brien: expected status 200, actual 500
+04_Web_API/tests/test_api_functional.py::test_tc_api_035_non_boolean_done_values_are_refused_or
+  reason: DEF-023 (known open defect)
+  outcome: xfailed (DEF-023 (known open defect))
+  assertion: done='false': task done is True, expected False | done='no': task done is True, expected False
+04_Web_API/tests/test_api_functional.py::test_tc_api_027_getting_a_task_with_an_id_that
+  reason: DEF-024 (known open defect)
+  outcome: xfailed (DEF-024 (known open defect))
+  assertion: /api/tasks/abc: error body is 'text/html; charset=utf-8', not JSON (README.md:29 JSON REST API) | /api/tasks/-1: error body is 'text/html; charset=utf-8', not JSON (README.md:29 JSON REST API)
+04_Web_API/tests/test_api_functional.py::test_tc_api_026_unknown_category_and_status_values_do_not
+  reason: DEF-025 (known open defect)
+  outcome: xfailed (DEF-025 (known open defect))
+  assertion: status=DONE returns a task that is not done
+04_Web_API/tests/test_api_functional.py::test_tc_api_021_api_login_with_a_missing_or_malformed
+  reason: DEF-026 (known open defect)
+  outcome: xfailed (DEF-026 (known open defect))
+  assertion: empty object: expected status 400, actual 401 | username only: expected status 400, actual 401 | password only: expected status 400, actual 401 | username number: server error 500 caused by client input (A-4: 5xx = defect) | username number: expected status 400, actual 500 | password number: server error 500 caused by client input (A-4: 5xx = defect) | password number: expected status 400, actual 500 | JSON list: server error 500 caused by client input (A-4: 5xx = defect) | JSON list: expected status 400, actual 500 | form-encoded: expected status 400/415, actual 401
+04_Web_API/tests/test_client_server.py::test_tc_api_043_the_same_description_sent_through_the_web
+  reason: DEF-027 (known open defect)
+  outcome: xfailed (DEF-027 (known open defect))
+  assertion: web stored 'padded text', API stored '  padded text  '
+05_Security_Performance/tests/test_security.py::test_tc_sec_017_api_delete_of_other_users_task
+  reason: DEF-028 (known open defect)
+  outcome: xfailed (DEF-028 (known open defect))
+  assertion: B deletes A's task: expected status 403/404, actual 200 | A reads own task after B's delete: expected status 200, actual 404
+05_Security_Performance/tests/test_security.py::test_tc_sec_002_saved_cookie_after_logout
+  reason: DEF-029 (known open defect)
+  outcome: xfailed (DEF-029 (known open defect))
+  assertion: saved pre-logout cookie re-sent: expected status 401, actual 200
+05_Security_Performance/tests/test_security.py::test_tc_sec_011_categories_need_login
+  reason: DEF-030 (known open defect)
+  outcome: xfailed (DEF-030 (known open defect))
+  assertion: expected 401, actual 200 | assert 200 == 401 |  +  where 200 = <Response [200]>.status_code

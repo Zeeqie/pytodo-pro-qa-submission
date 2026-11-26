@@ -1,0 +1,1462 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/.venv/bin/python
+rootdir: /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/04_Web_API
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 74 items
+
+04_Web_API/tests/test_00_smoke.py::test_tc_web_001_one_session_cookie_from_the_web_login PASSED [  1%]
+04_Web_API/tests/test_api_contract.py::test_tc_api_001_every_protected_api_endpoint_refuses_a_request PASSED [  2%]
+04_Web_API/tests/test_api_contract.py::test_tc_api_002_post_api_register_with_the_documented_body PASSED [  4%]
+04_Web_API/tests/test_api_contract.py::test_tc_api_003_post_api_login_with_valid_credentials_returns PASSED [  5%]
+04_Web_API/tests/test_api_contract.py::test_tc_api_004_get_api_categories_lists_exactly_the_four PASSED [  6%]
+04_Web_API/tests/test_api_contract.py::test_tc_api_005_get_api_tasks_accepts_the_documented_query PASSED [  8%]
+04_Web_API/tests/test_api_contract.py::test_tc_api_006_post_api_tasks_with_the_documented_body PASSED [  9%]
+04_Web_API/tests/test_api_contract.py::test_tc_api_007_get_api_tasks_id_returns_the_task PASSED [ 10%]
+04_Web_API/tests/test_api_contract.py::test_tc_api_008_put_api_tasks_id_with_only_a PASSED [ 12%]
+04_Web_API/tests/test_api_contract.py::test_tc_api_009_delete_api_tasks_id_removes_the_task PASSED [ 13%]
+04_Web_API/tests/test_api_contract.py::test_tc_api_010_get_api_dashboard_returns_the_five_documented PASSED [ 14%]
+04_Web_API/tests/test_api_contract.py::test_tc_api_011_the_urgency_classification_returned_for_tasks_follows FAILED [ 16%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_012_api_registration_applies_the_3_20_character PASSED [ 17%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_013_api_registration_refuses_usernames_with_characters_other PASSED [ 18%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_014_api_registration_applies_the_minimum_password_length FAILED [ 20%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_015_api_registration_refuses_a_username_that_already FAILED [ 21%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_016_api_registration_with_missing_or_empty_data PASSED [ 22%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_017_api_registration_with_wrong_json_types_is FAILED [ 24%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_018_valid_json_that_is_not_an_object FAILED [ 25%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_019_api_login_rejects_an_unknown_username_and PASSED [ 27%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_020_api_login_rejects_a_wrong_password_with PASSED [ 28%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_021_api_login_with_a_missing_or_malformed FAILED [ 29%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_022_api_filters_by_category_status_and_title PASSED [ 31%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_023_api_title_search_returns_the_tasks_whose PASSED [ 32%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_024_pages_of_the_task_list_together_return PASSED [ 33%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_025_invalid_page_and_per_page_values_are PASSED [ 35%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_026_unknown_category_and_status_values_do_not FAILED [ 36%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_027_getting_a_task_with_an_id_that FAILED [ 37%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_028_api_create_refuses_a_task_without_a PASSED [ 39%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_029_api_create_refuses_a_title_that_is FAILED [ 40%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_030_api_create_refuses_a_due_date_that FAILED [ 41%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_031_api_create_accepts_real_calendar_dates_and FAILED [ 43%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_032_api_create_refuses_a_category_id_that FAILED [ 44%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_033_wrong_types_for_description_due_date_and FAILED [ 45%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_034_marking_a_task_done_records_the_completion PASSED [ 47%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_035_non_boolean_done_values_are_refused_or FAILED [ 48%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_036_put_refuses_an_empty_blank_null_or FAILED [ 50%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_037_put_refuses_an_invalid_due_date_or FAILED [ 51%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_038_updating_a_task_that_does_not_exist PASSED [ 52%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_039_deleting_a_task_that_does_not_exist PASSED [ 54%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_040_api_dashboard_counters_match_a_known_set PASSED [ 55%]
+04_Web_API/tests/test_api_functional.py::test_tc_api_041_requests_with_a_method_the_endpoint_does FAILED [ 56%]
+04_Web_API/tests/test_client_server.py::test_tc_web_004_registration_form_data_that_the_browser_would PASSED [ 58%]
+04_Web_API/tests/test_client_server.py::test_tc_web_005_the_registration_form_route_applies_the_minimum FAILED [ 59%]
+04_Web_API/tests/test_client_server.py::test_tc_web_006_a_task_without_a_title_sent_directly FAILED [ 60%]
+04_Web_API/tests/test_client_server.py::test_tc_web_007_a_due_date_in_a_wrong_format FAILED [ 62%]
+04_Web_API/tests/test_client_server.py::test_tc_web_008_a_category_id_that_is_not_one FAILED [ 63%]
+04_Web_API/tests/test_client_server.py::test_tc_web_009_editing_a_task_with_a_badly_formatted FAILED [ 64%]
+04_Web_API/tests/test_client_server.py::test_tc_web_010_an_edit_form_post_without_a_title FAILED [ 66%]
+04_Web_API/tests/test_client_server.py::test_tc_web_011_login_form_posts_with_missing_or_empty PASSED [ 67%]
+04_Web_API/tests/test_client_server.py::test_tc_api_042_a_whitespace_only_title_is_refused_the FAILED [ 68%]
+04_Web_API/tests/test_client_server.py::test_tc_api_043_the_same_description_sent_through_the_web FAILED [ 70%]
+04_Web_API/tests/test_client_server.py::test_tc_api_044_titles_containing_an_apostrophe_are_stored_and PASSED [ 71%]
+04_Web_API/tests/test_client_server.py::test_tc_api_045_searching_for_text_with_an_apostrophe_works FAILED [ 72%]
+04_Web_API/tests/test_client_server.py::test_tc_api_046_the_web_dashboard_and_the_api_dashboard PASSED [ 74%]
+04_Web_API/tests/test_e2e.py::test_tc_web_024_a_complete_user_journey_works_through_the PASSED [ 75%]
+04_Web_API/tests/test_e2e.py::test_tc_web_025_editing_a_task_through_the_web_form PASSED [ 77%]
+04_Web_API/tests/test_e2e.py::test_tc_api_047_a_complete_task_life_cycle_works_through PASSED [ 78%]
+04_Web_API/tests/test_e2e.py::test_tc_api_048_a_user_plans_a_week_create_tasks PASSED [ 79%]
+04_Web_API/tests/test_e2e.py::test_tc_api_049_a_task_created_through_the_api_can PASSED [ 81%]
+04_Web_API/tests/test_e2e.py::test_tc_api_050_one_user_sends_a_badly_formatted_due FAILED [ 82%]
+04_Web_API/tests/test_observations.py::test_oc_001_record_whether_registration_also_logs_the_new SKIPPED [ 83%]
+04_Web_API/tests/test_observations.py::test_oc_002_record_which_fields_task_responses_carry SKIPPED [ 85%]
+04_Web_API/tests/test_observations.py::test_oc_003_record_what_happens_to_the_completion_time SKIPPED [ 86%]
+04_Web_API/tests/test_observations.py::test_oc_005_record_the_error_messages_the_api_and SKIPPED [ 87%]
+04_Web_API/tests/test_web.py::test_tc_web_012_session_states_logged_out_login_logged_in PASSED [ 89%]
+04_Web_API/tests/test_web.py::test_tc_web_015_two_clients_logged_in_as_the_same PASSED [ 90%]
+04_Web_API/tests/test_web.py::test_tc_web_016_every_protected_web_route_refuses_a_logged PASSED [ 91%]
+04_Web_API/tests/test_web.py::test_tc_web_017_every_web_action_ends_on_a_page PASSED [ 93%]
+04_Web_API/tests/test_web.py::test_tc_web_019_web_routes_refuse_an_unsupported_method_with PASSED [ 94%]
+04_Web_API/tests/test_web.py::test_tc_web_020_web_task_routes_with_an_id_that PASSED [ 95%]
+04_Web_API/tests/test_web.py::test_tc_web_021_the_web_task_list_handles_unknown_filter FAILED [ 97%]
+04_Web_API/tests/test_web.py::test_tc_web_022_404_and_405_error_pages_give_a PASSED [ 98%]
+04_Web_API/tests/test_web.py::test_tc_web_023_error_responses_to_bad_input_expose_no FAILED [100%]
+
+=================================== FAILURES ===================================
+____ test_tc_api_011_the_urgency_classification_returned_for_tasks_follows _____
+
+user = <function user.<locals>.make at 0x108e9ad40>
+log = <conftest.ExchangeLog object at 0x108e82cf0>
+
+    @pytest.mark.api
+    @pytest.mark.contract
+    def test_tc_api_011_the_urgency_classification_returned_for_tasks_follows(user, log):
+        """TC-API-011 (Contract (BVA on due date)) - The urgency classification returned for tasks follows the
+        README labels, including Due Today and Done.
+    
+        Expected: Overdue (D-1), Due Today (D), Due Soon (D+1, D+2), Upcoming (D+3), No due date (none),
+        Done (done task). Non-code source: README.md:45-47 (labels; 'Due Soon (due within 2 days)'; 'or
+        Done'), REQ-19 (README.md:46-47), Stage 3 TC-BB-043..047 (same boundaries through the UI). The
+        urgency field name is not documented (G3).
+    
+        Trace: REQ-19, REQ-13; leads L1; related DEF-006
+        """
+        c = Checks()
+        cl = user("a011_u")
+        cases = [("a011 d-1", d(-1), "Overdue"), ("a011 d0", d(0), "Due Today"), ("a011 d+1", d(1), "Due Soon"),
+                 ("a011 d+2", d(2), "Due Soon"), ("a011 d+3", d(3), "Upcoming"), ("a011 none", None, "No due date")]
+        ids = [(cl.create_task(title=t, due_date=due)["id"], t, exp) for t, due, exp in cases]
+        done = cl.create_task(title="a011 done", due_date=d(3))
+        cl.set_done(done["id"])
+        ids.append((done["id"], "a011 done", "Done"))
+        for task_id, title, expected in ids:
+            b = body(cl.task(task_id)) or {}
+            if c.true("urgency" in b, f"{title}: no urgency value in the response"):
+                c.true(b["urgency"] == expected, f"{title}: expected {expected!r}, actual {b['urgency']!r}")
+>       c.done()
+
+04_Web_API/tests/test_api_contract.py:243: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108e6ec00>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: a011 d0: expected 'Due Today', actual 'Overdue'
+
+04_Web_API/tests/support.py:199: AssertionError
+_____ test_tc_api_014_api_registration_applies_the_minimum_password_length _____
+
+client = <function client.<locals>.make at 0x10906e520>
+log = <conftest.ExchangeLog object at 0x108e82f90>
+
+    @pytest.mark.api
+    @pytest.mark.client_server
+    def test_tc_api_014_api_registration_applies_the_minimum_password_length(client, log):
+        """TC-API-014 (BVA (password length); Client-server validation (API channel)) - API registration
+        applies the minimum password length of 8 at its boundary.
+    
+        Expected: 7 → 400; 8 → 201; 9 → 201; accepted accounts log in (200) (REQ-03, spec helpers.py:44 'at
+        least 8 characters'; STQA07 s.13); no 5xx.
+    
+        Trace: REQ-03; leads L2; related DEF-001
+        """
+        c = Checks()
+        for name, pw, expected in [("a014_7", "Abcdefg", 400), ("a014_8", "Abcdefgh", 201), ("a014_9", "Abcdefghi", 201)]:
+            r = client(name).api_register(name, pw)
+            c.no_5xx(r, f"password length {len(pw)}")
+            c.status(r, expected, f"password length {len(pw)}")
+            if expected == 201:
+                c.status(client("login").api_login(name, pw), 200, f"login {name}")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108e83620>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: password length 8: expected status 201, actual 400
+E       login a014_8: expected status 200, actual 401
+
+04_Web_API/tests/support.py:199: AssertionError
+_______ test_tc_api_015_api_registration_refuses_a_username_that_already _______
+
+client = <function client.<locals>.make at 0x10906e980>
+log = <conftest.ExchangeLog object at 0x108ea8fb0>
+
+    @pytest.mark.api
+    def test_tc_api_015_api_registration_refuses_a_username_that_already(client, log):
+        """TC-API-015 (Decision table (username taken)) - API registration refuses a username that already
+        exists.
+    
+        Expected: The second registration is refused: pass = 400 (STQA07 s.13) or 409 Conflict (RFC 9110
+        §15.5.10); fail = 2xx (a second account created) or 5xx (STQA07 s.9 'checking if a username is
+        already taken'; REQ-04). The first account still logs in (200, REQ-05).
+    
+        Trace: REQ-04, REQ-05; leads L9; related DEF-002
+        """
+        c = Checks()
+        pre(client("first").api_register("a015_dup"), 201, "first registration")
+        r = client("second").api_register("a015_dup", "Other12345")
+        c.no_5xx(r, "duplicate registration")
+        c.status(r, (400, 409), "duplicate registration")
+        c.status(client("login").api_login("a015_dup"), 200, "login with the first password")
+        log.observe(f"login with the second password -> {client('login 2').api_login('a015_dup', 'Other12345').status_code}")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108ea9700>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: duplicate registration: expected status 400/409, actual 201
+
+04_Web_API/tests/support.py:199: AssertionError
+__________ test_tc_api_017_api_registration_with_wrong_json_types_is ___________
+
+client = <function client.<locals>.make at 0x108e9ade0>
+log = <conftest.ExchangeLog object at 0x108ea9a00>
+
+    @pytest.mark.api
+    def test_tc_api_017_api_registration_with_wrong_json_types_is(client, log):
+        """TC-API-017 (Error guessing (wrong data types)) - API registration with wrong JSON types is refused
+        without a server error.
+    
+        Expected: Each returns 400 (STQA07 s.13; STQA07 s.15 'input fields … only accept the correct data
+        types'); never 5xx (A-4).
+    
+        Trace: REQ-02, REQ-03; leads L14
+        """
+        c = Checks()
+        for what, payload in [
+            ("username number", {"username": 12345, "password": PW}),
+            ("password number", {"username": "a017_b", "password": 123456789}),
+            ("username null", {"username": None, "password": PW}),
+            ("username list", {"username": ["a017"], "password": PW}),
+            ("username boolean", {"username": True, "password": PW}),
+        ]:
+            r = client(what).post("/api/register", json=payload)
+            c.no_5xx(r, what)
+            c.status(r, 400, what)
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108ea98b0>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: username number: server error 500 caused by client input (A-4: 5xx = defect)
+E       username number: expected status 400, actual 500
+E       username list: server error 500 caused by client input (A-4: 5xx = defect)
+E       username list: expected status 400, actual 500
+E       username boolean: server error 500 caused by client input (A-4: 5xx = defect)
+E       username boolean: expected status 400, actual 500
+
+04_Web_API/tests/support.py:199: AssertionError
+_______________ test_tc_api_018_valid_json_that_is_not_an_object _______________
+
+client = <function client.<locals>.make at 0x108ff4ea0>
+user = <function user.<locals>.make at 0x108ff4f40>
+log = <conftest.ExchangeLog object at 0x108ea8890>
+
+    @pytest.mark.api
+    def test_tc_api_018_valid_json_that_is_not_an_object(client, user, log):
+        """TC-API-018 (Error guessing (JSON that is not an object)) - Valid JSON that is not an object is
+        refused by register, login, create and update.
+    
+        Expected: Every request returns 400 (STQA07 s.13; RFC 9110 §15.5.1; README.md:30-36 bodies are
+        objects); never 5xx (A-4); the task keeps its title.
+    
+        Trace: REQ-01, REQ-05, REQ-09, REQ-12; leads L28
+        """
+        c = Checks()
+        cl = user("a018_u")
+        t = cl.create_task(title="a018 base")
+        anon = client("anon")
+        targets = [(anon, "POST", "/api/register"), (anon, "POST", "/api/login"),
+                   (cl, "POST", "/api/tasks"), (cl, "PUT", f"/api/tasks/{t['id']}")]
+        for raw in ['["x"]', '"text"', "42"]:
+            for who, method, path in targets:
+                r = who.request(method, path, data=raw, headers={"Content-Type": "application/json"})
+                c.no_5xx(r, f"{method} {path} body {raw}")
+                c.status(r, 400, f"{method} {path} body {raw}")
+        g = body(cl.task(t["id"])) or {}
+        c.true(g.get("title") == "a018 base", f"title changed to {g.get('title')!r}")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108ea99a0>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: POST /api/register body ["x"]: server error 500 caused by client input (A-4: 5xx = defect)
+E       POST /api/register body ["x"]: expected status 400, actual 500
+E       POST /api/login body ["x"]: server error 500 caused by client input (A-4: 5xx = defect)
+E       POST /api/login body ["x"]: expected status 400, actual 500
+E       POST /api/tasks body ["x"]: server error 500 caused by client input (A-4: 5xx = defect)
+E       POST /api/tasks body ["x"]: expected status 400, actual 500
+E       PUT /api/tasks/14 body ["x"]: server error 500 caused by client input (A-4: 5xx = defect)
+E       PUT /api/tasks/14 body ["x"]: expected status 400, actual 500
+E       POST /api/register body "text": server error 500 caused by client input (A-4: 5xx = defect)
+E       POST /api/register body "text": expected status 400, actual 500
+E       POST /api/login body "text": server error 500 caused by client input (A-4: 5xx = defect)
+E       POST /api/login body "text": expected status 400, actual 500
+E       POST /api/tasks body "text": server error 500 caused by client input (A-4: 5xx = defect)
+E       POST /api/tasks body "text": expected status 400, actual 500
+E       PUT /api/tasks/14 body "text": server error 500 caused by client input (A-4: 5xx = defect)
+E       PUT /api/tasks/14 body "text": expected status 400, actual 500
+E       POST /api/register body 42: server error 500 caused by client input (A-4: 5xx = defect)
+E       POST /api/register body 42: expected status 400, actual 500
+E       POST /api/login body 42: server error 500 caused by client input (A-4: 5xx = defect)
+E       POST /api/login body 42: expected status 400, actual 500
+E       POST /api/tasks body 42: server error 500 caused by client input (A-4: 5xx = defect)
+E       POST /api/tasks body 42: expected status 400, actual 500
+E       PUT /api/tasks/14 body 42: server error 500 caused by client input (A-4: 5xx = defect)
+E       PUT /api/tasks/14 body 42: expected status 400, actual 500
+
+04_Web_API/tests/support.py:199: AssertionError
+____________ test_tc_api_021_api_login_with_a_missing_or_malformed _____________
+
+client = <function client.<locals>.make at 0x108ff5120>
+log = <conftest.ExchangeLog object at 0x108ec7ad0>
+
+    @pytest.mark.api
+    @pytest.mark.session
+    def test_tc_api_021_api_login_with_a_missing_or_malformed(client, log):
+        """TC-API-021 (EP (missing / malformed login body)) - API login with a missing or malformed body is
+        refused with 400 and creates no session.
+    
+        Expected: Each returns 400 (STQA07 s.13 'Bad Request'); for the form-encoded body 415 is also
+        accepted (RFC 9110 §15.5.16); fail = 200, 401 or 5xx; no session afterwards (GET /api/tasks → 401).
+        Split from the former TC-API-021: wrong-credential cases now return 401 in their own TCs.
+    
+        Trace: REQ-05; leads L14
+        """
+        c = Checks()
+        pre(client("register").api_register("a021_u"), 201, "register a021_u")
+        for what, kw, allowed in [("empty object", {"json": {}}, (400,)),
+                                  ("username only", {"json": {"username": "a021_u"}}, (400,)),
+                                  ("password only", {"json": {"password": PW}}, (400,)),
+                                  ("username number", {"json": {"username": 12345, "password": PW}}, (400,)),
+                                  ("password number", {"json": {"username": "a021_u", "password": 12345678}}, (400,)),
+                                  ("JSON list", {"data": '["x"]', "headers": {"Content-Type": "application/json"}}, (400,)),
+                                  ("form-encoded", {"data": {"username": "a021_u", "password": PW}}, (400, 415))]:
+            cl = client(what)
+            r = cl.post("/api/login", **kw)
+            c.no_5xx(r, what)
+            c.status(r, allowed, what)
+            c.status(cl.get("/api/tasks"), 401, f"{what}: session check")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108ec5640>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: empty object: expected status 400, actual 401
+E       username only: expected status 400, actual 401
+E       password only: expected status 400, actual 401
+E       username number: server error 500 caused by client input (A-4: 5xx = defect)
+E       username number: expected status 400, actual 500
+E       password number: server error 500 caused by client input (A-4: 5xx = defect)
+E       password number: expected status 400, actual 500
+E       JSON list: server error 500 caused by client input (A-4: 5xx = defect)
+E       JSON list: expected status 400, actual 500
+E       form-encoded: expected status 400/415, actual 401
+
+04_Web_API/tests/support.py:199: AssertionError
+__________ test_tc_api_026_unknown_category_and_status_values_do_not ___________
+
+user = <function user.<locals>.make at 0x108ff5ee0>
+log = <conftest.ExchangeLog object at 0x108f09460>
+
+    @pytest.mark.api
+    def test_tc_api_026_unknown_category_and_status_values_do_not(user, log):
+        """TC-API-026 (EP (unknown filter values)) - Unknown category and status values do not return tasks
+        that contradict the filter.
+    
+        Expected: Hard: no 5xx for any value (decision G8; A-4); for status=DONE no task that is not done is
+        returned (README.md:25, 33; REQ-15). Recorded only: the result for category=Nope, status=closed and
+        status=DONE (G8).
+        """
+        c = Checks()
+        cl = user("a026_u")
+        work = cl.category_id("Work")
+        cl.create_task(title="a026 work open", category_id=work)
+        done = cl.create_task(title="a026 work done", category_id=work)
+        cl.set_done(done["id"])
+        for params in [{"category": "Nope"}, {"status": "closed"}, {"status": "DONE"}]:
+            r = cl.get("/api/tasks", params={**params, "per_page": 100})
+            c.no_5xx(r, f"{params}")
+            log.observe(f"{params}: status {r.status_code}, titles {sorted(titles(r))} (G8, recorded)")
+            if params.get("status") == "DONE":
+                c.true("a026 work open" not in titles(r), "status=DONE returns a task that is not done")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:362: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108f0ae10>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: status=DONE returns a task that is not done
+
+04_Web_API/tests/support.py:199: AssertionError
+________________ test_tc_api_027_getting_a_task_with_an_id_that ________________
+
+user = <function user.<locals>.make at 0x108ff65c0>
+log = <conftest.ExchangeLog object at 0x108f13170>
+
+    @pytest.mark.api
+    @pytest.mark.error_handling
+    def test_tc_api_027_getting_a_task_with_an_id_that(user, log):
+        """TC-API-027 (EP (non-existent / invalid id)) - Getting a task with an id that does not exist or is
+        not a number returns 404.
+    
+        Expected: 404 Not Found with a JSON body for each (STQA07 s.13; RFC 9110 §15.5.5; REQ-17;
+        README.md:29-38 'JSON REST API' – an API error is answered in JSON).
+    
+        Trace: REQ-17; leads L33
+        """
+        c = Checks()
+        cl = user("a027_u")
+        for path in ["/api/tasks/999999", "/api/tasks/abc", "/api/tasks/-1"]:
+            r = cl.get(path)
+            c.status(r, 404, path)
+            c.true(is_json(r), f"{path}: error body is {r.headers.get('Content-Type')!r}, not JSON (README.md:29 JSON REST API)")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:382: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108f132f0>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: /api/tasks/abc: error body is 'text/html; charset=utf-8', not JSON (README.md:29 JSON REST API)
+E       /api/tasks/-1: error body is 'text/html; charset=utf-8', not JSON (README.md:29 JSON REST API)
+
+04_Web_API/tests/support.py:199: AssertionError
+______________ test_tc_api_029_api_create_refuses_a_title_that_is ______________
+
+user = <function user.<locals>.make at 0x108ff79c0>
+log = <conftest.ExchangeLog object at 0x108f10b00>
+
+    @pytest.mark.api
+    def test_tc_api_029_api_create_refuses_a_title_that_is(user, log):
+        """TC-API-029 (Error guessing (wrong title type)) - API create refuses a title that is not text without
+        a server error.
+    
+        Expected: Each returns 400 (STQA07 s.13; s.15 'only accept the correct data types'); never 5xx
+        (A-4); no task created.
+    
+        Trace: REQ-09, REQ-10; leads L29
+        """
+        c = Checks()
+        cl = user("a029_u")
+        for value in [123, True, ["a029"], {"t": 1}]:
+            r = cl.post("/api/tasks", json={"title": value})
+            c.no_5xx(r, f"title {value!r}")
+            c.status(r, 400, f"title {value!r}")
+        lst = cl.get("/api/tasks", params={"per_page": 100})
+        c.status(lst, 200, "list after the requests")
+        c.true(body(lst) == [], "a task was created with a non-text title")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:430: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108f138f0>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: title 123: server error 500 caused by client input (A-4: 5xx = defect)
+E       title 123: expected status 400, actual 500
+E       title True: server error 500 caused by client input (A-4: 5xx = defect)
+E       title True: expected status 400, actual 500
+E       title ['a029']: server error 500 caused by client input (A-4: 5xx = defect)
+E       title ['a029']: expected status 400, actual 500
+E       title {'t': 1}: server error 500 caused by client input (A-4: 5xx = defect)
+E       title {'t': 1}: expected status 400, actual 500
+
+04_Web_API/tests/support.py:199: AssertionError
+______________ test_tc_api_030_api_create_refuses_a_due_date_that ______________
+
+client = <function client.<locals>.make at 0x108ff76a0>
+user = <function user.<locals>.make at 0x108ff72e0>
+log = <conftest.ExchangeLog object at 0x108eaadb0>
+
+    @pytest.mark.api
+    def test_tc_api_030_api_create_refuses_a_due_date_that(client, user, log):
+        """TC-API-030 (EP (invalid date format)) - API create refuses a due date that is not YYYY-MM-DD and the
+        user's pages keep working.
+    
+        Expected: Create returns 400 (STQA07 s.13) and stores nothing; list, dashboard and web list still
+        return 200 (STQA07 s.16 'graceful failure'); no 5xx at any step (A-4) (README.md:34 'YYYY-MM-DD';
+        REQ-11).
+    
+        Trace: REQ-11; leads L11, L30
+        """
+        c = Checks()
+        for i, value in enumerate(["31/12/2026", "2026/12/31", "tomorrow", "2026-1-5"]):
+            name, title = f"a030_{i}", f"a030 {i}"
+            cl = user(name)
+            r = cl.post("/api/tasks", json={"title": title, "due_date": value})
+            c.no_5xx(r, f"create with {value!r}")
+            c.status(r, 400, f"create with {value!r}")
+            lst = cl.get("/api/tasks", params={"per_page": 100})
+            c.status(lst, 200, f"list after {value!r}")
+            c.true(title not in titles(lst), f"task with due_date {value!r} was stored")
+            c.status(cl.get("/api/dashboard"), 200, f"dashboard after {value!r}")
+            web = client(f"{name} web")
+            web.web_login(name)
+            c.status(web.get("/"), 200, f"web list after {value!r}")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108eaa030>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: create with '31/12/2026': server error 500 caused by client input (A-4: 5xx = defect)
+E       create with '31/12/2026': expected status 400, actual 500
+E       list after '31/12/2026': expected status 200, actual 500
+E       dashboard after '31/12/2026': expected status 200, actual 500
+E       web list after '31/12/2026': expected status 200, actual 500
+E       create with '2026/12/31': server error 500 caused by client input (A-4: 5xx = defect)
+E       create with '2026/12/31': expected status 400, actual 500
+E       list after '2026/12/31': expected status 200, actual 500
+E       dashboard after '2026/12/31': expected status 200, actual 500
+E       web list after '2026/12/31': expected status 200, actual 500
+E       create with 'tomorrow': server error 500 caused by client input (A-4: 5xx = defect)
+E       create with 'tomorrow': expected status 400, actual 500
+E       list after 'tomorrow': expected status 200, actual 500
+E       dashboard after 'tomorrow': expected status 200, actual 500
+E       web list after 'tomorrow': expected status 200, actual 500
+E       create with '2026-1-5': expected status 400, actual 201
+E       task with due_date '2026-1-5' was stored
+
+04_Web_API/tests/support.py:199: AssertionError
+__________ test_tc_api_031_api_create_accepts_real_calendar_dates_and __________
+
+user = <function user.<locals>.make at 0x108ff7100>
+log = <conftest.ExchangeLog object at 0x108f10d10>
+
+    @pytest.mark.api
+    def test_tc_api_031_api_create_accepts_real_calendar_dates_and(user, log):
+        """TC-API-031 (BVA (calendar dates)) - API create accepts real calendar dates and refuses impossible
+        ones at month and leap-year boundaries.
+    
+        Expected: 2026-02-28, 2028-02-29, 2026-12-31 → 201; 2026-02-29, 2026-13-01, 2026-00-10 → 400; the
+        list returns 200 afterwards; no 5xx (README.md:34 YYYY-MM-DD = a real date; REQ-11; STQA07 s.13).
+    
+        Trace: REQ-11; leads L11, L30
+        """
+        c = Checks()
+        for i, (value, expected) in enumerate([("2026-02-28", 201), ("2026-02-29", 400), ("2028-02-29", 201),
+                                               ("2026-12-31", 201), ("2026-13-01", 400), ("2026-00-10", 400)]):
+            cl = user(f"a031_{i}")
+            r = cl.post("/api/tasks", json={"title": f"a031 {value}", "due_date": value})
+            c.no_5xx(r, f"due_date {value}")
+            c.status(r, expected, f"due_date {value}")
+            c.status(cl.get("/api/tasks", params={"per_page": 100}), 200, f"list after {value}")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:479: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108f11b50>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: due_date 2026-02-29: server error 500 caused by client input (A-4: 5xx = defect)
+E       due_date 2026-02-29: expected status 400, actual 500
+E       list after 2026-02-29: expected status 200, actual 500
+E       due_date 2026-13-01: server error 500 caused by client input (A-4: 5xx = defect)
+E       due_date 2026-13-01: expected status 400, actual 500
+E       list after 2026-13-01: expected status 200, actual 500
+E       due_date 2026-00-10: server error 500 caused by client input (A-4: 5xx = defect)
+E       due_date 2026-00-10: expected status 400, actual 500
+E       list after 2026-00-10: expected status 200, actual 500
+
+04_Web_API/tests/support.py:199: AssertionError
+____________ test_tc_api_032_api_create_refuses_a_category_id_that _____________
+
+user = <function user.<locals>.make at 0x108ff7920>
+log = <conftest.ExchangeLog object at 0x108f0bda0>
+
+    @pytest.mark.api
+    def test_tc_api_032_api_create_refuses_a_category_id_that(user, log):
+        """TC-API-032 (EP (unknown category)) - API create refuses a category_id that is not one of the seeded
+        categories.
+    
+        Expected: Each returns 400 and stores nothing (README.md:42 seeded categories; REQ-18; STQA07 s.9
+        'Business rule enforcement'); no 5xx (A-4).
+    
+        Trace: REQ-09, REQ-18; leads L12
+        """
+        c = Checks()
+        cl = user("a032_u")
+        for value in [999, 0, -1, "abc"]:
+            r = cl.post("/api/tasks", json={"title": f"a032 {value}", "category_id": value})
+            c.no_5xx(r, f"category_id {value!r}")
+            c.status(r, 400, f"category_id {value!r}")
+        lst = cl.get("/api/tasks", params={"per_page": 100})
+        c.status(lst, 200, "list after the requests")
+        c.true(not [t for t in titles(lst) if str(t).startswith("a032")], "a task with an unknown category was stored")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:501: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108f09550>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: category_id 999: expected status 400, actual 201
+E       category_id 0: expected status 400, actual 201
+E       category_id -1: expected status 400, actual 201
+E       category_id 'abc': expected status 400, actual 201
+E       a task with an unknown category was stored
+
+04_Web_API/tests/support.py:199: AssertionError
+___________ test_tc_api_033_wrong_types_for_description_due_date_and ___________
+
+user = <function user.<locals>.make at 0x108e98fe0>
+log = <conftest.ExchangeLog object at 0x108e83920>
+
+    @pytest.mark.api
+    def test_tc_api_033_wrong_types_for_description_due_date_and(user, log):
+        """TC-API-033 (Error guessing (wrong types of optional fields)) - Wrong types for description, due_date
+        and category_id do not cause a server error.
+    
+        Expected: Object description, numeric due_date and category name → 400 (STQA07 s.13, s.15 'correct
+        data types'); numeric description → 400, or 201 stored as the text '123' (recorded). Fail = 5xx at
+        either step (create or the follow-up list) (A-4); the follow-up list returns 200.
+    
+        Trace: REQ-09, REQ-11; leads L12
+        """
+        c = Checks()
+        for i, (what, extra, allowed) in enumerate([
+            ("description number", {"description": 123}, (201, 400)),
+            ("description object", {"description": {"x": 1}}, (400,)),
+            ("due_date number", {"due_date": 20261231}, (400,)),
+            ("category name instead of id", {"category_id": "Work"}, (400,)),
+        ]):
+            cl = user(f"a033_{i}")
+            r = cl.post("/api/tasks", json={"title": f"a033 {i}", **extra})
+            c.no_5xx(r, f"{what}: create")
+            c.status(r, allowed, what)
+            if r.status_code == 201:
+                log.observe(f"{what}: accepted, stored description = {(body(r) or {}).get('description')!r}")
+            lst = cl.get("/api/tasks", params={"per_page": 100})
+            c.no_5xx(lst, f"{what}: follow-up list")
+            c.status(lst, 200, f"{what}: follow-up list")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:531: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108e81490>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: description object: create: server error 500 caused by client input (A-4: 5xx = defect)
+E       description object: expected status 400, actual 500
+E       due_date number: create: server error 500 caused by client input (A-4: 5xx = defect)
+E       due_date number: expected status 400, actual 500
+E       due_date number: follow-up list: server error 500 caused by client input (A-4: 5xx = defect)
+E       due_date number: follow-up list: expected status 200, actual 500
+E       category name instead of id: expected status 400, actual 201
+
+04_Web_API/tests/support.py:199: AssertionError
+____________ test_tc_api_035_non_boolean_done_values_are_refused_or ____________
+
+user = <function user.<locals>.make at 0x108fc40e0>
+log = <conftest.ExchangeLog object at 0x108f0a6f0>
+
+    @pytest.mark.api
+    def test_tc_api_035_non_boolean_done_values_are_refused_or(user, log):
+        """TC-API-035 (EP (non-boolean done values)) - Non-boolean done values are refused or applied with
+        their obvious meaning; 'false' never marks a task done.
+    
+        Expected: Pass = 400 (STQA07 s.13) or 200 with the correct meaning: "false", "no", 0 and null → not
+        done; "true", 1 → done. Fail = a value meaning 'not done' stored as done, or 5xx (decision G7;
+        STQA07 s.10 'Never trust client input', s.5 'data integrity enforcement'; README.md:25 open/done;
+        REQ-13).
+    
+        Trace: REQ-13; leads L15
+        """
+        c = Checks()
+        cl = user("a035_u")
+        t = cl.create_task(title="a035 task")
+        for value, meaning in [("false", False), ("no", False), (0, False), ("true", True), (1, True), (None, False)]:
+            cl.set_done(t["id"], False)
+            r = cl.put(f"/api/tasks/{t['id']}", json={"done": value})
+            c.no_5xx(r, f"done={value!r}")
+            if c.status(r, (200, 400), f"done={value!r}") and r.status_code == 200:
+                got = (body(cl.task(t["id"])) or {}).get("done")
+                c.true(bool(got) == meaning, f"done={value!r}: task done is {got!r}, expected {meaning}")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:578: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108f0ba40>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: done='false': task done is True, expected False
+E       done='no': task done is True, expected False
+
+04_Web_API/tests/support.py:199: AssertionError
+______________ test_tc_api_036_put_refuses_an_empty_blank_null_or ______________
+
+user = <function user.<locals>.make at 0x108fc4360>
+log = <conftest.ExchangeLog object at 0x108e81070>
+
+    @pytest.mark.api
+    def test_tc_api_036_put_refuses_an_empty_blank_null_or(user, log):
+        """TC-API-036 (EP (invalid title on update)) - PUT refuses an empty, blank, null or non-text title and
+        keeps the original.
+    
+        Expected: Each returns 400 (STQA07 s.13) and the title stays 'a036 original' (REQ-10; README.md:36);
+        never 5xx (A-4).
+    
+        Trace: REQ-10, REQ-12; leads L10, L31; related DEF-003
+        """
+        c = Checks()
+        cl = user("a036_u")
+        t = cl.create_task(title="a036 original")
+        for value in ["", "   ", None, 123]:
+            r = cl.put(f"/api/tasks/{t['id']}", json={"title": value})
+            c.no_5xx(r, f"title {value!r}")
+            c.status(r, 400, f"title {value!r}")
+            got = (body(cl.task(t["id"])) or {}).get("title")
+            if not c.true(got == "a036 original", f"title {value!r}: title is now {got!r}"):
+                cl.put(f"/api/tasks/{t['id']}", json={"title": "a036 original"})
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:601: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108e82cf0>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: title '': expected status 400, actual 200
+E       title '': title is now ''
+E       title '   ': expected status 400, actual 200
+E       title '   ': title is now '   '
+E       title None: server error 500 caused by client input (A-4: 5xx = defect)
+E       title None: expected status 400, actual 500
+E       title 123: expected status 400, actual 200
+E       title 123: title is now '123'
+
+04_Web_API/tests/support.py:199: AssertionError
+______________ test_tc_api_037_put_refuses_an_invalid_due_date_or ______________
+
+user = <function user.<locals>.make at 0x108fc4220>
+log = <conftest.ExchangeLog object at 0x108ea8ef0>
+
+    @pytest.mark.api
+    def test_tc_api_037_put_refuses_an_invalid_due_date_or(user, log):
+        """TC-API-037 (EP (invalid date / category on update)) - PUT refuses an invalid due date or unknown
+        category and keeps the saved values.
+    
+        Expected: PUT returns 400; the task keeps due D+4 and category Work; task, list and dashboard return
+        200; no 5xx (README.md:34, 42; REQ-11, REQ-12; STQA07 s.9, s.13, s.16 'graceful failure').
+    
+        Trace: REQ-11, REQ-12, REQ-18; leads L11, L12
+        """
+        c = Checks()
+        for i, change in enumerate([{"due_date": "31/12/2026"}, {"due_date": "2026-02-29"},
+                                    {"category_id": 999}, {"category_id": "abc"}]):
+            cl = user(f"a037_{i}")
+            work = cl.category_id("Work")
+            t = cl.create_task(title=f"a037 {i}", due_date=d(4), category_id=work)
+            r = cl.put(f"/api/tasks/{t['id']}", json=change)
+            c.no_5xx(r, f"PUT {change}")
+            c.status(r, 400, f"PUT {change}")
+            g = cl.task(t["id"])
+            if c.status(g, 200, f"read after {change}"):
+                b = body(g) or {}
+                c.true(b.get("due_date") == d(4) and b.get("category_id") == work, f"{change}: stored values changed to {b.get('due_date')!r}, {b.get('category_id')!r}")
+            c.status(cl.get("/api/tasks", params={"per_page": 100}), 200, f"list after {change}")
+            c.status(cl.get("/api/dashboard"), 200, f"dashboard after {change}")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:629: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108ea8a40>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: PUT {'due_date': '31/12/2026'}: server error 500 caused by client input (A-4: 5xx = defect)
+E       PUT {'due_date': '31/12/2026'}: expected status 400, actual 500
+E       read after {'due_date': '31/12/2026'}: expected status 200, actual 500
+E       list after {'due_date': '31/12/2026'}: expected status 200, actual 500
+E       dashboard after {'due_date': '31/12/2026'}: expected status 200, actual 500
+E       PUT {'due_date': '2026-02-29'}: server error 500 caused by client input (A-4: 5xx = defect)
+E       PUT {'due_date': '2026-02-29'}: expected status 400, actual 500
+E       read after {'due_date': '2026-02-29'}: expected status 200, actual 500
+E       list after {'due_date': '2026-02-29'}: expected status 200, actual 500
+E       dashboard after {'due_date': '2026-02-29'}: expected status 200, actual 500
+E       PUT {'category_id': 999}: expected status 400, actual 200
+E       {'category_id': 999}: stored values changed to '2026-11-13', 999
+E       PUT {'category_id': 'abc'}: expected status 400, actual 200
+E       {'category_id': 'abc'}: stored values changed to '2026-11-13', 'abc'
+
+04_Web_API/tests/support.py:199: AssertionError
+___________ test_tc_api_041_requests_with_a_method_the_endpoint_does ___________
+
+user = <function user.<locals>.make at 0x108fc5300>
+log = <conftest.ExchangeLog object at 0x108f56fc0>
+
+    @pytest.mark.api
+    @pytest.mark.error_handling
+    def test_tc_api_041_requests_with_a_method_the_endpoint_does(user, log):
+        """TC-API-041 (Error guessing (wrong HTTP method)) - Requests with a method the endpoint does not
+        support are refused with 405 and change nothing.
+    
+        Expected: 405 Method Not Allowed with an Allow header listing the supported methods (RFC 9110
+        §15.5.6) and a JSON body (README.md:29-38 'JSON REST API'); the task is unchanged.
+    
+        Trace: REQ-12, REQ-14; leads L33
+        """
+        c = Checks()
+        cl = user("a041_u")
+        t = cl.create_task(title="a041 task")
+        for method, path in [("PATCH", f"/api/tasks/{t['id']}"), ("POST", f"/api/tasks/{t['id']}"), ("PUT", "/api/tasks"),
+                             ("DELETE", "/api/tasks"), ("GET", "/api/register"), ("GET", "/api/login"), ("POST", "/api/dashboard")]:
+            r = cl.request(method, path, json={"title": "a041 changed"}) if method in ("PATCH", "POST", "PUT") else cl.request(method, path)
+            c.status(r, 405, f"{method} {path}")
+            c.true("Allow" in r.headers, f"{method} {path}: no Allow header")
+            c.true(is_json(r), f"{method} {path}: error body is {r.headers.get('Content-Type')!r}, not JSON")
+        g = body(cl.task(t["id"])) or {}
+        c.true(g.get("title") == "a041 task", f"task title changed to {g.get('title')!r}")
+>       c.done()
+
+04_Web_API/tests/test_api_functional.py:716: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108f55940>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: PATCH /api/tasks/64: error body is 'text/html; charset=utf-8', not JSON
+E       POST /api/tasks/64: error body is 'text/html; charset=utf-8', not JSON
+E       PUT /api/tasks: error body is 'text/html; charset=utf-8', not JSON
+E       DELETE /api/tasks: error body is 'text/html; charset=utf-8', not JSON
+E       GET /api/register: error body is 'text/html; charset=utf-8', not JSON
+E       GET /api/login: error body is 'text/html; charset=utf-8', not JSON
+E       POST /api/dashboard: error body is 'text/html; charset=utf-8', not JSON
+
+04_Web_API/tests/support.py:199: AssertionError
+_______ test_tc_web_005_the_registration_form_route_applies_the_minimum ________
+
+client = <function client.<locals>.make at 0x108fc5a80>
+log = <conftest.ExchangeLog object at 0x108ec5640>
+
+    @pytest.mark.web
+    @pytest.mark.client_server
+    def test_tc_web_005_the_registration_form_route_applies_the_minimum(client, log):
+        """TC-WEB-005 (BVA (password 7/8/9); Client-server validation (web form channel)) - The registration
+        form route applies the minimum password length of 8 at its boundary (7/8/9) when sent directly.
+    
+        Expected: 7 → refused: data not saved and an error message shown (decision G5; STQA07 s.16 'Form
+        Validation Testing … server-side validation', 'proper error messages'); the status code (200 or 400)
+        and any redirect target are recorded only (L34), API login 401. 8 and 9 → account created, API login
+        200 (REQ-03, spec helpers.py:44 'at least 8 characters'; STQA07 s.13). No 5xx (A-4). Same boundary
+        through the API: TC-API-014; browser half: TC-WEB-002 (pair for DEF-001).
+    
+        Trace: REQ-03; leads L2; related DEF-001
+        """
+        c = Checks()
+        for name, pw, valid in [("w005_pw7", "Abcdefg", False), ("w005_pw8", "Abcdefgh", True), ("w005_pw9", "Abcdefghi", True)]:
+            cl = client(name)
+            r = cl.post("/register", data={"username": name, "password": pw})
+            c.no_5xx(r, f"password length {len(pw)}")
+            login = client("login check").api_login(name, pw)
+            if valid:
+                c.status(login, 200, f"password length {len(pw)}: API login")
+            else:
+                c.status(login, 401, f"password length {len(pw)}: account must not exist")
+                c.true(cl.message_added(r, (name, pw)), f"password length {len(pw)}: no error message shown")
+>       c.done()
+
+04_Web_API/tests/test_client_server.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108ec56d0>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: password length 8: API login: expected status 200, actual 401
+
+04_Web_API/tests/support.py:199: AssertionError
+_____________ test_tc_web_006_a_task_without_a_title_sent_directly _____________
+
+web_user = <function web_user.<locals>.make at 0x108fc5580>
+log = <conftest.ExchangeLog object at 0x108f0b530>
+
+    @pytest.mark.web
+    @pytest.mark.client_server
+    def test_tc_web_006_a_task_without_a_title_sent_directly(web_user, log):
+        """TC-WEB-006 (Client-server validation (EP, missing title)) - A task without a title, sent directly to
+        the create form route, is refused by the server.
+    
+        Expected: Both requests are refused: data not saved and an error message shown (decision G5; STQA07
+        s.16 'Form Validation Testing … server-side validation', 'proper error messages'); the status code
+        (200 or 400) and any redirect target are recorded only (L34); the task count is unchanged; no 5xx
+        (A-4). Title is required: API create refuses a blank title (TC-API-028), so web create, web edit and
+        API update must refuse it too (STQA07 s.10 'Maintain consistent validation rules', primary source,
+        decision G6); REQ-10 and DEF-003 are secondary. The server must check the title itself because
+        browser checks can be bypassed (STQA07 s.8, s.10 'Never trust client input').
+    
+        Trace: REQ-10; leads L10; related DEF-003
+        """
+        c = Checks()
+        wc = web_user("w006_u")
+        before = len(wc.tasks())
+        for what, form in [
+            ("title field missing", {"description": "w006 a", "category_id": "", "due_date": ""}),
+            ("empty title", {"title": "", "description": "w006 b", "category_id": "", "due_date": ""}),
+        ]:
+            r = wc.post("/tasks/new", data=form)
+            c.no_5xx(r, what)
+            c.true(wc.message_added(r, form.values()), f"{what}: no error message shown")
+        lst = wc.get("/api/tasks", params={"per_page": 100})
+        if c.status(lst, 200, "task list after the requests"):
+            c.true(len(body(lst)) == before, f"task count changed from {before} to {len(body(lst))}: a task without title was stored")
+>       c.done()
+
+04_Web_API/tests/test_client_server.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108ec7260>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: title field missing: no error message shown
+E       empty title: no error message shown
+E       task count changed from 0 to 2: a task without title was stored
+
+04_Web_API/tests/support.py:199: AssertionError
+_________________ test_tc_web_007_a_due_date_in_a_wrong_format _________________
+
+web_user = <function web_user.<locals>.make at 0x108fc5760>
+log = <conftest.ExchangeLog object at 0x108e4f050>
+
+    @pytest.mark.web
+    @pytest.mark.client_server
+    def test_tc_web_007_a_due_date_in_a_wrong_format(web_user, log):
+        """TC-WEB-007 (Client-server validation (EP, invalid date)) - A due date in a wrong format, sent
+        directly to the create form route, is refused and does not break later pages.
+    
+        Expected: The task is refused: data not saved and an error message shown (decision G5; STQA07 s.16
+        'Form Validation Testing … server-side validation', 'proper error messages'); the status code (200
+        or 400) and any redirect target are recorded only (L34); it is not in the list; the API list, web
+        list and dashboard still return 200 (STQA07 s.16 'graceful failure'); no 5xx at any step (A-4). Due
+        dates use YYYY-MM-DD (README.md:34; REQ-11) and must be real dates; the server validates because
+        browser checks can be bypassed (STQA07 s.8, s.10).
+    
+        Trace: REQ-11; leads L11
+        """
+        c = Checks()
+        for i, value in enumerate(["31/12/2026", "2026-02-29", "next week"], start=1):
+            wc = web_user(f"w007_{i}")
+            title = f"w007 {i}"
+            r = wc.post("/tasks/new", data={"title": title, "description": "", "category_id": "", "due_date": value})
+            c.no_5xx(r, f"create with due_date {value!r}")
+            c.true(wc.message_added(r, (title, value)), f"due_date {value!r}: no error message shown")
+            lst = wc.get("/api/tasks", params={"per_page": 100})
+            c.no_5xx(lst, f"API task list after {value!r}")
+            c.status(lst, 200, f"API task list after {value!r}")
+            c.true(title not in titles(lst), f"task with due_date {value!r} was stored")
+            c.status(wc.get("/"), 200, f"web task list after {value!r}")
+            c.status(wc.get("/dashboard"), 200, f"dashboard after {value!r}")
+>       c.done()
+
+04_Web_API/tests/test_client_server.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108e4d700>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: due_date '31/12/2026': no error message shown
+E       API task list after '31/12/2026': server error 500 caused by client input (A-4: 5xx = defect)
+E       API task list after '31/12/2026': expected status 200, actual 500
+E       web task list after '31/12/2026': expected status 200, actual 500
+E       dashboard after '31/12/2026': expected status 200, actual 500
+E       due_date '2026-02-29': no error message shown
+E       API task list after '2026-02-29': server error 500 caused by client input (A-4: 5xx = defect)
+E       API task list after '2026-02-29': expected status 200, actual 500
+E       web task list after '2026-02-29': expected status 200, actual 500
+E       dashboard after '2026-02-29': expected status 200, actual 500
+E       due_date 'next week': no error message shown
+E       API task list after 'next week': server error 500 caused by client input (A-4: 5xx = defect)
+E       API task list after 'next week': expected status 200, actual 500
+E       web task list after 'next week': expected status 200, actual 500
+E       dashboard after 'next week': expected status 200, actual 500
+
+04_Web_API/tests/support.py:199: AssertionError
+________________ test_tc_web_008_a_category_id_that_is_not_one _________________
+
+web_user = <function web_user.<locals>.make at 0x108fc5260>
+log = <conftest.ExchangeLog object at 0x108ec4e60>
+
+    @pytest.mark.web
+    @pytest.mark.client_server
+    def test_tc_web_008_a_category_id_that_is_not_one(web_user, log):
+        """TC-WEB-008 (Client-server validation (EP, unknown category)) - A category id that is not one of the
+        seeded categories, sent directly to the create form route, is refused.
+    
+        Expected: The task is refused: data not saved and an error message shown (decision G5; STQA07 s.16
+        'Form Validation Testing … server-side validation', 'proper error messages'); the status code (200
+        or 400) and any redirect target are recorded only (L34); it is not in the list; no 5xx (A-4); the
+        list still loads (200). Categories are the four seeded ones (README.md:42; REQ-18); the server
+        enforces this business rule (STQA07 s.9 'Business rule enforcement', 'Database constraint
+        validation').
+    
+        Trace: REQ-09, REQ-18; leads L12
+        """
+        c = Checks()
+        wc = web_user("w008_u")
+        for value in ["999", "abc"]:
+            title = f"w008 {value}"
+            r = wc.post("/tasks/new", data={"title": title, "description": "", "category_id": value, "due_date": ""})
+            c.no_5xx(r, f"create with category_id {value!r}")
+            c.true(wc.message_added(r, (title, value)), f"category_id {value!r}: no error message shown")
+            lst = wc.get("/api/tasks", params={"per_page": 100})
+            c.status(lst, 200, f"API task list after category_id {value!r}")
+            c.true(title not in titles(lst), f"task with category_id {value!r} was stored")
+        c.status(wc.get("/"), 200, "web task list at the end")
+>       c.done()
+
+04_Web_API/tests/test_client_server.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108ec6420>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: category_id '999': no error message shown
+E       task with category_id '999' was stored
+E       category_id 'abc': no error message shown
+E       task with category_id 'abc' was stored
+
+04_Web_API/tests/support.py:199: AssertionError
+____________ test_tc_web_009_editing_a_task_with_a_badly_formatted _____________
+
+web_user = <function web_user.<locals>.make at 0x108fc7ce0>
+log = <conftest.ExchangeLog object at 0x108f543e0>
+
+    @pytest.mark.web
+    @pytest.mark.client_server
+    def test_tc_web_009_editing_a_task_with_a_badly_formatted(web_user, log):
+        """TC-WEB-009 (Client-server validation (EP, invalid date on edit)) - Editing a task with a badly
+        formatted due date through the edit form route is refused and keeps the saved date.
+    
+        Expected: The change is refused: data not saved and an error message shown (decision G5; STQA07 s.16
+        'Form Validation Testing … server-side validation', 'proper error messages'); the status code (200
+        or 400) and any redirect target are recorded only (L34); the task keeps due date D+4 (GET 200 with
+        the old date); the list still loads (200); no 5xx (A-4). Due date format YYYY-MM-DD (README.md:34;
+        REQ-11); server-side validation is mandatory (STQA07 s.9, s.10).
+    
+        Trace: REQ-11, REQ-12; leads L11
+        """
+        c = Checks()
+        wc = web_user("w009_u")
+        t = wc.create_task(title="w009 task", due_date=d(4))
+        r = wc.post(f"/tasks/{t['id']}/edit", data={"title": "w009 task", "description": "", "category_id": "", "due_date": "31/12/2026"})
+        c.no_5xx(r, "edit with due_date 31/12/2026")
+        c.true(wc.message_added(r, ("w009 task", "31/12/2026")), "no error message shown")
+        g = wc.task(t["id"])
+        if c.status(g, 200, "read the task after the edit"):
+            c.true(body(g).get("due_date") == d(4), f"due date changed to {body(g).get('due_date')!r}")
+        c.status(wc.get("/"), 200, "web task list after the edit")
+>       c.done()
+
+04_Web_API/tests/test_client_server.py:191: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108f573b0>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: no error message shown
+E       read the task after the edit: expected status 200, actual 500
+E       web task list after the edit: expected status 200, actual 500
+
+04_Web_API/tests/support.py:199: AssertionError
+______________ test_tc_web_010_an_edit_form_post_without_a_title _______________
+
+web_user = <function web_user.<locals>.make at 0x108ef8040>
+log = <conftest.ExchangeLog object at 0x108f116d0>
+
+    @pytest.mark.web
+    @pytest.mark.client_server
+    def test_tc_web_010_an_edit_form_post_without_a_title(web_user, log):
+        """TC-WEB-010 (Client-server validation (EP, missing title on edit)) - An edit form POST without a
+        title field is refused and keeps the original title.
+    
+        Expected: The change is refused: data not saved and an error message shown (decision G5; STQA07 s.16
+        'Form Validation Testing … server-side validation', 'proper error messages'); the status code (200
+        or 400) and any redirect target are recorded only (L34); the title stays 'w010 original'; no 5xx
+        (A-4). Title is required: API create refuses a blank title (TC-API-028), so web create, web edit and
+        API update must refuse it too (STQA07 s.10 'Maintain consistent validation rules', primary source,
+        decision G6); REQ-10 and DEF-003 are secondary.
+    
+        Trace: REQ-10, REQ-12; leads L10; related DEF-003
+        """
+        c = Checks()
+        wc = web_user("w010_u")
+        t = wc.create_task(title="w010 original")
+        r = wc.post(f"/tasks/{t['id']}/edit", data={"description": "x", "category_id": "", "due_date": ""})
+        c.no_5xx(r, "edit without title field")
+        c.true(wc.message_added(r, ("x",)), "no error message shown")
+        g = wc.task(t["id"])
+        if c.status(g, 200, "read the task after the edit"):
+            c.true(body(g).get("title") == "w010 original", f"title changed to {body(g).get('title')!r}")
+>       c.done()
+
+04_Web_API/tests/test_client_server.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108eabb90>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: no error message shown
+E       title changed to ''
+
+04_Web_API/tests/support.py:199: AssertionError
+____________ test_tc_api_042_a_whitespace_only_title_is_refused_the ____________
+
+web_user = <function web_user.<locals>.make at 0x108ef8b80>
+log = <conftest.ExchangeLog object at 0x108f99280>
+
+    @pytest.mark.api
+    @pytest.mark.web
+    @pytest.mark.client_server
+    def test_tc_api_042_a_whitespace_only_title_is_refused_the(web_user, log):
+        """TC-API-042 (Client-server validation (UI vs API comparison)) - A whitespace-only title is refused
+        the same way by web create, API create and API update.
+    
+        Expected: All three channels refuse the blank title (API: 400): no task with a blank title exists
+        and 'a042 keep' keeps its title; no 5xx. Title is required: API create refuses a blank title (TC-
+        API-028), so web create, web edit and API update must refuse it too (STQA07 s.10 'Maintain
+        consistent validation rules', primary source, decision G6); REQ-10 and DEF-003 are secondary.
+    
+        Trace: REQ-10; leads L10; related DEF-003
+        """
+        c = Checks()
+        wc = web_user("a042_u")
+        keep = wc.create_task(title="a042 keep")
+        r_web = wc.post("/tasks/new", data={"title": "   ", "description": "", "category_id": "", "due_date": ""})
+        c.no_5xx(r_web, "web create")
+        log.observe(f"web create with blank title -> {r_web.status_code}")
+        c.status(wc.post("/api/tasks", json={"title": "   "}), 400, "API create")
+        c.status(wc.put(f"/api/tasks/{keep['id']}", json={"title": "   "}), 400, "API update")
+        lst = wc.get("/api/tasks", params={"per_page": 100})
+        if c.status(lst, 200, "list after the requests"):
+            blank = [t for t in body(lst) if not str(t.get("title") or "").strip()]
+            c.true(not blank, f"{len(blank)} task(s) with a blank title stored")
+        c.true((body(wc.task(keep["id"])) or {}).get("title") == "a042 keep", "API update blanked the title of 'a042 keep'")
+>       c.done()
+
+04_Web_API/tests/test_client_server.py:270: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108f98080>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: API update: expected status 400, actual 200
+E       2 task(s) with a blank title stored
+E       API update blanked the title of 'a042 keep'
+
+04_Web_API/tests/support.py:199: AssertionError
+__________ test_tc_api_043_the_same_description_sent_through_the_web ___________
+
+web_user = <function web_user.<locals>.make at 0x108ef89a0>
+log = <conftest.ExchangeLog object at 0x108f9a750>
+
+    @pytest.mark.api
+    @pytest.mark.web
+    @pytest.mark.client_server
+    def test_tc_api_043_the_same_description_sent_through_the_web(web_user, log):
+        """TC-API-043 (Client-server validation (UI vs API comparison)) - The same description sent through the
+        web form and the API is stored the same way.
+    
+        Expected: Both stored descriptions are identical (STQA07 s.10 'Maintain consistent validation
+        rules', 'Use centralized validation logic'). Whether spaces are trimmed is not documented; only
+        consistency is judged.
+        """
+        c = Checks()
+        wc = web_user("a043_u")
+        text = "  padded text  "
+        c.no_5xx(wc.post("/tasks/new", data={"title": "a043 web", "description": text, "category_id": "", "due_date": ""}), "web create")
+        c.status(wc.post("/api/tasks", json={"title": "a043 api", "description": text}), 201, "API create")
+        lst = wc.get("/api/tasks", params={"per_page": 100})
+        if c.status(lst, 200, "list"):
+            stored = {t.get("title"): t.get("description") for t in body(lst)}
+            log.observe(f"stored descriptions: {stored}")
+            c.true(stored.get("a043 web") == stored.get("a043 api"), f"web stored {stored.get('a043 web')!r}, API stored {stored.get('a043 api')!r}")
+>       c.done()
+
+04_Web_API/tests/test_client_server.py:294: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108f9a060>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: web stored 'padded text', API stored '  padded text  '
+
+04_Web_API/tests/support.py:199: AssertionError
+_________ test_tc_api_045_searching_for_text_with_an_apostrophe_works __________
+
+web_user = <function web_user.<locals>.make at 0x108ef91c0>
+log = <conftest.ExchangeLog object at 0x108e82cf0>
+
+    @pytest.mark.api
+    @pytest.mark.web
+    @pytest.mark.client_server
+    def test_tc_api_045_searching_for_text_with_an_apostrophe_works(web_user, log):
+        """TC-API-045 (EP (apostrophe text); Client-server validation (UI vs API comparison)) - Searching for
+        text with an apostrophe works the same on the web list and in the API.
+    
+        Expected: Mum's: both return 200 and show only "Mum's birthday"; O'Brien: both return 200 with no
+        task (README.md:25, 33; REQ-15; decision Q7). No 5xx (A-4). Injection-style payloads are Stage 7.
+    
+        Trace: REQ-15; leads L5
+        """
+        c = Checks()
+        wc = web_user("a045_u")
+        for t in ("Mum's birthday", "Dad's car", "Plain task"):
+            wc.create_task(title=t)
+        for q, expected in [("Mum's", {"Mum's birthday"}), ("O'Brien", set())]:
+            web = wc.get("/", params={"q": q})
+            c.no_5xx(web, f"web search {q}")
+            if c.status(web, 200, f"web search {q}"):
+                shown = {t for t in ("Mum's birthday", "Dad's car", "Plain task") if t in page_text(web)}
+                c.true(shown == expected, f"web search {q}: shows {sorted(shown)}")
+            api = wc.get("/api/tasks", params={"q": q, "per_page": 100})
+            c.no_5xx(api, f"API search {q}")
+            if c.status(api, 200, f"API search {q}"):
+                c.true(titles(api) == expected, f"API search {q}: returns {sorted(titles(api))}")
+>       c.done()
+
+04_Web_API/tests/test_client_server.py:349: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108e83d70>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: API search Mum's: server error 500 caused by client input (A-4: 5xx = defect)
+E       API search Mum's: expected status 200, actual 500
+E       API search O'Brien: server error 500 caused by client input (A-4: 5xx = defect)
+E       API search O'Brien: expected status 200, actual 500
+
+04_Web_API/tests/support.py:199: AssertionError
+_____________ test_tc_api_050_one_user_sends_a_badly_formatted_due _____________
+
+web_user = <function web_user.<locals>.make at 0x108ef94e0>
+log = <conftest.ExchangeLog object at 0x108f98f80>
+
+    @pytest.mark.api
+    @pytest.mark.web
+    @pytest.mark.e2e
+    def test_tc_api_050_one_user_sends_a_badly_formatted_due(web_user, log):
+        """TC-API-050 (End-to-end workflow) - One user sends a badly formatted due date through web create, API
+        create and API update; the task list keeps working after each step.
+    
+        Expected: Each bad date is refused (API: 400) and not stored; 'a050 good' keeps D+2; after every
+        step GET /api/tasks and GET / return 200; no 5xx at any step (README.md:34 'YYYY-MM-DD'; REQ-11;
+        STQA07 s.10 'Never trust client input', s.16 'graceful failure'; A-4).
+    
+        Trace: REQ-11, REQ-12; leads L11, L30
+        """
+        c = Checks()
+        wc = web_user("a050_u")
+        good = wc.create_task(title="a050 good", due_date=d(2))
+    
+        def lists_ok(after):
+            lst = wc.get("/api/tasks", params={"per_page": 100})
+            c.no_5xx(lst, f"API list after {after}")
+            c.status(lst, 200, f"API list after {after}")
+            web = wc.get("/")
+            c.no_5xx(web, f"web list after {after}")
+            c.status(web, 200, f"web list after {after}")
+            return lst
+    
+        r = wc.post("/tasks/new", data={"title": "a050 web", "description": "", "category_id": "", "due_date": "31/12/2026"})
+        c.no_5xx(r, "web create")
+        c.true("a050 web" not in titles(lists_ok("web create")), "web create stored the bad date")
+        r = wc.post("/api/tasks", json={"title": "a050 api", "due_date": "2026/12/31"})
+        c.no_5xx(r, "API create")
+        c.status(r, 400, "API create")
+        c.true("a050 api" not in titles(lists_ok("API create")), "API create stored the bad date")
+        r = wc.put(f"/api/tasks/{good['id']}", json={"due_date": "tomorrow"})
+        c.no_5xx(r, "API update")
+        c.status(r, 400, "API update")
+        lists_ok("API update")
+        g = wc.task(good["id"])
+        if c.status(g, 200, "read 'a050 good'"):
+            c.true((body(g) or {}).get("due_date") == d(2), f"'a050 good' due date changed to {(body(g) or {}).get('due_date')!r}")
+>       c.done()
+
+04_Web_API/tests/test_e2e.py:191: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108f98f50>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: API list after web create: server error 500 caused by client input (A-4: 5xx = defect)
+E       API list after web create: expected status 200, actual 500
+E       web list after web create: server error 500 caused by client input (A-4: 5xx = defect)
+E       web list after web create: expected status 200, actual 500
+E       API create: server error 500 caused by client input (A-4: 5xx = defect)
+E       API create: expected status 400, actual 500
+E       API list after API create: server error 500 caused by client input (A-4: 5xx = defect)
+E       API list after API create: expected status 200, actual 500
+E       web list after API create: server error 500 caused by client input (A-4: 5xx = defect)
+E       web list after API create: expected status 200, actual 500
+E       API update: server error 500 caused by client input (A-4: 5xx = defect)
+E       API update: expected status 400, actual 500
+E       API list after API update: server error 500 caused by client input (A-4: 5xx = defect)
+E       API list after API update: expected status 200, actual 500
+E       web list after API update: server error 500 caused by client input (A-4: 5xx = defect)
+E       web list after API update: expected status 200, actual 500
+E       read 'a050 good': expected status 200, actual 500
+
+04_Web_API/tests/support.py:199: AssertionError
+___________ test_tc_web_021_the_web_task_list_handles_unknown_filter ___________
+
+web_user = <function web_user.<locals>.make at 0x108efaca0>
+log = <conftest.ExchangeLog object at 0x108ea9850>
+
+    @pytest.mark.web
+    def test_tc_web_021_the_web_task_list_handles_unknown_filter(web_user, log):
+        """TC-WEB-021 (EP (unknown filter values)) - The web task list handles unknown filter values without
+        errors and without showing tasks that contradict the filter.
+    
+        Expected: Hard: no 5xx for any value (decision G8; A-4); for status=DONE no task that is not done is
+        returned (README.md:25 status open/done; REQ-15). Recorded only: the result for category=Nope,
+        status=closed and status=DONE, and the empty search (G8).
+        """
+        c = Checks()
+        wc = web_user("w021_u")
+        wc.create_task(title="w021 work open", category_id=wc.category_id("Work"))
+        done = wc.create_task(title="w021 study done", category_id=wc.category_id("Study"))
+        wc.set_done(done["id"])
+        both = ("w021 work open", "w021 study done")
+        for params in [{"category": "Nope"}, {"status": "closed"}, {"status": "DONE"}, {"q": ""}]:
+            r = wc.get("/", params=params)
+            c.no_5xx(r, f"{params}")
+            shown = sorted(t for t in both if t in page_text(r))
+            log.observe(f"{params}: status {r.status_code}, shows {shown} (G8, recorded)")
+            if params.get("status") == "DONE":
+                c.true("w021 work open" not in shown, "status=DONE shows a task that is not done")
+>       c.done()
+
+04_Web_API/tests/test_web.py:233: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108ea9610>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: status=DONE shows a task that is not done
+
+04_Web_API/tests/support.py:199: AssertionError
+____________ test_tc_web_023_error_responses_to_bad_input_expose_no ____________
+
+client = <function client.<locals>.make at 0x108f90cc0>
+user = <function user.<locals>.make at 0x108f90d60>
+web_user = <function web_user.<locals>.make at 0x108f90f40>
+log = <conftest.ExchangeLog object at 0x108f55310>
+
+    @pytest.mark.web
+    @pytest.mark.api
+    @pytest.mark.error_handling
+    def test_tc_web_023_error_responses_to_bad_input_expose_no(client, user, web_user, log):
+        """TC-WEB-023 (Error handling testing / Error guessing) - Error responses to bad input expose no
+        internal details.
+    
+        Expected: Hard: no error response shows a traceback, debugger, source code or configuration value
+        (STQA07 s.16 'Error Handling Testing … no sensitive data exposed'; s.10 'Return meaningful but safe
+        error messages'). A failure is a defect logged in Stage 6B; its security impact is rated in Stage 7
+        (lead L13). Any 5xx is also a defect of the functional TC that owns that input (A-4).
+    
+        Trace: NFR-01; leads L13, L28, L30, L31
+        """
+        c = Checks()
+        responses = []
+        u1 = user("w023_1")
+        responses.append(u1.post("/api/tasks", data='["x"]', headers={"Content-Type": "application/json"}))
+        u2 = web_user("w023_2")
+        responses.append(u2.post("/api/tasks", json={"title": "w023 date", "due_date": "2026-02-29"}))
+        responses += [u2.get("/api/tasks"), u2.get("/")]
+        u3 = user("w023_3")
+        u3.create_task(title="Mum's call")
+        responses.append(u3.get("/api/tasks", params={"q": "Mum's"}))
+        u4 = user("w023_4")
+        t = u4.create_task(title="w023 title")
+        responses.append(u4.put(f"/api/tasks/{t['id']}", json={"title": None}))
+        responses.append(client("anon").get("/no-such-page"))
+        for r in responses:
+            if r.status_code >= 400:
+                shown = internals_shown(r)
+                c.true(not shown, f"{r.request.method} {r.request.url}: status {r.status_code} shows {shown}")
+        log.observe("statuses: " + ", ".join(f"{r.request.method} {r.request.path_url} {r.status_code}" for r in responses))
+>       c.done()
+
+04_Web_API/tests/test_web.py:293: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <support.Checks object at 0x108f544d0>
+
+    def done(self):
+>       assert not self.problems, "\n".join(self.problems)
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError: POST http://127.0.0.1:5000/api/tasks: status 500 shows ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "']
+E       POST http://127.0.0.1:5000/api/tasks: status 500 shows ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "']
+E       GET http://127.0.0.1:5000/api/tasks: status 500 shows ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "']
+E       GET http://127.0.0.1:5000/: status 500 shows ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "']
+E       GET http://127.0.0.1:5000/api/tasks?q=Mum%27s: status 500 shows ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "']
+E       PUT http://127.0.0.1:5000/api/tasks/111: status 500 shows ['Traceback (most recent call last)', 'Werkzeug Debugger', '__debugger__', 'File "']
+
+04_Web_API/tests/support.py:199: AssertionError
+- generated xml file: /Users/admin/Downloads/STQA_Project/pytodo-pro-qa/04_Web_API/results/junit_2026-11-09.xml -
+=========================== short test summary info ============================
+SKIPPED [1] 04_Web_API/tests/test_observations.py:29: OBSERVATION recorded (A-7): not a pass/fail test
+SKIPPED [1] 04_Web_API/tests/test_observations.py:48: OBSERVATION recorded (A-7): not a pass/fail test
+SKIPPED [1] 04_Web_API/tests/test_observations.py:67: OBSERVATION recorded (A-7): not a pass/fail test
+SKIPPED [1] 04_Web_API/tests/test_observations.py:86: OBSERVATION recorded (A-7): not a pass/fail test
+================== 29 failed, 41 passed, 4 skipped in 14.72s ===================

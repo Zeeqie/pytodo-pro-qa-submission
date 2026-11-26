@@ -1,0 +1,559 @@
+TC-API-022 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register a022_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a022_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 20,
+  "username": "a022_u"
+}
+
+--- #2 [a022_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a022_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 20,
+  "username": "a022_u"
+}
+
+--- #3 [a022_u] GET http://127.0.0.1:5000/api/categories
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 174
+< Connection: close
+< body: [
+  {
+    "id": 2,
+    "name": "Personal"
+  },
+  {
+    "id": 3,
+    "name": "Study"
+  },
+  {
+    "id": 4,
+    "name": "Urgent"
+  },
+  {
+    "id": 1,
+    "name": "Work"
+  }
+]
+
+--- #4 [a022_u] GET http://127.0.0.1:5000/api/categories
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 174
+< Connection: close
+< body: [
+  {
+    "id": 2,
+    "name": "Personal"
+  },
+  {
+    "id": 3,
+    "name": "Study"
+  },
+  {
+    "id": 4,
+    "name": "Urgent"
+  },
+  {
+    "id": 1,
+    "name": "Work"
+  }
+]
+
+--- #5 [a022_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 40
+> Content-Type: application/json
+> body: {"title": "DT1 alpha", "category_id": 1}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 237
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Work",
+  "category_id": 1,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:08.420728",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 15,
+  "title": "DT1 alpha",
+  "urgency": "No due date"
+}
+
+--- #6 [a022_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 39
+> Content-Type: application/json
+> body: {"title": "DT2 beta", "category_id": 1}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 236
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Work",
+  "category_id": 1,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:08.422502",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 16,
+  "title": "DT2 beta",
+  "urgency": "No due date"
+}
+
+--- #7 [a022_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 40
+> Content-Type: application/json
+> body: {"title": "DT3 alpha", "category_id": 3}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 238
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Study",
+  "category_id": 3,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:08.424073",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 17,
+  "title": "DT3 alpha",
+  "urgency": "No due date"
+}
+
+--- #8 [a022_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 39
+> Content-Type: application/json
+> body: {"title": "DT4 beta", "category_id": 3}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 237
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Study",
+  "category_id": 3,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:08.425699",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 18,
+  "title": "DT4 beta",
+  "urgency": "No due date"
+}
+
+--- #9 [a022_u] PUT http://127.0.0.1:5000/api/tasks/16
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 14
+> Content-Type: application/json
+> body: {"done": true}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 245
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Work",
+  "category_id": 1,
+  "completed_at": "2026-11-09 02:49:08",
+  "created_at": "2026-11-09T02:49:08.422502",
+  "description": "",
+  "done": true,
+  "due_date": null,
+  "id": 16,
+  "title": "DT2 beta",
+  "urgency": "Done"
+}
+
+--- #10 [a022_u] PUT http://127.0.0.1:5000/api/tasks/18
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 14
+> Content-Type: application/json
+> body: {"done": true}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 246
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": "Study",
+  "category_id": 3,
+  "completed_at": "2026-11-09 02:49:08",
+  "created_at": "2026-11-09T02:49:08.425699",
+  "description": "",
+  "done": true,
+  "due_date": null,
+  "id": 18,
+  "title": "DT4 beta",
+  "urgency": "Done"
+}
+
+--- #11 [a022_u] GET http://127.0.0.1:5000/api/tasks?category=Work&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 535
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": "2026-11-09 02:49:08",
+    "created_at": "2026-11-09T02:49:08.422502",
+    "description": "",
+    "done": true,
+    "due_date": null,
+    "id": 16,
+    "title": "DT2 beta",
+    "urgency": "Done"
+  },
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.420728",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 15,
+    "title": "DT1 alpha",
+    "urgency": "No due date"
+  }
+]
+
+--- #12 [a022_u] GET http://127.0.0.1:5000/api/tasks?status=open&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 528
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": "Study",
+    "category_id": 3,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.424073",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 17,
+    "title": "DT3 alpha",
+    "urgency": "No due date"
+  },
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.420728",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 15,
+    "title": "DT1 alpha",
+    "urgency": "No due date"
+  }
+]
+
+--- #13 [a022_u] GET http://127.0.0.1:5000/api/tasks?status=done&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 544
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": "Study",
+    "category_id": 3,
+    "completed_at": "2026-11-09 02:49:08",
+    "created_at": "2026-11-09T02:49:08.425699",
+    "description": "",
+    "done": true,
+    "due_date": null,
+    "id": 18,
+    "title": "DT4 beta",
+    "urgency": "Done"
+  },
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": "2026-11-09 02:49:08",
+    "created_at": "2026-11-09T02:49:08.422502",
+    "description": "",
+    "done": true,
+    "due_date": null,
+    "id": 16,
+    "title": "DT2 beta",
+    "urgency": "Done"
+  }
+]
+
+--- #14 [a022_u] GET http://127.0.0.1:5000/api/tasks?category=Work&status=done&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 273
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": "2026-11-09 02:49:08",
+    "created_at": "2026-11-09T02:49:08.422502",
+    "description": "",
+    "done": true,
+    "due_date": null,
+    "id": 16,
+    "title": "DT2 beta",
+    "urgency": "Done"
+  }
+]
+
+--- #15 [a022_u] GET http://127.0.0.1:5000/api/tasks?category=Study&status=open&q=alpha&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 266
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": "Study",
+    "category_id": 3,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.424073",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 17,
+    "title": "DT3 alpha",
+    "urgency": "No due date"
+  }
+]
+
+--- #16 [a022_u] GET http://127.0.0.1:5000/api/tasks?q=beta&per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 544
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": "Study",
+    "category_id": 3,
+    "completed_at": "2026-11-09 02:49:08",
+    "created_at": "2026-11-09T02:49:08.425699",
+    "description": "",
+    "done": true,
+    "due_date": null,
+    "id": 18,
+    "title": "DT4 beta",
+    "urgency": "Done"
+  },
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": "2026-11-09 02:49:08",
+    "created_at": "2026-11-09T02:49:08.422502",
+    "description": "",
+    "done": true,
+    "due_date": null,
+    "id": 16,
+    "title": "DT2 beta",
+    "urgency": "Done"
+  }
+]
+
+--- #17 [a022_u] GET http://127.0.0.1:5000/api/tasks?per_page=100
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 1069
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": "Study",
+    "category_id": 3,
+    "completed_at": "2026-11-09 02:49:08",
+    "created_at": "2026-11-09T02:49:08.425699",
+    "description": "",
+    "done": true,
+    "due_date": null,
+    "id": 18,
+    "title": "DT4 beta",
+    "urgency": "Done"
+  },
+  {
+    "category": "Study",
+    "category_id": 3,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.424073",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 17,
+    "title": "DT3 alpha",
+    "urgency": "No due date"
+  },
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": "2026-11-09 02:49:08",
+    "created_at": "2026-11-09T02:49:08.422502",
+    "description": "",
+    "done": true,
+    "due_date": null,
+    "id": 16,
+    "title": "DT2 beta",
+    "urgency": "Done"
+  },
+  {
+    "category": "Work",
+    "category_id": 1,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.420728",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 15,
+    "title": "DT1 alpha",
+    "urgency": "No due date"
+  }
+]
+

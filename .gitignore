@@ -1,0 +1,33 @@
+# Python / virtual environments
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+*.env
+
+# Test / coverage output (HTML coverage contains app source: never commit it)
+.pytest_cache/
+/htmlcov/
+htmlcov/
+.coverage
+.coverage*
+
+# Databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Archives (never commit the application zip)
+*.zip
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Office lock files
+~$*
+00_References/slides/

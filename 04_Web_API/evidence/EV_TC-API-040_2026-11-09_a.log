@@ -1,0 +1,267 @@
+TC-API-040 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register a040_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a040_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 52,
+  "username": "a040_u"
+}
+
+--- #2 [a040_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a040_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 52,
+  "username": "a040_u"
+}
+
+--- #3 [a040_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 51
+> Content-Type: application/json
+> body: {"title": "a040 overdue", "due_date": "2026-11-07"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 245
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:13.833619",
+  "description": "",
+  "done": false,
+  "due_date": "2026-11-07",
+  "id": 58,
+  "title": "a040 overdue",
+  "urgency": "Overdue"
+}
+
+--- #4 [a040_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"title": "a040 soon1", "due_date": "2026-11-10"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 244
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:13.836447",
+  "description": "",
+  "done": false,
+  "due_date": "2026-11-10",
+  "id": 59,
+  "title": "a040 soon1",
+  "urgency": "Due Soon"
+}
+
+--- #5 [a040_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"title": "a040 soon2", "due_date": "2026-11-11"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 244
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:13.838395",
+  "description": "",
+  "done": false,
+  "due_date": "2026-11-11",
+  "id": 60,
+  "title": "a040 soon2",
+  "urgency": "Due Soon"
+}
+
+--- #6 [a040_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 52
+> Content-Type: application/json
+> body: {"title": "a040 upcoming", "due_date": "2026-11-14"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 247
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:13.839937",
+  "description": "",
+  "done": false,
+  "due_date": "2026-11-14",
+  "id": 61,
+  "title": "a040 upcoming",
+  "urgency": "Upcoming"
+}
+
+--- #7 [a040_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 24
+> Content-Type: application/json
+> body: {"title": "a040 nodate"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 240
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:13.841615",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 62,
+  "title": "a040 nodate",
+  "urgency": "No due date"
+}
+
+--- #8 [a040_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 48
+> Content-Type: application/json
+> body: {"title": "a040 done", "due_date": "2026-11-12"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 243
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:13.843285",
+  "description": "",
+  "done": false,
+  "due_date": "2026-11-12",
+  "id": 63,
+  "title": "a040 done",
+  "urgency": "Upcoming"
+}
+
+--- #9 [a040_u] PUT http://127.0.0.1:5000/api/tasks/63
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 14
+> Content-Type: application/json
+> body: {"done": true}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 255
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": "2026-11-09 02:49:13",
+  "created_at": "2026-11-09T02:49:13.843285",
+  "description": "",
+  "done": true,
+  "due_date": "2026-11-12",
+  "id": 63,
+  "title": "a040 done",
+  "urgency": "Done"
+}
+
+--- #10 [a040_u] GET http://127.0.0.1:5000/api/dashboard
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:13 GMT
+< Content-Type: application/json
+< Content-Length: 91
+< Vary: Cookie
+< Connection: close
+< body: {
+  "completed_this_week": 1,
+  "due_soon": 2,
+  "open": 5,
+  "overdue": 1,
+  "total": 6
+}
+

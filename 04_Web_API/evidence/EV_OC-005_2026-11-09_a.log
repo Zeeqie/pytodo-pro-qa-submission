@@ -1,0 +1,213 @@
+OC-005 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome skipped
+--- #1 [api short username] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 45
+> Content-Type: application/json
+> body: {"username": "ab", "password": "Passw0rd123"}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: application/json
+< Content-Length: 34
+< Connection: close
+< body: {
+  "error": "invalid username"
+}
+
+--- #2 [web short username] POST http://127.0.0.1:5000/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 32
+> Content-Type: application/x-www-form-urlencoded
+> body: username=ab&password=Passw0rd123
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 942
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Register — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/login">PyTodo Pro</a>
+        
+    </nav>
+    <div class="container">
+        
+<div class="auth-card">
+    <h1>Create an account</h1>
+    <p class="error">Username must be 3-20 characters (letters, numbers, underscore).</p>
+    <form method="post">
+        <label>Username <span class="hint">(3-20 chars, letters/numbers/underscore)</span></label>
+        <input type="text" name="username" required>
+        <label>Password <span class="hint">(min 8 characters)</span></label>
+        <input type="password" name="password" required>
+        <button type="submit">Register</button>
+    </form>
+    <p class="muted">Already have an account? <a href="/login">Log in</a></p>
+</div>
+
+    </div>
+</body>
+</html>
+--- #3 [web short username] GET http://127.0.0.1:5000/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 857
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Register — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/login">PyTodo Pro</a>
+        
+    </nav>
+    <div class="container">
+        
+<div class="auth-card">
+    <h1>Create an account</h1>
+    
+    <form method="post">
+        <label>Username <span class="hint">(3-20 chars, letters/numbers/underscore)</span></label>
+        <input type="text" name="username" required>
+        <label>Password <span class="hint">(min 8 characters)</span></label>
+        <input type="password" name="password" required>
+        <button type="submit">Register</button>
+    </form>
+    <p class="muted">Already have an account? <a href="/login">Log in</a></p>
+</div>
+
+    </div>
+</body>
+</html>
+*** OBSERVATION: short username: API 400 '{\n  "error": "invalid username"\n}'; web shows ['(letters,', '3-20', 'be', 'characters', 'must', 'numbers,', 'underscore).']
+--- #4 [api short password] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 47
+> Content-Type: application/json
+> body: {"username": "oc005_pw", "password": "Abcdefg"}
+< status: 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: application/json
+< Content-Length: 34
+< Connection: close
+< body: {
+  "error": "invalid password"
+}
+
+--- #5 [web short password] POST http://127.0.0.1:5000/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 34
+> Content-Type: application/x-www-form-urlencoded
+> body: username=oc005_pw&password=Abcdefg
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 917
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Register — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/login">PyTodo Pro</a>
+        
+    </nav>
+    <div class="container">
+        
+<div class="auth-card">
+    <h1>Create an account</h1>
+    <p class="error">Password must be at least 8 characters.</p>
+    <form method="post">
+        <label>Username <span class="hint">(3-20 chars, letters/numbers/underscore)</span></label>
+        <input type="text" name="username" required>
+        <label>Password <span class="hint">(min 8 characters)</span></label>
+        <input type="password" name="password" required>
+        <button type="submit">Register</button>
+    </form>
+    <p class="muted">Already have an account? <a href="/login">Log in</a></p>
+</div>
+
+    </div>
+</body>
+</html>
+--- #6 [web short password] GET http://127.0.0.1:5000/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:17 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 857
+< Vary: Cookie
+< Connection: close
+< body: <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Register — PyTodo Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="topnav">
+        <a class="brand" href="/login">PyTodo Pro</a>
+        
+    </nav>
+    <div class="container">
+        
+<div class="auth-card">
+    <h1>Create an account</h1>
+    
+    <form method="post">
+        <label>Username <span class="hint">(3-20 chars, letters/numbers/underscore)</span></label>
+        <input type="text" name="username" required>
+        <label>Password <span class="hint">(min 8 characters)</span></label>
+        <input type="password" name="password" required>
+        <button type="submit">Register</button>
+    </form>
+    <p class="muted">Already have an account? <a href="/login">Log in</a></p>
+</div>
+
+    </div>
+</body>
+</html>
+*** OBSERVATION: short password: API 400 '{\n  "error": "invalid password"\n}'; web shows ['at', 'be', 'characters.', 'least', 'must']

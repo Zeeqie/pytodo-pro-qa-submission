@@ -1,0 +1,5 @@
+TC-PERF-003 run _b (re-run; run _a invalid - macOS Low Power Sleep 914 s at 20:55:03 froze run _a) - 2026-11-11 - caffeinate -dims
+requests 15064  throughput 32.7 req/s
+response time ms: avg 10  p90 18  p95 41  max 244
+error rate 0.0%  server 5xx 0.0%  samples>5s: 0
+server peak CPU 12%  peak RSS 73 MB; no sleep/wake during the run (pmset verified)

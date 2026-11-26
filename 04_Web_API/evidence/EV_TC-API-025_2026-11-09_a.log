@@ -1,0 +1,334 @@
+TC-API-025 - run 2026-11-09 - base URL http://127.0.0.1:5000 - outcome passed
+--- #1 [register a025_u] POST http://127.0.0.1:5000/api/register
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a025_u", "password": "Passw0rd123"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 23,
+  "username": "a025_u"
+}
+
+--- #2 [a025_u] POST http://127.0.0.1:5000/api/login
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Content-Length: 49
+> Content-Type: application/json
+> body: {"username": "a025_u", "password": "Passw0rd123"}
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 39
+< Vary: Cookie
+< Set-Cookie: session=<redacted>; HttpOnly; Path=/
+< Connection: close
+< body: {
+  "id": 23,
+  "username": "a025_u"
+}
+
+--- #3 [a025_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 20
+> Content-Type: application/json
+> body: {"title": "a025 T0"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 236
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:08.901251",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 27,
+  "title": "a025 T0",
+  "urgency": "No due date"
+}
+
+--- #4 [a025_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 20
+> Content-Type: application/json
+> body: {"title": "a025 T1"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 236
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:08.904024",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 28,
+  "title": "a025 T1",
+  "urgency": "No due date"
+}
+
+--- #5 [a025_u] POST http://127.0.0.1:5000/api/tasks
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+> Content-Length: 20
+> Content-Type: application/json
+> body: {"title": "a025 T2"}
+< status: 201 CREATED
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 236
+< Vary: Cookie
+< Connection: close
+< body: {
+  "category": null,
+  "category_id": null,
+  "completed_at": null,
+  "created_at": "2026-11-09T02:49:08.905752",
+  "description": "",
+  "done": false,
+  "due_date": null,
+  "id": 29,
+  "title": "a025 T2",
+  "urgency": "No due date"
+}
+
+--- #6 [a025_u] GET http://127.0.0.1:5000/api/tasks?per_page=0
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 3
+< Vary: Cookie
+< Connection: close
+< body: []
+
+*** OBSERVATION: {'per_page': 0}: 200 with 0 tasks (lenient handling, A-4 observation)
+--- #7 [a025_u] GET http://127.0.0.1:5000/api/tasks?per_page=-1
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 786
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.905752",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 29,
+    "title": "a025 T2",
+    "urgency": "No due date"
+  },
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.904024",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 28,
+    "title": "a025 T1",
+    "urgency": "No due date"
+  },
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.901251",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 27,
+    "title": "a025 T0",
+    "urgency": "No due date"
+  }
+]
+
+*** OBSERVATION: {'per_page': -1}: 200 with 3 tasks (lenient handling, A-4 observation)
+--- #8 [a025_u] GET http://127.0.0.1:5000/api/tasks?per_page=abc
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 786
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.905752",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 29,
+    "title": "a025 T2",
+    "urgency": "No due date"
+  },
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.904024",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 28,
+    "title": "a025 T1",
+    "urgency": "No due date"
+  },
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.901251",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 27,
+    "title": "a025 T0",
+    "urgency": "No due date"
+  }
+]
+
+*** OBSERVATION: {'per_page': 'abc'}: 200 with 3 tasks (lenient handling, A-4 observation)
+--- #9 [a025_u] GET http://127.0.0.1:5000/api/tasks?page=-1&per_page=2
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 525
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.905752",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 29,
+    "title": "a025 T2",
+    "urgency": "No due date"
+  },
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.904024",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 28,
+    "title": "a025 T1",
+    "urgency": "No due date"
+  }
+]
+
+*** OBSERVATION: {'page': -1, 'per_page': 2}: 200 with 2 tasks (lenient handling, A-4 observation)
+--- #10 [a025_u] GET http://127.0.0.1:5000/api/tasks?page=abc&per_page=2
+> User-Agent: pytodo-qa-stage6
+> Accept-Encoding: gzip, deflate
+> Accept: */*
+> Connection: keep-alive
+> Cookie: <session cookie sent, value redacted>
+< status: 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.15
+< Date: Sun, 08 Nov 2026 18:49:08 GMT
+< Content-Type: application/json
+< Content-Length: 525
+< Vary: Cookie
+< Connection: close
+< body: [
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.905752",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 29,
+    "title": "a025 T2",
+    "urgency": "No due date"
+  },
+  {
+    "category": null,
+    "category_id": null,
+    "completed_at": null,
+    "created_at": "2026-11-09T02:49:08.904024",
+    "description": "",
+    "done": false,
+    "due_date": null,
+    "id": 28,
+    "title": "a025 T1",
+    "urgency": "No due date"
+  }
+]
+
+*** OBSERVATION: {'page': 'abc', 'per_page': 2}: 200 with 2 tasks (lenient handling, A-4 observation)

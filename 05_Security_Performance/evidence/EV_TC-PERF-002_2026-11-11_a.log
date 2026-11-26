@@ -1,0 +1,7 @@
+TC-PERF-002 - web task list GET /, 1/5/10/25/50 VUs - 2026-11-11 - base URL http://127.0.0.1:5000 (disposable copy, 5 users x 200 tasks)
+requests: 7222  throughput: 15.7 req/s
+response time ms: avg 72  p90 30  p95 91  max 2905
+error rate (http_req_failed): 0.0%   server 5xx rate: 0.0%
+server (ps sampling, n=184): peak CPU 265%  peak RSS 76 MB
+k6 thresholds: {"http_req_failed": {"rate<0.05": {"ok": true}}, "server_5xx": {"rate<0.01": {"ok": true}}, "http_req_duration": {"p(95)<5000": {"ok": true}}}
+Summary JSON: EV_TC-PERF-002_2026-11-11_a.json ; raw per-request CSV + server CSV in perf/results/
